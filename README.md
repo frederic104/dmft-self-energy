@@ -4,8 +4,9 @@
 The [current-data material pilot](docs/material_pilot.md) exports predictions
 from existing baseline checkpoints and propagates them through the matched
 reference lattice. It separates model-induced G errors from reference residuals
-and supports oracle real/imaginary component diagnostics. Actual SVO inference
-for this pilot remains to be run on Ubuntu; no new material accuracy is claimed.
+and supports oracle real/imaginary component diagnostics. The user's SVO pilot
+results and the [next validation case](docs/material_validation.md) document
+the observed metric tradeoff and a fixed CVO inspection/export protocol.
 
 The [single-run SVO reference adapter](docs/material_reference.md) now connects
 explicit archive fields to the Matsubara lattice kernel, including active band

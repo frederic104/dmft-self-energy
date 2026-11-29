@@ -1,5 +1,9 @@
 # Documentation
 
+[material_validation.md](material_validation.md) records the user-reported SVO
+pilot and the nominated CVO validation run, with a source/schema probe and
+split-enforced exports before defining its lattice reference contract.
+
 [material_pilot.md](material_pilot.md) defines the current-data domain,
 prediction export interface, fixed-lattice baseline comparison and oracle
 component diagnostics, with Ubuntu commands and future DMFT collection criteria.

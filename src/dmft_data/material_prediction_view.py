@@ -21,6 +21,7 @@ def visualize(
     output: Path,
     seed: int = 0,
     candidate: int | None = None,
+    require_split: str | None = None,
 ) -> dict:
     """Predict one prepared run; identify its split and never call it a new test.
 
@@ -57,6 +58,8 @@ def visualize(
     ]
     if len(roles) != 1:
         raise ValueError("Record must belong to exactly one recorded split")
+    if require_split is not None and roles[0] != require_split:
+        raise ValueError(f"Required split {require_split}; source belongs to {roles[0]}")
     layout = load_json(experiment / "feature_layout.json")
     if (
         layout["input_blocks"] != manifest["input_blocks"]
@@ -182,6 +185,7 @@ def main() -> None:
         "--raw-file", type=Path, required=True, help="Read-only checksum verification"
     )
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--require-split", choices=["train", "validation", "test"])
     parser.add_argument(
         "--candidate",
         type=int,
@@ -197,6 +201,7 @@ def main() -> None:
         args.output,
         args.seed,
         args.candidate,
+        args.require_split,
     )
     print(
         f"Saved comparison; original split: {result['split']}; native RMSE: {result['rmse_complex_native']:.6g}"
