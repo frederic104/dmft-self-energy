@@ -1,5 +1,9 @@
 # Documentation
 
+[material_pilot.md](material_pilot.md) defines the current-data domain,
+prediction export interface, fixed-lattice baseline comparison and oracle
+component diagnostics, with Ubuntu commands and future DMFT collection criteria.
+
 [material_reference.md](material_reference.md) documents the one-run non-SOC
 SVO adapter, conditional reference reproduction and remaining source evidence.
 

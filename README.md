@@ -1,6 +1,12 @@
 
 # DMFT Self-Energy
 
+The [current-data material pilot](docs/material_pilot.md) exports predictions
+from existing baseline checkpoints and propagates them through the matched
+reference lattice. It separates model-induced G errors from reference residuals
+and supports oracle real/imaginary component diagnostics. Actual SVO inference
+for this pilot remains to be run on Ubuntu; no new material accuracy is claimed.
+
 The [single-run SVO reference adapter](docs/material_reference.md) now connects
 explicit archive fields to the Matsubara lattice kernel, including active band
 counts, symmetry and local rotations. Its first conditional comparison closely
