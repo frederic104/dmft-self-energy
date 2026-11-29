@@ -1,0 +1,203 @@
+{
+  "phase": "single_run_matsubara_reference",
+  "source_sha256": "4cfff84764d8f13b9fafd8f4aeef6fcd771c87e8f4eb43e347befa050b2e6526",
+  "config_sha256": "b3a0fc09e9e42eb845ffaf947a7cec9ea9a5893066a43a9e4f68607d43efd8cf",
+  "paths": {
+    "dft": "/dft_input",
+    "symmetry": "/dft_symmcorr_input",
+    "sigma": "/dmft_output/Sigma_iw",
+    "reference": "/dmft_output/G_iw",
+    "mu": "/user_data/chemical_potential",
+    "dc": {
+      "up": "/user_data/dc_imp/0/up",
+      "down": "/user_data/dc_imp/0/down"
+    }
+  },
+  "definitions": {
+    "energy_unit": {
+      "value": "eV",
+      "status": "assumed",
+      "evidence": null
+    },
+    "basis": {
+      "value": "orthonormal_bands_local_correlated",
+      "status": "assumed",
+      "evidence": null
+    },
+    "target_semantics": {
+      "value": "impurity_before_dc",
+      "status": "assumed",
+      "evidence": null
+    },
+    "reference_semantics": {
+      "value": "impurity_green",
+      "status": "assumed",
+      "evidence": null
+    },
+    "chemical_potential": {
+      "value": "same_energy_zero_and_stage",
+      "status": "assumed",
+      "evidence": null
+    },
+    "double_counting": {
+      "value": "local_potential_same_stage",
+      "status": "assumed",
+      "evidence": null
+    },
+    "block_mapping": {
+      "value": "listed_scalar_blocks_in_local_orbital_order",
+      "status": "assumed",
+      "evidence": null
+    },
+    "stage_alignment": {
+      "value": "selected_sigma_green_mu_dc_correspond",
+      "status": "assumed",
+      "evidence": null
+    }
+  },
+  "scales": {
+    "hopping": 1.0,
+    "sigma": 1.0,
+    "mesh": 1.0,
+    "mu": 1.0,
+    "dc": 1.0
+  },
+  "blocks": {
+    "up": [
+      "up_0",
+      "up_1",
+      "up_2"
+    ],
+    "down": [
+      "down_0",
+      "down_1",
+      "down_2"
+    ]
+  },
+  "unverified_contract": [
+    "energy_unit",
+    "basis",
+    "target_semantics",
+    "reference_semantics",
+    "chemical_potential",
+    "double_counting",
+    "block_mapping",
+    "stage_alignment"
+  ],
+  "observed": {
+    "nk": 10,
+    "correlated_dimension": 3,
+    "active_bands": [
+      5,
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "symmetry_operations": 48,
+    "rotation_unitarity_max": 6.845708233615966e-08,
+    "stored_energy_unit": 13.605698,
+    "sigma_dataset_paths": [
+      "/dmft_output/Sigma_iw/down_0/data",
+      "/dmft_output/Sigma_iw/down_1/data",
+      "/dmft_output/Sigma_iw/down_2/data",
+      "/dmft_output/Sigma_iw/up_0/data",
+      "/dmft_output/Sigma_iw/up_1/data",
+      "/dmft_output/Sigma_iw/up_2/data"
+    ],
+    "reference_dataset_paths": [
+      "/dmft_output/G_iw/down_0/data",
+      "/dmft_output/G_iw/down_1/data",
+      "/dmft_output/G_iw/down_2/data",
+      "/dmft_output/G_iw/up_0/data",
+      "/dmft_output/G_iw/up_1/data",
+      "/dmft_output/G_iw/up_2/data"
+    ]
+  },
+  "metrics": [
+    {
+      "spin": "up",
+      "orbital": 0,
+      "max_abs": 0.002654853933277638,
+      "mean_abs": 0.00019302629136676286,
+      "rms": 0.0003896663215679697,
+      "first_8_rms": 0.001033677644850484,
+      "reference_rms": 0.39433248050937997
+    },
+    {
+      "spin": "up",
+      "orbital": 1,
+      "max_abs": 0.0029522018098690874,
+      "mean_abs": 0.00017049343879898559,
+      "rms": 0.0004095335335105142,
+      "first_8_rms": 0.0011075028236891275,
+      "reference_rms": 0.3945058592085611
+    },
+    {
+      "spin": "up",
+      "orbital": 2,
+      "max_abs": 0.0023896675731275197,
+      "mean_abs": 0.00019966792601092581,
+      "rms": 0.000367012543887201,
+      "first_8_rms": 0.0009593138969954225,
+      "reference_rms": 0.3942907927712939
+    },
+    {
+      "spin": "down",
+      "orbital": 0,
+      "max_abs": 0.0013015173323303244,
+      "mean_abs": 0.0001330946796683469,
+      "rms": 0.0002195176392992904,
+      "first_8_rms": 0.0004948261032399941,
+      "reference_rms": 0.39443691653195806
+    },
+    {
+      "spin": "down",
+      "orbital": 1,
+      "max_abs": 0.005016768916934338,
+      "mean_abs": 0.0002626964888915094,
+      "rms": 0.000696956562606578,
+      "first_8_rms": 0.0019117337664563952,
+      "reference_rms": 0.39433456823539914
+    },
+    {
+      "spin": "down",
+      "orbital": 2,
+      "max_abs": 0.002056052377275158,
+      "mean_abs": 0.0001454183909216229,
+      "rms": 0.0003044338760757915,
+      "first_8_rms": 0.0007912321052439496,
+      "reference_rms": 0.39436212933884845
+    }
+  ],
+  "positive_frequency_count": 64,
+  "comparison_status": "conditional",
+  "convergence_status": "not_assessed",
+  "material_validation": "not_assessed",
+  "input_G0_semantics": "unresolved; G0-i not read or compared",
+  "source_unchanged": true,
+  "versions": {
+    "python": "3.13.16",
+    "numpy": "2.5.2",
+    "h5py": "3.16.0"
+  },
+  "code_sha256": {
+    "material_reference.py": "154211523574618072194321fe9c3b761e5ecb58a0da512c5aae9dd8a56a2afe",
+    "hdf.py": "43d545e3a2166e41cadc027c673a4ad8798b864e8f051c593751128c60b47c37",
+    "extraction.py": "c7727788911a65993422b9cf24569292fa19ff64710686c778a3f752c4f7521c",
+    "lattice.py": "d5dba0840ff58b024d9f08c2a9293a99012799e9823d6dec51d18abd0a565585",
+    "physics.py": "c77c5cfaf8219645b094ff07a923b6d6491e4b82b88c76faccee429419556ad7"
+  },
+  "artifacts_sha256": {
+    "reference_comparison.npz": "8ad8ed44e5bb83d5e932ef89997680fc0e3f48e9f932f2a02fd5b23dac0fbb17",
+    "comparison.csv": "3eddada53f9924ca1fa753ffd05c46bbee6e4a9d8717b421e95f05f9e121436b",
+    "normalized_input.npz": "4d6cf0007962f157fcb282f6f43cc315f6aeba830efcd5be5315530ad18283f4",
+    "comparison.png": "1965fd03603acb351fc69f35741716da7759ef682486ca2b917f453ef9d1145a"
+  },
+  "limitations": "Conditional scalar-solver-block map, one non-SOC shell; no producer or convergence certification. No continuation, DOS, density, model fitting or parameter adjustment. Noninteracting G is a constructed control, not a verified stored G0 match. Off-diagonal reference entries are unavailable; only diagonal entries are scored."
+}
