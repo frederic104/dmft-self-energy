@@ -11,6 +11,7 @@ from dmft_data.ed import (
     AIMParameters,
     impurity_occupancy,
     noninteracting_green_z,
+    self_energy_z,
     solve,
     spectral_function,
 )
@@ -54,6 +55,7 @@ def test_atomic_rational_spectrum_matches_ed_and_matsubara():
     np.testing.assert_allclose(model.predict_z(x, 1j*omega), decode(model.predict(x), (len(omega),)))
     energy = np.linspace(-8, 8, 1601)
     z = energy + .05j
+    np.testing.assert_allclose(self_energy_z(state, z), 1+1/z, atol=1e-12)
     predicted = -dyson_green(noninteracting_green_z(params, z)[None, :], model.predict_z(x, z)).imag / np.pi
     reference = spectral_function(state, energy, .05)[None, :]
     np.testing.assert_allclose(predicted, reference, atol=1e-12)
@@ -108,6 +110,16 @@ def test_frozen_spectral_pipeline(tmp_path, monkeypatch):
     assert report["comparisons"][1]["sigma_infinity_rmse"] < 1e-12
     assert report["comparisons"][1]["sigma_first_moment_rmse"] < 1e-12
     assert (tmp_path / "spectra/energy/example_eta_0.1.png").exists()
+    from dmft_data.lattice_errors import load_spectra, run
+    bundles, provenance = load_spectra(tmp_path / "spectra")
+    assert len(bundles) == 2
+    assert provenance["model_bundle_sha256"] == protocol["bundle_sha256"]
+    for _, z, _, ref, predictions in bundles:
+        np.testing.assert_allclose(ref[0], 1+1/z, atol=1e-12)
+        np.testing.assert_allclose(predictions["seed_31_causal"], ref, atol=1e-12)
+    lattice = run(tmp_path / "lattice", spectra=tmp_path / "spectra",
+                  nk_values=(8,), strides=(1,), path_points=9)
+    assert all(r["dos_rmse_state_mean"] < 1e-12 for r in lattice["aggregates"])
     assert sha256_file(panel / "panel.joblib") == protocol["bundle_sha256"]
     with pytest.raises(FileExistsError):
         evaluate_spectra(panel, tmp_path / "spectra")
@@ -117,3 +129,14 @@ def test_frozen_spectral_pipeline(tmp_path, monkeypatch):
     (prior / "summary.json").write_text(json.dumps(prior_summary))
     with pytest.raises(ValueError, match="Matsubara report"):
         evaluate_spectra(panel, tmp_path / "mismatched", matsubara_result=prior)
+    with pytest.raises(ValueError, match="unique nonnegative"):
+        evaluate_spectra(panel, tmp_path / "duplicate", state_indices=[0, 0])
+    with pytest.raises(ValueError, match="all-state"):
+        evaluate_spectra(panel, tmp_path / "subset_prior", state_indices=[0], matsubara_result=prior)
+    subset = evaluate_spectra(panel, tmp_path / "subset", points=401, etas=(.2,), state_indices=[0])
+    assert subset["state_selection"]["energy"] == {"source_state_count": 1, "indices": [0]}
+    artifact = tmp_path / "spectra/energy/spectra_eta_0.1.npz"
+    with artifact.open("ab") as handle:
+        handle.write(b"tampered")
+    with pytest.raises(ValueError, match="checksum"):
+        load_spectra(tmp_path / "spectra")

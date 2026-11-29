@@ -1,6 +1,12 @@
 
 # DMFT Self-Energy
 
+[Lattice error propagation](docs/lattice_error_propagation.md) compares full
+complex reference/predicted self-energies on one fixed synthetic Hamiltonian.
+It reuses ED and frozen causal checkpoints, retains Matsubara-only models as
+unsupported, and includes analytic controls, all selected states and mesh/eta
+sensitivity. This is exploratory embedding postprocessing, not lattice DMFT.
+
 The [integrated research review](docs/research_integration.md) connects the
 existing representation study to continuation and material postprocessing,
 with explicit basis/DC and generalization limits. A new
