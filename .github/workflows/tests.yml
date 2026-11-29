@@ -28,3 +28,4 @@ jobs:
           src/dmft_data/material_reference.py tests/test_material_reference.py
           src/dmft_data/material_pilot.py tests/test_material_pilot.py
           src/dmft_data/material_prediction_view.py tests/test_property_views.py
+          src/dmft_data/material_validation_probe.py tests/test_material_validation_probe.py

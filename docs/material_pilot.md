@@ -138,7 +138,9 @@ specifications in the local `metrics.json` match the declared comparison.
 
 The implementation was tested locally on synthetic archives and saved synthetic
 baseline checkpoints. The actual Ubuntu SVO checkpoint inference has **not**
-been executed for this pilot; no new material accuracy result is reported here.
+been executed in that implementation session. The user subsequently ran it on
+Ubuntu; see [material_validation.md](material_validation.md) for the reported
+results and next validation protocol.
 
 ## Decision after the pilot
 
