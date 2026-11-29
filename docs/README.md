@@ -1,5 +1,8 @@
 # Documentation
 
+[lattice_error_propagation.md](lattice_error_propagation.md) connects complex ED
+and frozen causal Sigma exports to matched lattice DOS/path error comparisons.
+
 See [research_integration.md](research_integration.md) for the literature-informed
 integration decision, basis/DC alignment protocol and prioritized roadmap.
 [lattice_reference.md](lattice_reference.md) documents the normalized lattice

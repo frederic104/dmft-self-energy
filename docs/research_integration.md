@@ -225,6 +225,12 @@ phase; do not combine examples from different versions blindly.
 committed. The current addition needs no TRIQS, DFT or continuation installation.
 See [the executable reference workflow](lattice_reference.md).
 
+The subsequent [matched error-propagation experiment](lattice_error_propagation.md)
+now connects full complex ED/frozen-pole exports to this kernel. Its six-state
+exploratory subset exposes spectral errors despite nonnegative spectra and
+near-matching window weights; it does not establish lattice self-consistency or
+a real-axis ranking against Matsubara-only PCA/grid models.
+
 ## Alternatives and their appropriate role
 
 | Approach | Benefit | Limitation / best next use |

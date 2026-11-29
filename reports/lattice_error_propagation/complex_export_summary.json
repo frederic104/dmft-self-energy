@@ -1,0 +1,479 @@
+{
+  "phase": "frozen_impurity_spectra",
+  "search_status": "closed",
+  "complex_sigma_schema": 1,
+  "artifacts_sha256": {
+    "coupling/spectra_eta_0.05.npz": "3cfe602eacd99b059dd66c1652d6fa1e63dafd3afddf12c7b99a51e6de5d02a7",
+    "coupling/spectra_eta_0.1.npz": "65c417d82a802988c7f71e1edfd61ffaca67d983f25ea225c5c5d6ac908b468b",
+    "energy/spectra_eta_0.05.npz": "70963abd30e0cc7e3cd85b88dbe07c67147c40c8429170dcc3e1946a13a87a84",
+    "energy/spectra_eta_0.1.npz": "a13ee25524bb23fbb21b6dfadd679da249a299f41c45c07a17fb738eb46f9870"
+  },
+  "state_selection": {
+    "coupling": {
+      "source_state_count": 40,
+      "indices": [
+        0,
+        19,
+        39
+      ]
+    },
+    "energy": {
+      "source_state_count": 40,
+      "indices": [
+        0,
+        19,
+        39
+      ]
+    }
+  },
+  "execution": "ED eigensystems recomputed; checkpoint predict_z inference rerun; no training",
+  "energy_bound": 8.0,
+  "points": 2561,
+  "etas": [
+    0.05,
+    0.1
+  ],
+  "protocol_sha256": "e50e63bccf43ad5d80fc6c08b30ffebcfc7812b2b88f3765545eddfae17c153a",
+  "bundle_sha256": "ded6bbce149ad0960793c49192a64f6d372bbedc17e762293854d08b8cf84979",
+  "dataset_sha256": {
+    "coupling": "8a1d0d816e47360745d358258434606aa42d333a2a6a7655250ed2dfdc3df11f",
+    "energy": "c52d8f4149fe688f1b417b5f66cf1c96e5b8f64b8a2535ebea36b694f756875d"
+  },
+  "python": "3.13.16",
+  "numpy": "2.5.2",
+  "comparisons": [
+    {
+      "axis": "coupling",
+      "model_seed": 31,
+      "candidate": "pca_ridge_8",
+      "eta": 0.05,
+      "status": "unsupported",
+      "reason": "Matsubara-only model; no validated real-frequency representation"
+    },
+    {
+      "axis": "coupling",
+      "model_seed": 31,
+      "candidate": "grid_latent_8_refine_sigma_g",
+      "eta": 0.05,
+      "status": "unsupported",
+      "reason": "Matsubara-only model; no validated real-frequency representation"
+    },
+    {
+      "axis": "coupling",
+      "model_seed": 31,
+      "candidate": "causal_latent_8_refine_sigma",
+      "eta": 0.05,
+      "status": "ok",
+      "spectrum_rmse": 0.17711278947309908,
+      "mean_integrated_absolute_error": 0.9187883537217886,
+      "negative_spectrum_fraction": 0.0,
+      "window_weight_mean": 0.995858068445196,
+      "window_weight_vs_one_rmse": 0.0041419333632035675,
+      "reference_window_weight_mean": 0.9958528642581223,
+      "reference_window_weight_vs_one_rmse": 0.004147141717860576,
+      "occupation_vs_broadened_reference_rmse": 0.03333882445473357,
+      "occupation_vs_exact_ed_rmse": 0.041234047393263036,
+      "reference_broadened_occupation_vs_exact_ed_rmse": 0.012181974037615482,
+      "sigma_infinity_rmse": 0.004280429366093561,
+      "sigma_first_moment_rmse": 0.04787518094223187
+    },
+    {
+      "axis": "coupling",
+      "model_seed": 32,
+      "candidate": "pca_ridge_8",
+      "eta": 0.05,
+      "status": "unsupported",
+      "reason": "Matsubara-only model; no validated real-frequency representation"
+    },
+    {
+      "axis": "coupling",
+      "model_seed": 32,
+      "candidate": "grid_latent_8_refine_sigma_g",
+      "eta": 0.05,
+      "status": "unsupported",
+      "reason": "Matsubara-only model; no validated real-frequency representation"
+    },
+    {
+      "axis": "coupling",
+      "model_seed": 32,
+      "candidate": "causal_latent_8_refine_sigma",
+      "eta": 0.05,
+      "status": "ok",
+      "spectrum_rmse": 0.1732596008805382,
+      "mean_integrated_absolute_error": 0.9105526592294572,
+      "negative_spectrum_fraction": 0.0,
+      "window_weight_mean": 0.995854921469105,
+      "window_weight_vs_one_rmse": 0.004145079203261969,
+      "reference_window_weight_mean": 0.9958528642581223,
+      "reference_window_weight_vs_one_rmse": 0.004147141717860576,
+      "occupation_vs_broadened_reference_rmse": 0.022981889506349346,
+      "occupation_vs_exact_ed_rmse": 0.03163818703768677,
+      "reference_broadened_occupation_vs_exact_ed_rmse": 0.012181974037615482,
+      "sigma_infinity_rmse": 0.010418617602235544,
+      "sigma_first_moment_rmse": 0.03394712536331107
+    },
+    {
+      "axis": "coupling",
+      "model_seed": 33,
+      "candidate": "pca_ridge_8",
+      "eta": 0.05,
+      "status": "unsupported",
+      "reason": "Matsubara-only model; no validated real-frequency representation"
+    },
+    {
+      "axis": "coupling",
+      "model_seed": 33,
+      "candidate": "grid_latent_8_refine_sigma_g",
+      "eta": 0.05,
+      "status": "unsupported",
+      "reason": "Matsubara-only model; no validated real-frequency representation"
+    },
+    {
+      "axis": "coupling",
+      "model_seed": 33,
+      "candidate": "causal_latent_8_refine_sigma",
+      "eta": 0.05,
+      "status": "ok",
+      "spectrum_rmse": 0.17242497856509473,
+      "mean_integrated_absolute_error": 0.9036026614798504,
+      "negative_spectrum_fraction": 0.0,
+      "window_weight_mean": 0.995862405273963,
+      "window_weight_vs_one_rmse": 0.004137595458312587,
+      "reference_window_weight_mean": 0.9958528642581223,
+      "reference_window_weight_vs_one_rmse": 0.004147141717860576,
+      "occupation_vs_broadened_reference_rmse": 0.019420417728709158,
+      "occupation_vs_exact_ed_rmse": 0.028004939323817986,
+      "reference_broadened_occupation_vs_exact_ed_rmse": 0.012181974037615482,
+      "sigma_infinity_rmse": 0.025796725778349187,
+      "sigma_first_moment_rmse": 0.06269611271036682
+    },
+    {
+      "axis": "coupling",
+      "model_seed": 31,
+      "candidate": "pca_ridge_8",
+      "eta": 0.1,
+      "status": "unsupported",
+      "reason": "Matsubara-only model; no validated real-frequency representation"
+    },
+    {
+      "axis": "coupling",
+      "model_seed": 31,
+      "candidate": "grid_latent_8_refine_sigma_g",
+      "eta": 0.1,
+      "status": "unsupported",
+      "reason": "Matsubara-only model; no validated real-frequency representation"
+    },
+    {
+      "axis": "coupling",
+      "model_seed": 31,
+      "candidate": "causal_latent_8_refine_sigma",
+      "eta": 0.1,
+      "status": "ok",
+      "spectrum_rmse": 0.08789190417877231,
+      "mean_integrated_absolute_error": 0.5594667728391128,
+      "negative_spectrum_fraction": 0.0,
+      "window_weight_mean": 0.9917165412616148,
+      "window_weight_vs_one_rmse": 0.008283462351950889,
+      "reference_window_weight_mean": 0.9917061413736161,
+      "reference_window_weight_vs_one_rmse": 0.008293870566863032,
+      "occupation_vs_broadened_reference_rmse": 0.019325734726157912,
+      "occupation_vs_exact_ed_rmse": 0.029577893165791676,
+      "reference_broadened_occupation_vs_exact_ed_rmse": 0.017454863427535022,
+      "sigma_infinity_rmse": 0.004280429366093561,
+      "sigma_first_moment_rmse": 0.04787518094223187
+    },
+    {
+      "axis": "coupling",
+      "model_seed": 32,
+      "candidate": "pca_ridge_8",
+      "eta": 0.1,
+      "status": "unsupported",
+      "reason": "Matsubara-only model; no validated real-frequency representation"
+    },
+    {
+      "axis": "coupling",
+      "model_seed": 32,
+      "candidate": "grid_latent_8_refine_sigma_g",
+      "eta": 0.1,
+      "status": "unsupported",
+      "reason": "Matsubara-only model; no validated real-frequency representation"
+    },
+    {
+      "axis": "coupling",
+      "model_seed": 32,
+      "candidate": "causal_latent_8_refine_sigma",
+      "eta": 0.1,
+      "status": "ok",
+      "spectrum_rmse": 0.08647069964870273,
+      "mean_integrated_absolute_error": 0.5547930470408741,
+      "negative_spectrum_fraction": 0.0,
+      "window_weight_mean": 0.9917102491502904,
+      "window_weight_vs_one_rmse": 0.008289752193427874,
+      "reference_window_weight_mean": 0.9917061413736161,
+      "reference_window_weight_vs_one_rmse": 0.008293870566863032,
+      "occupation_vs_broadened_reference_rmse": 0.011324457124265311,
+      "occupation_vs_exact_ed_rmse": 0.022734894423809496,
+      "reference_broadened_occupation_vs_exact_ed_rmse": 0.017454863427535022,
+      "sigma_infinity_rmse": 0.010418617602235544,
+      "sigma_first_moment_rmse": 0.03394712536331107
+    },
+    {
+      "axis": "coupling",
+      "model_seed": 33,
+      "candidate": "pca_ridge_8",
+      "eta": 0.1,
+      "status": "unsupported",
+      "reason": "Matsubara-only model; no validated real-frequency representation"
+    },
+    {
+      "axis": "coupling",
+      "model_seed": 33,
+      "candidate": "grid_latent_8_refine_sigma_g",
+      "eta": 0.1,
+      "status": "unsupported",
+      "reason": "Matsubara-only model; no validated real-frequency representation"
+    },
+    {
+      "axis": "coupling",
+      "model_seed": 33,
+      "candidate": "causal_latent_8_refine_sigma",
+      "eta": 0.1,
+      "status": "ok",
+      "spectrum_rmse": 0.08511056021468544,
+      "mean_integrated_absolute_error": 0.5480853291248353,
+      "negative_spectrum_fraction": 0.0,
+      "window_weight_mean": 0.9917252121539583,
+      "window_weight_vs_one_rmse": 0.008274789309113862,
+      "reference_window_weight_mean": 0.9917061413736161,
+      "reference_window_weight_vs_one_rmse": 0.008293870566863032,
+      "occupation_vs_broadened_reference_rmse": 0.008235867199842819,
+      "occupation_vs_exact_ed_rmse": 0.019982962515754533,
+      "reference_broadened_occupation_vs_exact_ed_rmse": 0.017454863427535022,
+      "sigma_infinity_rmse": 0.025796725778349187,
+      "sigma_first_moment_rmse": 0.06269611271036682
+    },
+    {
+      "axis": "energy",
+      "model_seed": 31,
+      "candidate": "pca_ridge_8",
+      "eta": 0.05,
+      "status": "unsupported",
+      "reason": "Matsubara-only model; no validated real-frequency representation"
+    },
+    {
+      "axis": "energy",
+      "model_seed": 31,
+      "candidate": "grid_latent_8_refine_sigma_g",
+      "eta": 0.05,
+      "status": "unsupported",
+      "reason": "Matsubara-only model; no validated real-frequency representation"
+    },
+    {
+      "axis": "energy",
+      "model_seed": 31,
+      "candidate": "causal_latent_8_refine_sigma",
+      "eta": 0.05,
+      "status": "ok",
+      "spectrum_rmse": 0.18393941325700813,
+      "mean_integrated_absolute_error": 0.908936821182562,
+      "negative_spectrum_fraction": 0.0,
+      "window_weight_mean": 0.9958726136706207,
+      "window_weight_vs_one_rmse": 0.004127389279533594,
+      "reference_window_weight_mean": 0.9958725853018892,
+      "reference_window_weight_vs_one_rmse": 0.004127417555855399,
+      "occupation_vs_broadened_reference_rmse": 0.05430020194663753,
+      "occupation_vs_exact_ed_rmse": 0.06687796395586776,
+      "reference_broadened_occupation_vs_exact_ed_rmse": 0.01682115891689655,
+      "sigma_infinity_rmse": 0.009003802146281359,
+      "sigma_first_moment_rmse": 0.006793141626159539
+    },
+    {
+      "axis": "energy",
+      "model_seed": 32,
+      "candidate": "pca_ridge_8",
+      "eta": 0.05,
+      "status": "unsupported",
+      "reason": "Matsubara-only model; no validated real-frequency representation"
+    },
+    {
+      "axis": "energy",
+      "model_seed": 32,
+      "candidate": "grid_latent_8_refine_sigma_g",
+      "eta": 0.05,
+      "status": "unsupported",
+      "reason": "Matsubara-only model; no validated real-frequency representation"
+    },
+    {
+      "axis": "energy",
+      "model_seed": 32,
+      "candidate": "causal_latent_8_refine_sigma",
+      "eta": 0.05,
+      "status": "ok",
+      "spectrum_rmse": 0.20111776317011734,
+      "mean_integrated_absolute_error": 0.9631745100537824,
+      "negative_spectrum_fraction": 0.0,
+      "window_weight_mean": 0.9958737158070464,
+      "window_weight_vs_one_rmse": 0.00412628763106703,
+      "reference_window_weight_mean": 0.9958725853018892,
+      "reference_window_weight_vs_one_rmse": 0.004127417555855399,
+      "occupation_vs_broadened_reference_rmse": 0.07153972410407156,
+      "occupation_vs_exact_ed_rmse": 0.08384385457025648,
+      "reference_broadened_occupation_vs_exact_ed_rmse": 0.01682115891689655,
+      "sigma_infinity_rmse": 0.007194664187468471,
+      "sigma_first_moment_rmse": 0.0104720931265749
+    },
+    {
+      "axis": "energy",
+      "model_seed": 33,
+      "candidate": "pca_ridge_8",
+      "eta": 0.05,
+      "status": "unsupported",
+      "reason": "Matsubara-only model; no validated real-frequency representation"
+    },
+    {
+      "axis": "energy",
+      "model_seed": 33,
+      "candidate": "grid_latent_8_refine_sigma_g",
+      "eta": 0.05,
+      "status": "unsupported",
+      "reason": "Matsubara-only model; no validated real-frequency representation"
+    },
+    {
+      "axis": "energy",
+      "model_seed": 33,
+      "candidate": "causal_latent_8_refine_sigma",
+      "eta": 0.05,
+      "status": "ok",
+      "spectrum_rmse": 0.17448953051496507,
+      "mean_integrated_absolute_error": 0.8591254002157979,
+      "negative_spectrum_fraction": 0.0,
+      "window_weight_mean": 0.9958720617146305,
+      "window_weight_vs_one_rmse": 0.00412794169543752,
+      "reference_window_weight_mean": 0.9958725853018892,
+      "reference_window_weight_vs_one_rmse": 0.004127417555855399,
+      "occupation_vs_broadened_reference_rmse": 0.053145511140649644,
+      "occupation_vs_exact_ed_rmse": 0.06652740066255196,
+      "reference_broadened_occupation_vs_exact_ed_rmse": 0.01682115891689655,
+      "sigma_infinity_rmse": 0.007090604087030416,
+      "sigma_first_moment_rmse": 0.005475675128745629
+    },
+    {
+      "axis": "energy",
+      "model_seed": 31,
+      "candidate": "pca_ridge_8",
+      "eta": 0.1,
+      "status": "unsupported",
+      "reason": "Matsubara-only model; no validated real-frequency representation"
+    },
+    {
+      "axis": "energy",
+      "model_seed": 31,
+      "candidate": "grid_latent_8_refine_sigma_g",
+      "eta": 0.1,
+      "status": "unsupported",
+      "reason": "Matsubara-only model; no validated real-frequency representation"
+    },
+    {
+      "axis": "energy",
+      "model_seed": 31,
+      "candidate": "causal_latent_8_refine_sigma",
+      "eta": 0.1,
+      "status": "ok",
+      "spectrum_rmse": 0.09443674791134803,
+      "mean_integrated_absolute_error": 0.5650913544155672,
+      "negative_spectrum_fraction": 0.0,
+      "window_weight_mean": 0.9917456231503223,
+      "window_weight_vs_one_rmse": 0.008254382745393385,
+      "reference_window_weight_mean": 0.9917455676769613,
+      "reference_window_weight_vs_one_rmse": 0.008254438033814596,
+      "occupation_vs_broadened_reference_rmse": 0.037542437899223575,
+      "occupation_vs_exact_ed_rmse": 0.05807759866267788,
+      "reference_broadened_occupation_vs_exact_ed_rmse": 0.026544265664691813,
+      "sigma_infinity_rmse": 0.009003802146281359,
+      "sigma_first_moment_rmse": 0.006793141626159539
+    },
+    {
+      "axis": "energy",
+      "model_seed": 32,
+      "candidate": "pca_ridge_8",
+      "eta": 0.1,
+      "status": "unsupported",
+      "reason": "Matsubara-only model; no validated real-frequency representation"
+    },
+    {
+      "axis": "energy",
+      "model_seed": 32,
+      "candidate": "grid_latent_8_refine_sigma_g",
+      "eta": 0.1,
+      "status": "unsupported",
+      "reason": "Matsubara-only model; no validated real-frequency representation"
+    },
+    {
+      "axis": "energy",
+      "model_seed": 32,
+      "candidate": "causal_latent_8_refine_sigma",
+      "eta": 0.1,
+      "status": "ok",
+      "spectrum_rmse": 0.10488019646901357,
+      "mean_integrated_absolute_error": 0.6062430996880174,
+      "negative_spectrum_fraction": 0.0,
+      "window_weight_mean": 0.9917478259729923,
+      "window_weight_vs_one_rmse": 0.008252180898879304,
+      "reference_window_weight_mean": 0.9917455676769613,
+      "reference_window_weight_vs_one_rmse": 0.008254438033814596,
+      "occupation_vs_broadened_reference_rmse": 0.05000415146816356,
+      "occupation_vs_exact_ed_rmse": 0.06983879472045555,
+      "reference_broadened_occupation_vs_exact_ed_rmse": 0.026544265664691813,
+      "sigma_infinity_rmse": 0.007194664187468471,
+      "sigma_first_moment_rmse": 0.0104720931265749
+    },
+    {
+      "axis": "energy",
+      "model_seed": 33,
+      "candidate": "pca_ridge_8",
+      "eta": 0.1,
+      "status": "unsupported",
+      "reason": "Matsubara-only model; no validated real-frequency representation"
+    },
+    {
+      "axis": "energy",
+      "model_seed": 33,
+      "candidate": "grid_latent_8_refine_sigma_g",
+      "eta": 0.1,
+      "status": "unsupported",
+      "reason": "Matsubara-only model; no validated real-frequency representation"
+    },
+    {
+      "axis": "energy",
+      "model_seed": 33,
+      "candidate": "causal_latent_8_refine_sigma",
+      "eta": 0.1,
+      "status": "ok",
+      "spectrum_rmse": 0.08998749657283132,
+      "mean_integrated_absolute_error": 0.5348224148336511,
+      "negative_spectrum_fraction": 0.0,
+      "window_weight_mean": 0.9917445198737762,
+      "window_weight_vs_one_rmse": 0.008255486940922882,
+      "reference_window_weight_mean": 0.9917455676769613,
+      "reference_window_weight_vs_one_rmse": 0.008254438033814596,
+      "occupation_vs_broadened_reference_rmse": 0.03812798497699428,
+      "occupation_vs_exact_ed_rmse": 0.05986495262208069,
+      "reference_broadened_occupation_vs_exact_ed_rmse": 0.026544265664691813,
+      "sigma_infinity_rmse": 0.007090604087030416,
+      "sigma_first_moment_rmse": 0.005475675128745629
+    }
+  ],
+  "package_versions": {
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "joblib": "1.6.0"
+  },
+  "source_sha256": {
+    "ed_spectra.py": "951eb95aaf45912394488e9588b109caa19f3fc038c757f84bfb6bf1b20a36a3",
+    "ed.py": "fc3ef9029962435279c98730c0884d3d83771228d894468c112853cb22fec131",
+    "ed_properties.py": "484e916a7ddd48d5de8f6a0064bea46e990b27312537047d8b09377f53f9a30d",
+    "learning/causal_decoder.py": "57d30ad67b233572ec7907cdbc352b1524696d32bef5cb20c4cc5606043dfbd3"
+  },
+  "interpretation": "Per-spin broadened finite-bath impurity spectra, not lattice DOS. Finite-window/broadening occupation bias is reported using ED. No model selection or training; unsupported candidates are not zero-error scores."
+}

@@ -14,10 +14,10 @@ from scipy.special import expit
 
 from .ed import (
     AIMParameters,
+    green_z,
     impurity_occupancy,
     noninteracting_green_z,
     solve,
-    spectral_function,
 )
 from .ed_properties import dyson_green
 from .learning.causal_decoder import PoleBaseline
@@ -53,7 +53,7 @@ def spectrum_metrics(predicted, reference, energy, beta, exact_n):
 
 
 def evaluate_spectra(panel: Path, output: Path, *, energy_bound=8., points=1601, etas=(.05, .1),
-                     matsubara_result: Path | None = None):
+                     matsubara_result: Path | None = None, state_indices=None):
     panel, output = Path(panel), Path(output)
     if output.exists():
         raise FileExistsError(output)
@@ -62,6 +62,14 @@ def evaluate_spectra(panel: Path, output: Path, *, energy_bound=8., points=1601,
         raise ValueError("Invalid spectral grid or broadening")
     if 2 * energy_bound / (points-1) > min(etas) / 4:
         raise ValueError("Resolve the narrowest broadening with at least four grid intervals")
+    if state_indices is not None:
+        state_indices = np.asarray(state_indices)
+        if (state_indices.ndim != 1 or not len(state_indices)
+                or not np.issubdtype(state_indices.dtype, np.integer)
+                or min(state_indices) < 0 or len(set(state_indices)) != len(state_indices)):
+            raise ValueError("State indices must be unique nonnegative integers")
+        if matsubara_result is not None:
+            raise ValueError("Subset spectra cannot attach an all-state Matsubara summary")
     protocol = json.loads((panel / "protocol.json").read_text())
     if protocol.get("search_status") != "closed" or protocol.get("evaluation_scope") != "reserved_scale":
         raise ValueError("Use the closed final panel with its reserved states")
@@ -78,7 +86,7 @@ def evaluate_spectra(panel: Path, output: Path, *, energy_bound=8., points=1601,
     models = joblib.load(panel / "panel.joblib")  # Trusted local artifact only.
     energy = np.linspace(-energy_bound, energy_bound, points)
     output.mkdir(parents=True)
-    rows, dataset_hashes = [], {}
+    rows, dataset_hashes, artifacts, selections = [], {}, {}, {}
     for axis in protocol["source_recipe"]["axes"]:
         path = panel / axis / "reserved.npz"
         dataset_hashes[axis] = sha256_file(path)
@@ -86,6 +94,11 @@ def evaluate_spectra(panel: Path, output: Path, *, energy_bound=8., points=1601,
             raise ValueError("Reserved dataset checksum mismatch")
         with np.load(path) as data:
             params, g0_iw, exact_n = (data[k].copy() for k in ("parameters", "g0", "occupancy_per_spin"))
+        indices = np.arange(len(params)) if state_indices is None else state_indices
+        if max(indices) >= len(params):
+            raise ValueError("State index outside reserved dataset")
+        selections[axis] = {"source_state_count": len(params), "indices": indices.tolist()}
+        params, g0_iw, exact_n = params[indices], g0_iw[indices], exact_n[indices]
         parameters = [AIMParameters(p[0], p[1], tuple(p[2:4]), tuple(p[4:6]), p[6], p[7]) for p in params]
         # Solve each physical state once, reused over all seeds and broadenings.
         references = [solve(p) for p in parameters]
@@ -94,9 +107,13 @@ def evaluate_spectra(panel: Path, output: Path, *, energy_bound=8., points=1601,
         target.mkdir()
         for eta in etas:
             z = energy + 1j * eta
-            reference = np.stack([spectral_function(r, energy, eta) for r in references])
+            reference_green = np.stack([green_z(r, z) for r in references])
+            reference = -reference_green.imag / np.pi
             g0 = np.stack([noninteracting_green_z(p, z) for p in parameters])
             arrays = {"energy": energy, "eta": eta, "parameters": params,
+                      "source_state_indices": indices,
+                      "z": z, "reference_green_z": reference_green, "g0_z": g0,
+                      "reference_sigma_z": 1 / g0 - 1 / reference_green,
                       "reference_spectrum": reference, "exact_occupancy_per_spin": exact_n}
             fig = Figure(figsize=(8, 4), layout="constrained")
             ax = fig.subplots()
@@ -120,6 +137,7 @@ def evaluate_spectra(panel: Path, output: Path, *, energy_bound=8., points=1601,
                                        sigma_first_moment_rmse=float(np.sqrt(np.mean((residues.sum(axis=1)-moment1)**2))))
                             prefix = f"seed_{case['model_seed']}_{name}"
                             arrays[prefix + "_spectrum"] = predicted
+                            arrays[prefix + "_sigma_z"] = sigma
                             ax.plot(energy, predicted[0], label=f"causal seed {case['model_seed']}", alpha=.7)
                             arrays[prefix + "_sigma_infinity"] = constant
                             arrays[prefix + "_sigma_first_moment"] = residues.sum(axis=1)
@@ -127,7 +145,9 @@ def evaluate_spectra(panel: Path, output: Path, *, energy_bound=8., points=1601,
                         except (ValueError, FloatingPointError) as exc:
                             row.update(status="failed", reason=str(exc))
                     rows.append(row)
-            np.savez_compressed(target / f"spectra_eta_{eta:g}.npz", **arrays)
+            artifact = target / f"spectra_eta_{eta:g}.npz"
+            np.savez_compressed(artifact, **arrays)
+            artifacts[artifact.relative_to(output).as_posix()] = sha256_file(artifact)
             ax.set(xlabel="Energy relative to mu", ylabel="Per-spin impurity A(energy)",
                    title=f"{axis}: first reserved state (index 0), eta={eta:g}")
             ax.legend()
@@ -138,6 +158,9 @@ def evaluate_spectra(panel: Path, output: Path, *, energy_bound=8., points=1601,
         writer.writeheader()
         writer.writerows(rows)
     summary = {"phase": "frozen_impurity_spectra", "search_status": "closed",
+               "complex_sigma_schema": 1, "artifacts_sha256": artifacts,
+               "state_selection": selections,
+               "execution": "ED eigensystems recomputed; checkpoint predict_z inference rerun; no training",
                "energy_bound": energy_bound, "points": points, "etas": etas,
                "protocol_sha256": sha256_file(panel / "protocol.json"),
                "bundle_sha256": protocol["bundle_sha256"], "dataset_sha256": dataset_hashes,
@@ -161,9 +184,11 @@ def main():
     parser.add_argument("--points", type=int, default=1601)
     parser.add_argument("--etas", type=float, nargs="+", default=[.05, .1])
     parser.add_argument("--matsubara-result", type=Path)
+    parser.add_argument("--state-indices", type=int, nargs="+", help="Prespecified reserved rows; default all")
     args = parser.parse_args()
     evaluate_spectra(args.panel, args.output, energy_bound=args.energy_bound, points=args.points,
-                     etas=tuple(args.etas), matsubara_result=args.matsubara_result)
+                     etas=tuple(args.etas), matsubara_result=args.matsubara_result,
+                     state_indices=args.state_indices)
     print(f"Saved {args.output / 'comparison.csv'}")
 
 

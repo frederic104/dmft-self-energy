@@ -165,8 +165,16 @@ def noninteracting_green_z(params: AIMParameters, z: np.ndarray) -> np.ndarray:
 
 def self_energy_iw(result: EDResult, omega: np.ndarray) -> np.ndarray:
     """Return Sigma = G0^-1 - G^-1, with no double-counting correction."""
-    green = green_iw(result, omega)
-    g0 = noninteracting_green_iw(result.parameters, omega)
+    return self_energy_z(result, 1j * np.asarray(omega, dtype=float))
+
+
+def self_energy_z(result: EDResult, z: np.ndarray) -> np.ndarray:
+    """Complex Sigma from full Lehmann G and analytic G0, before any DC."""
+    z = np.asarray(z, dtype=complex)
+    if z.ndim != 1 or not np.isfinite(z).all() or np.any(z.imag <= 0):
+        raise ValueError("Expected finite upper-half-plane frequencies")
+    green = green_z(result, z)
+    g0 = noninteracting_green_z(result.parameters, z)
     return 1.0 / g0 - 1.0 / green
 
 
