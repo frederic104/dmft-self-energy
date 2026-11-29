@@ -8,6 +8,11 @@ the closed AIM model search or treat previously inspected states as a new test.
 
 ## Exploratory single-run material self-energy
 
+The view also exports complex `prediction.npz` for the matched
+[material pilot](material_pilot.md). Use `--candidate INDEX` to inspect another
+already saved baseline; omission preserves the saved validation winner. This
+does not fit a model or change the original selection.
+
 Use `material_prediction_view` with a trusted local experiment, its original
 prepared files, and a matching raw HDF5 file. Joblib uses Python pickle and can
 execute code: **only load checkpoints you trust**. The command verifies the
