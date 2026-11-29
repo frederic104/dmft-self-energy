@@ -1,0 +1,26 @@
+# Explicit hypotheses for ONE previously inspected archive, not verified metadata.
+# No source path is stored here; supply --source locally.
+source_sha256: 4cfff84764d8f13b9fafd8f4aeef6fcd771c87e8f4eb43e347befa050b2e6526
+positive_frequency_count: 64
+paths:
+  dft: /dft_input
+  symmetry: /dft_symmcorr_input
+  sigma: /dmft_output/Sigma_iw
+  reference: /dmft_output/G_iw
+  mu: /user_data/chemical_potential
+  dc: {up: /user_data/dc_imp/0/up, down: /user_data/dc_imp/0/down}
+blocks:
+  up: [up_0, up_1, up_2]
+  down: [down_0, down_1, down_2]
+# Hypothesis: arrays already share eV; do not multiply by stored energy_unit=13.605698.
+scales: {hopping: 1.0, sigma: 1.0, mesh: 1.0, mu: 1.0, dc: 1.0}
+# Reuses physics_review entry format. Replace status/evidence only with real evidence.
+definitions:
+  energy_unit: {value: eV, status: assumed, evidence: null}
+  basis: {value: orthonormal_bands_local_correlated, status: assumed, evidence: null}
+  target_semantics: {value: impurity_before_dc, status: assumed, evidence: null}
+  reference_semantics: {value: impurity_green, status: assumed, evidence: null}
+  chemical_potential: {value: same_energy_zero_and_stage, status: assumed, evidence: null}
+  double_counting: {value: local_potential_same_stage, status: assumed, evidence: null}
+  block_mapping: {value: listed_scalar_blocks_in_local_orbital_order, status: assumed, evidence: null}
+  stage_alignment: {value: selected_sigma_green_mu_dc_correspond, status: assumed, evidence: null}

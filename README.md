@@ -1,6 +1,11 @@
 
 # DMFT Self-Energy
 
+The [single-run SVO reference adapter](docs/material_reference.md) now connects
+explicit archive fields to the Matsubara lattice kernel, including active band
+counts, symmetry and local rotations. Its first conditional comparison closely
+matches stored G, without certifying units, solver mapping or DMFT convergence.
+
 [Lattice error propagation](docs/lattice_error_propagation.md) compares full
 complex reference/predicted self-energies on one fixed synthetic Hamiltonian.
 It reuses ED and frozen causal checkpoints, retains Matsubara-only models as

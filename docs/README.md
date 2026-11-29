@@ -1,5 +1,8 @@
 # Documentation
 
+[material_reference.md](material_reference.md) documents the one-run non-SOC
+SVO adapter, conditional reference reproduction and remaining source evidence.
+
 [lattice_error_propagation.md](lattice_error_propagation.md) connects complex ED
 and frozen causal Sigma exports to matched lattice DOS/path error comparisons.
 
