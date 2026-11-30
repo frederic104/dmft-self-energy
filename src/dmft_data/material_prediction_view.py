@@ -7,8 +7,10 @@ from pathlib import Path
 import joblib
 import numpy as np
 
+from .ed_report import write_csv
 from .learning.data import load_json
 from .learning.models import decode, encode
+from .material_group_diagnostic import diagnose
 from .plotting import prediction_figure
 from .provenance import sha256_file
 
@@ -22,6 +24,7 @@ def visualize(
     seed: int = 0,
     candidate: int | None = None,
     require_split: str | None = None,
+    group_diagnostic: bool = False,
 ) -> dict:
     """Predict one prepared run; identify its split and never call it a new test.
 
@@ -59,7 +62,11 @@ def visualize(
     if len(roles) != 1:
         raise ValueError("Record must belong to exactly one recorded split")
     if require_split is not None and roles[0] != require_split:
-        raise ValueError(f"Required split {require_split}; source belongs to {roles[0]}")
+        raise ValueError(
+            f"Required split {require_split}; source belongs to {roles[0]}"
+        )
+    if group_diagnostic and roles != ["validation"]:
+        raise ValueError("Group diagnostic is validation only")
     layout = load_json(experiment / "feature_layout.json")
     if (
         layout["input_blocks"] != manifest["input_blocks"]
@@ -117,6 +124,23 @@ def visualize(
     reference = targets[idx]
     if predicted.shape != reference.shape or not np.isfinite(predicted).all():
         raise ValueError("Model output does not match finite reference layout")
+    diagnostic = None
+    if group_diagnostic:
+        diagnostic = diagnose(
+            inputs,
+            targets,
+            meshes,
+            manifest["records"],
+            idx,
+            splits,
+            layout,
+            model,
+            metrics["candidates"][candidate],
+        )
+        if not np.allclose(
+            diagnostic[1]["selected_prediction"], predicted, rtol=1e-12, atol=1e-12
+        ):
+            raise ValueError("Single-run and diagnostic predictions differ")
     output.mkdir(parents=True)
     prediction_figure(
         output / "sigma_comparison.png",
@@ -167,6 +191,18 @@ def visualize(
         "interpretation": "Single-run exploratory inference. Train/validation/test role describes the original group split; no new independent test. Input/target meanings, units and convergence remain unresolved.",
         "provenance_note": "Model hash is observed now, not an authenticated original training hash. Only load trusted joblib files.",
     }
+    if diagnostic is not None:
+        info, values, rows = diagnostic
+        np.savez_compressed(output / "group_diagnostic.npz", **values)
+        write_csv(output / "group_diagnostic.csv", rows)
+        summary["group_diagnostic"] = info
+        summary["group_diagnostic_code_sha256"] = sha256_file(
+            Path(__file__).with_name("material_group_diagnostic.py")
+        )
+        summary["group_diagnostic_artifacts_sha256"] = {
+            name: sha256_file(output / name)
+            for name in ("group_diagnostic.npz", "group_diagnostic.csv")
+        }
     (output / "summary.json").write_text(
         json.dumps(summary, indent=2) + "\n", encoding="utf-8"
     )
@@ -187,6 +223,11 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--require-split", choices=["train", "validation", "test"])
     parser.add_argument(
+        "--group-diagnostic",
+        action="store_true",
+        help="Validation only: decompose run versus original group-mean errors",
+    )
+    parser.add_argument(
         "--candidate",
         type=int,
         help="Existing candidate index; default saved validation winner",
@@ -202,6 +243,7 @@ def main() -> None:
         args.seed,
         args.candidate,
         args.require_split,
+        args.group_diagnostic,
     )
     print(
         f"Saved comparison; original split: {result['split']}; native RMSE: {result['rmse_complex_native']:.6g}"

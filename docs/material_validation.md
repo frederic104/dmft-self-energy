@@ -1,5 +1,9 @@
 # Existing validation run: freeze the comparison before model improvement
 
+The user has now completed this probe and Sigma export. Follow
+[the CVO reference/group diagnostic](cvo_reference_and_group.md) for the next
+conditional reconstruction and the original run/group discrepancy analysis.
+
 Question: does the Sigma-to-G behavior seen on SVO persist on the existing
 validation material? Keep the existing models and preprocessing fixed. The
 next decision is whether a representation advantage survives outside the

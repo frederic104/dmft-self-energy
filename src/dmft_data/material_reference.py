@@ -306,7 +306,7 @@ def run(source, config_path, output, *, exploratory=False):
                 )
                 ax.legend(fontsize=7)
     fig.suptitle(
-        "Conditional SVO reference comparison"
+        "Conditional material reference comparison"
         if unresolved
         else "Declared-convention reference comparison"
     )

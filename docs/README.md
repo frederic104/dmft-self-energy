@@ -1,5 +1,9 @@
 # Documentation
 
+[cvo_reference_and_group.md](cvo_reference_and_group.md) connects the observed
+CVO schema to an explicit conditional reference and decomposes the discrepancy
+between single-run and original group-mean validation errors without fitting.
+
 [material_validation.md](material_validation.md) records the user-reported SVO
 pilot and the nominated CVO validation run, with a source/schema probe and
 split-enforced exports before defining its lattice reference contract.
