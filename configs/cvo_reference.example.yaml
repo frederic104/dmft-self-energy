@@ -1,0 +1,28 @@
+# Nominated CVO archive: user-reported PR57 inspection, 2026-11-30.
+# Observed schema supports an attempted reconstruction, not verified conventions.
+# Preserve the unresolved CVO material label. No mu/DC fitting or unit search.
+source_sha256: a925cbd02e05180f46a08d0e21580f9271bf32823aceb2c9367d2028553b3001
+positive_frequency_count: 64
+paths:
+  dft: /dft_input
+  symmetry: /dft_symmcorr_input
+  sigma: /dmft_output/Sigma_iw
+  reference: /dmft_output/G_iw
+  mu: /user_data/chemical_potential
+  dc: {up: /user_data/dc_imp/0/up, down: /user_data/dc_imp/0/down}
+# Hypothesis: scalar block suffix is local orbital index; not established by names.
+blocks:
+  up: [up_0, up_1, up_2]
+  down: [down_0, down_1, down_2]
+# Hypothesis: arrays already share eV. The stored energy_unit=13.605698
+# does not by itself establish which archived arrays need conversion.
+scales: {hopping: 1.0, sigma: 1.0, mesh: 1.0, mu: 1.0, dc: 1.0}
+definitions:
+  energy_unit: {value: eV, status: assumed, evidence: null}
+  basis: {value: orthonormal_bands_local_correlated, status: assumed, evidence: null}
+  target_semantics: {value: impurity_before_dc, status: assumed, evidence: null}
+  reference_semantics: {value: impurity_green, status: assumed, evidence: null}
+  chemical_potential: {value: same_energy_zero_and_stage, status: assumed, evidence: null}
+  double_counting: {value: local_potential_same_stage, status: assumed, evidence: null}
+  block_mapping: {value: listed_scalar_blocks_in_local_orbital_order, status: assumed, evidence: null}
+  stage_alignment: {value: selected_sigma_green_mu_dc_correspond, status: assumed, evidence: null}

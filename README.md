@@ -1,6 +1,10 @@
 
 # DMFT Self-Energy
 
+The [CVO reference and group diagnostic](docs/cvo_reference_and_group.md)
+extends the pilot to the nominated validation archive under explicit assumed
+conventions and explains run/group Sigma error differences using saved models.
+
 The [current-data material pilot](docs/material_pilot.md) exports predictions
 from existing baseline checkpoints and propagates them through the matched
 reference lattice. It separates model-induced G errors from reference residuals
