@@ -52,7 +52,16 @@ def test_frozen_evaluation_matches_legacy_without_fitting(tmp_path, monkeypatch)
     monkeypatch.setattr(Baseline, "fit", no_fit)
     monkeypatch.setattr("sklearn.preprocessing.StandardScaler.fit", no_fit)
     monkeypatch.setattr("sklearn.decomposition.PCA.fit", no_fit)
+    arrays_hash_reads = []
+
+    def counted_hash(path):
+        if path == (tmp_path / "prepared/arrays.npz"):
+            arrays_hash_reads.append(path)
+        return sha256_file(path)
+
+    monkeypatch.setattr("dmft_data.learning.experiment.sha256_file", counted_hash)
     final = evaluate_test(experiment, tmp_path / "heldout")
+    assert len(arrays_hash_reads) == 1
     assert final["test"] == legacy["test"]
     assert final["selected_candidate"] == development["selected_candidate"]
     assert final["refit"] is False

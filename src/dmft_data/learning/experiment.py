@@ -72,11 +72,14 @@ def causality_metrics(values: np.ndarray, tolerance=1e-10) -> dict:
     }
 
 
-def _prepared_data(config, root, *, require_test, roles):
+def _prepared_data(config, root, *, require_test, roles, frozen_arrays_sha256=None):
     """Validate one immutable prepared snapshot; aggregate only requested roles."""
     prepared = (root / config["prepared"]).resolve()
     manifest = load_json(prepared / "manifest.json")
-    if sha256_file(prepared / "arrays.npz") != manifest.get("arrays_sha256"):
+    arrays_sha256 = sha256_file(prepared / "arrays.npz")
+    if frozen_arrays_sha256 is not None and arrays_sha256 != frozen_arrays_sha256:
+        raise ValueError("Frozen prepared data changed: arrays.npz")
+    if arrays_sha256 != manifest.get("arrays_sha256"):
         raise ValueError("Prepared arrays checksum differs from the manifest")
     with np.load(prepared / "arrays.npz", allow_pickle=False) as stored:
         x, y, meshes = stored["inputs"], stored["targets"], stored["meshes"]
@@ -469,16 +472,16 @@ def evaluate_test(experiment: Path, output: Path) -> dict:
             "Frozen selection differs from validation-selected candidate/seeds"
         )
     prepared = Path(selection["prepared"])
-    for name, key in (
-        ("manifest.json", "prepared_manifest_sha256"),
-        ("arrays.npz", "prepared_arrays_sha256"),
-    ):
-        if sha256_file(prepared / name) != selection[key]:
-            raise ValueError(f"Frozen prepared data changed: {name}")
+    if sha256_file(prepared / "manifest.json") != selection["prepared_manifest_sha256"]:
+        raise ValueError("Frozen prepared data changed: manifest.json")
     config = load_json(experiment / "config.json")
     config["prepared"] = str(prepared)
     _, manifest, records, _, y, meshes, splits, grouped = _prepared_data(
-        config, experiment, require_test=True, roles=("test",)
+        config,
+        experiment,
+        require_test=True,
+        roles=("test",),
+        frozen_arrays_sha256=selection["prepared_arrays_sha256"],
     )
     checkpoints = selection["checkpoints"]
     for entry in checkpoints:
