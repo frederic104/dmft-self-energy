@@ -1,0 +1,151 @@
+{
+  "scope": "Recomputed saved CVO reference and group errors; no fitting or checkpoint loading.",
+  "source_sha256": "a925cbd02e05180f46a08d0e21580f9271bf32823aceb2c9367d2028553b3001",
+  "reference_summary_sha256": "a49fd920ea05bc1b52dff9d9adaf65c624cff04ef8706ed68e2b937982781cc8",
+  "reference_rms": 0.03504024899631275,
+  "reference_first_8_rms": 0.09722342878647602,
+  "unverified_contract": [
+    "energy_unit",
+    "basis",
+    "target_semantics",
+    "reference_semantics",
+    "chemical_potential",
+    "double_counting",
+    "block_mapping",
+    "stage_alignment"
+  ],
+  "group_results": [
+    {
+      "candidate": 0,
+      "model": {
+        "name": "mean"
+      },
+      "actual_dimension": null,
+      "input_shift_rms": 3.896918836645558e-17,
+      "window": "full",
+      "frequency_count": 64,
+      "group_error_rms": 0.11749971587030743,
+      "prediction_shift_rms": 0.0,
+      "negative_target_shift_rms": 0.12779374424794782,
+      "cross_group_error_prediction_shift": 0.0,
+      "cross_group_error_negative_target_shift": -0.010510414512766112,
+      "cross_prediction_shift_negative_target_shift": 0.0,
+      "single_run_rms": 0.14009643031050706,
+      "mse_identity_residual": 1.734723475976807e-18
+    },
+    {
+      "candidate": 1,
+      "model": {
+        "name": "nearest"
+      },
+      "actual_dimension": null,
+      "input_shift_rms": 3.896918836645558e-17,
+      "window": "full",
+      "frequency_count": 64,
+      "group_error_rms": 0.05294502759129771,
+      "prediction_shift_rms": 0.0,
+      "negative_target_shift_rms": 0.12779374424794782,
+      "cross_group_error_prediction_shift": 0.0,
+      "cross_group_error_negative_target_shift": -0.007630781629009017,
+      "cross_prediction_shift_negative_target_shift": 0.0,
+      "single_run_rms": 0.10725500168544194,
+      "mse_identity_residual": 8.673617379884035e-19
+    },
+    {
+      "candidate": 2,
+      "model": {
+        "alpha": 1.0,
+        "latent_dimension": 4,
+        "name": "pca_ridge"
+      },
+      "actual_dimension": 4,
+      "input_shift_rms": 3.896918836645558e-17,
+      "window": "full",
+      "frequency_count": 64,
+      "group_error_rms": 0.06541392843401879,
+      "prediction_shift_rms": 5.845100062669535e-17,
+      "negative_target_shift_rms": 0.12779374424794782,
+      "cross_group_error_prediction_shift": 1.3246019609944103e-18,
+      "cross_group_error_negative_target_shift": -0.00910864257935419,
+      "cross_prediction_shift_negative_target_shift": -1.6255605018501297e-19,
+      "single_run_rms": 0.10724542191966349,
+      "mse_identity_residual": 0.0
+    },
+    {
+      "candidate": 3,
+      "model": {
+        "alpha": 1.0,
+        "latent_dimension": 8,
+        "name": "pca_ridge"
+      },
+      "actual_dimension": 6,
+      "input_shift_rms": 3.896918836645558e-17,
+      "window": "full",
+      "frequency_count": 64,
+      "group_error_rms": 0.06540084604757554,
+      "prediction_shift_rms": 7.641320718590805e-17,
+      "negative_target_shift_rms": 0.12779374424794782,
+      "cross_group_error_prediction_shift": 1.5493388725897686e-18,
+      "cross_group_error_negative_target_shift": -0.009105991789289822,
+      "cross_prediction_shift_negative_target_shift": -2.9110339685435275e-19,
+      "single_run_rms": 0.1072498016005566,
+      "mse_identity_residual": 0.0
+    }
+  ],
+  "saved_propagation_aggregates": [
+    {
+      "candidate": 0,
+      "sigma_rms": 0.14009643031050706,
+      "propagated_g_rms": 0.1138735504247558,
+      "total_g_rms": 0.11421503462353837
+    },
+    {
+      "candidate": 1,
+      "sigma_rms": 0.10725500168544194,
+      "propagated_g_rms": 0.04261147255876761,
+      "total_g_rms": 0.04955372088974755
+    },
+    {
+      "candidate": 2,
+      "sigma_rms": 0.10724542191966349,
+      "propagated_g_rms": 0.024759865905627215,
+      "total_g_rms": 0.047263474466052495
+    },
+    {
+      "candidate": 3,
+      "sigma_rms": 0.10724980160055664,
+      "propagated_g_rms": 0.024663729127465873,
+      "total_g_rms": 0.04717995640871145
+    }
+  ],
+  "svo_source_sha256": "4cfff84764d8f13b9fafd8f4aeef6fcd771c87e8f4eb43e347befa050b2e6526",
+  "svo_top_level_groups": [
+    "dft_input",
+    "dft_misc_input",
+    "dft_parproj_input",
+    "dft_symmcorr_input",
+    "dft_symmpar_input",
+    "dmft_output",
+    "user_data"
+  ],
+  "svo_small_metadata": {
+    "/user_data/chemical_potential": 0.024190458378013074,
+    "/dmft_output/iterations": 55,
+    "/dft_input/SO": 0,
+    "/dft_input/SP": 0,
+    "/dft_input/charge_below": 40.0,
+    "/dft_input/density_required": 40.9999999999,
+    "/dft_input/energy_unit": 13.605698,
+    "/dft_input/k_dep_projection": 1,
+    "/dft_input/n_corr_shells": 1,
+    "/dft_input/n_inequiv_shells": 1,
+    "/dft_input/n_k": 10,
+    "/dft_input/n_shells": 10,
+    "/dft_input/symm_op": 1,
+    "/dft_input/use_rotations": 1
+  },
+  "versions": {
+    "numpy": "2.5.2",
+    "h5py": "3.16.0"
+  }
+}

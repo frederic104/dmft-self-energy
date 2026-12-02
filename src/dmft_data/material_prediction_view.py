@@ -67,6 +67,8 @@ def visualize(
         )
     if group_diagnostic and roles != ["validation"]:
         raise ValueError("Group diagnostic is validation only")
+    if metrics.get("test_status") == "deferred" and roles == ["test"]:
+        raise ValueError("Reserved test export is deferred; use frozen evaluate-test")
     layout = load_json(experiment / "feature_layout.json")
     if (
         layout["input_blocks"] != manifest["input_blocks"]
@@ -108,7 +110,7 @@ def visualize(
     candidate = selected_candidate if candidate is None else candidate
     if type(candidate) is not int or not 0 <= candidate < len(metrics["candidates"]):
         raise ValueError("Candidate index is not present in the saved experiment")
-    if seed not in [entry["seed"] for entry in metrics["test"]]:
+    if seed not in [entry["seed"] for entry in metrics["candidates"][candidate]["seeds"]]:
         raise ValueError("Seed not recorded in experiment")
     model_path = experiment / f"candidate_{candidate}_seed_{seed}.joblib"
     digest = sha256_file(model_path)

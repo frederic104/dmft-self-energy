@@ -1,0 +1,457 @@
+{
+  "record": 17215589,
+  "file": "Data Files.zip",
+  "archive_size": 714035484,
+  "scope": "HTTP byte ranges for ZIP directory; no file payload extracted or saved",
+  "central_directory_sha256": "613ce73186d862723c3a6be5f2d32d629bc3dcf6c186af3438c7c402cf33a9d6",
+  "entries": [
+    {
+      "name": "Data Files/",
+      "uncompressed_size": 0
+    },
+    {
+      "name": "Data Files/SVO/",
+      "uncompressed_size": 0
+    },
+    {
+      "name": "Data Files/SNO/",
+      "uncompressed_size": 0
+    },
+    {
+      "name": "Data Files/.DS_Store",
+      "uncompressed_size": 8196
+    },
+    {
+      "name": "__MACOSX/Data Files/._.DS_Store",
+      "uncompressed_size": 120
+    },
+    {
+      "name": "Data Files/BNO/",
+      "uncompressed_size": 0
+    },
+    {
+      "name": "Data Files/BVO/",
+      "uncompressed_size": 0
+    },
+    {
+      "name": "Data Files/CVO/",
+      "uncompressed_size": 0
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup540000.h5",
+      "uncompressed_size": 22093833
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup540000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup580000.h5",
+      "uncompressed_size": 22334056
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup580000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup460000.h5",
+      "uncompressed_size": 22314435
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup460000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup620000.h5",
+      "uncompressed_size": 21246571
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup620000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup440000.h5",
+      "uncompressed_size": 22337195
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup440000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup560000.h5",
+      "uncompressed_size": 21928176
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup560000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup480000.h5",
+      "uncompressed_size": 25525880
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup480000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup680000.h5",
+      "uncompressed_size": 19680933
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup680000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup640000.h5",
+      "uncompressed_size": 20905543
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup640000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup520000.h5",
+      "uncompressed_size": 22370932
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup520000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup80000.h5",
+      "uncompressed_size": 22573349
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup80000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup400000.h5",
+      "uncompressed_size": 22434455
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup400000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup660000.h5",
+      "uncompressed_size": 20451692
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup660000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup60000.h5",
+      "uncompressed_size": 22654736
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup60000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup420000.h5",
+      "uncompressed_size": 21953774
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup420000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup500000.h5",
+      "uncompressed_size": 22234306
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup500000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup120000.h5",
+      "uncompressed_size": 22094115
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup120000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup280000.h5",
+      "uncompressed_size": 22322707
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup280000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup360000.h5",
+      "uncompressed_size": 22445606
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup360000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup240000.h5",
+      "uncompressed_size": 22425952
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup240000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup100000.h5",
+      "uncompressed_size": 22342589
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup100000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup260000.h5",
+      "uncompressed_size": 22340083
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup260000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup380000.h5",
+      "uncompressed_size": 22019750
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup380000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup340000.h5",
+      "uncompressed_size": 21853271
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup340000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup300000.h5",
+      "uncompressed_size": 22273927
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup300000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup90000.h5",
+      "uncompressed_size": 22663776
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup90000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup50000.h5",
+      "uncompressed_size": 22537949
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup50000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup220000.h5",
+      "uncompressed_size": 22471855
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup220000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup140000.h5",
+      "uncompressed_size": 22340544
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup140000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup180000.h5",
+      "uncompressed_size": 22249453
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup180000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup200000.h5",
+      "uncompressed_size": 22115637
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup200000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup70000.h5",
+      "uncompressed_size": 22814615
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup70000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup320000.h5",
+      "uncompressed_size": 22028842
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup320000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SVO/svo_beta40_nwarmup160000.h5",
+      "uncompressed_size": 22143019
+    },
+    {
+      "name": "__MACOSX/Data Files/SVO/._svo_beta40_nwarmup160000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SNO/SNO_beta40_nwarmup350000.h5",
+      "uncompressed_size": 12395094
+    },
+    {
+      "name": "Data Files/SNO/SNO_beta40_nwarmup250000.h5",
+      "uncompressed_size": 12269756
+    },
+    {
+      "name": "Data Files/SNO/.DS_Store",
+      "uncompressed_size": 8196
+    },
+    {
+      "name": "__MACOSX/Data Files/SNO/._.DS_Store",
+      "uncompressed_size": 120
+    },
+    {
+      "name": "Data Files/SNO/SNO_beta40_nwarmup50000.h5",
+      "uncompressed_size": 12521396
+    },
+    {
+      "name": "Data Files/SNO/beta-variation/",
+      "uncompressed_size": 0
+    },
+    {
+      "name": "Data Files/SNO/SNO_beta40_nwarmup500000.h5",
+      "uncompressed_size": 12096212
+    },
+    {
+      "name": "Data Files/SNO/SNO_beta40_nwarmup150000.h5",
+      "uncompressed_size": 10272513
+    },
+    {
+      "name": "Data Files/SNO/SNO_beta40_nwarmup400000.h5",
+      "uncompressed_size": 12296505
+    },
+    {
+      "name": "Data Files/SNO/SNO_beta40_nwarmup100000.h5",
+      "uncompressed_size": 10208927
+    },
+    {
+      "name": "Data Files/SNO/SNO_beta40_nwarmup450000.h5",
+      "uncompressed_size": 12371007
+    },
+    {
+      "name": "Data Files/SNO/SNO_beta40_nwarmup200000.h5",
+      "uncompressed_size": 14167891
+    },
+    {
+      "name": "Data Files/SNO/SNO_beta40_nwarmup300000.h5",
+      "uncompressed_size": 12232117
+    },
+    {
+      "name": "Data Files/BNO/BNO.h5",
+      "uncompressed_size": 10418988
+    },
+    {
+      "name": "Data Files/BVO/BVO_beta40_nwarmup150000.h5",
+      "uncompressed_size": 12162671
+    },
+    {
+      "name": "Data Files/BVO/.DS_Store",
+      "uncompressed_size": 6148
+    },
+    {
+      "name": "__MACOSX/Data Files/BVO/._.DS_Store",
+      "uncompressed_size": 120
+    },
+    {
+      "name": "Data Files/BVO/BVO_beta40_nwarmup250000.h5",
+      "uncompressed_size": 12623326
+    },
+    {
+      "name": "Data Files/BVO/BVO_beta40_nwarmup350000.h5",
+      "uncompressed_size": 12648547
+    },
+    {
+      "name": "Data Files/BVO/BVO_beta40_nwarmup300000.h5",
+      "uncompressed_size": 12625569
+    },
+    {
+      "name": "Data Files/BVO/BVO_beta40_nwarmup200000.h5",
+      "uncompressed_size": 12832235
+    },
+    {
+      "name": "Data Files/BVO/BVO_beta40_nwarmup100000.h5",
+      "uncompressed_size": 12978358
+    },
+    {
+      "name": "Data Files/CVO/CVO_beta40_nwarmup100000.h5",
+      "uncompressed_size": 13212680
+    },
+    {
+      "name": "Data Files/CVO/.DS_Store",
+      "uncompressed_size": 6148
+    },
+    {
+      "name": "__MACOSX/Data Files/CVO/._.DS_Store",
+      "uncompressed_size": 120
+    },
+    {
+      "name": "Data Files/CVO/CVO_beta40_nwarmup200000.h5",
+      "uncompressed_size": 12734087
+    },
+    {
+      "name": "Data Files/CVO/CVO_beta40_nwarmup300000.h5",
+      "uncompressed_size": 14556194
+    },
+    {
+      "name": "Data Files/CVO/CVO_beta40_nwarmup350000.h5",
+      "uncompressed_size": 14588104
+    },
+    {
+      "name": "Data Files/CVO/CVO_beta40_nwarmup250000.h5",
+      "uncompressed_size": 12607680
+    },
+    {
+      "name": "Data Files/CVO/CVO_beta40_nwarmup150000.h5",
+      "uncompressed_size": 10436509
+    },
+    {
+      "name": "__MACOSX/Data Files/CVO/._CVO_beta40_nwarmup150000.h5",
+      "uncompressed_size": 220
+    },
+    {
+      "name": "Data Files/SNO/beta-variation/SNO_beta20_nwarmup150000.h5",
+      "uncompressed_size": 14199375
+    },
+    {
+      "name": "Data Files/SNO/beta-variation/SNO_beta100_nwarmup150000.h5",
+      "uncompressed_size": 15123259
+    },
+    {
+      "name": "Data Files/SNO/beta-variation/SNO_beta60_nwarmup150000.h5",
+      "uncompressed_size": 12863147
+    },
+    {
+      "name": "Data Files/SNO/beta-variation/SNO_beta40_nwarmup150000.h5",
+      "uncompressed_size": 10272513
+    },
+    {
+      "name": "Data Files/SNO/beta-variation/SNO_beta80_nwarmup150000.h5",
+      "uncompressed_size": 12979414
+    }
+  ]
+}

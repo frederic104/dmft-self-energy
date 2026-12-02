@@ -1,0 +1,38 @@
+{
+  "review_date": "2026-12-02",
+  "base_commit": "625ce3805a7909765e4c453e597f930a97a6448a",
+  "branch": "feature/input-provenance-and-evaluation",
+  "real_material_training_performed": false,
+  "raw_or_prepared_arrays_transferred": false,
+  "checkpoint_inference_performed": false,
+  "producer_contacted": false,
+  "user_confirmed_no_separate_producer_records": true,
+  "zenodo_record": 17215589,
+  "archive_size_bytes": 714035484,
+  "archive_md5_from_record": "b327d572763a5446252693127d643220",
+  "zip_directory_entry_count": 112,
+  "actual_hdf5_file_count": 62,
+  "standalone_producer_script_or_log_entries": 0,
+  "archive_payloads_downloaded": false,
+  "paper_access": "Browser check page; article content not obtained",
+  "tests": {
+    "scope": "Learning, separate evaluation, physics diagnostics, material group/probe/views/pilot/reference",
+    "ruff": "passed for changed Python files",
+    "failed": 0,
+    "git_diff_check": "passed",
+    "passed": 62
+  },
+  "reproduction_script_sha256": {
+    "check_saved.py": "1bdafdb66090b0e1934d7096425661346b361f70a84b52b12adf5491f731e309",
+    "check_svo_candidates.py": "11f9d0b953fd62b479399eb62a9232ab08396d299ee5d3ede3dbe1a63c11484c",
+    "read_zip_directory.py": "7b084810a9920d58871008c55682e399283862ad03c87b19c0a2643d85a59314"
+  },
+  "final_review_date": "2026-12-03",
+  "packaged_script_sha256": {
+    "check_saved.py": "5862867cea78486965e8fb76d34acb48b3c9eb812b0eee2891a226425592b9ad",
+    "check_svo_candidates.py": "11f9d0b953fd62b479399eb62a9232ab08396d299ee5d3ede3dbe1a63c11484c",
+    "read_zip_directory.py": "7b084810a9920d58871008c55682e399283862ad03c87b19c0a2643d85a59314"
+  },
+  "packaged_scripts_match_executed_ast": true,
+  "formatting_note": "One import-spacing blank line was added to packaged check_saved.py; executed script hashes are preserved separately."
+}

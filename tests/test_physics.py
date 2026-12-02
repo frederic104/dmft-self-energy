@@ -28,6 +28,9 @@ def test_reports_and_plots_without_assuming_energy_units(tmp_path):
     prepare(config, tmp_path)
     run_experiment(config, tmp_path)
     report = diagnose(config, tmp_path)
+    assert report["evaluation_partition"] == "validation"
+    assert all(row["partition"] == "validation" for row in report["nearest_groups"])
+    assert not list((tmp_path / "experiment").glob("test_predictions*"))
     output = tmp_path / "experiment/physics_diagnostics"
     assert report["native_energy_unit"] is None
     assert report["nearest_groups"][0]["neighbors"]

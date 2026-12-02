@@ -65,7 +65,7 @@ def decompose(predicted: np.ndarray, reference: np.ndarray) -> dict:
 
 
 def _nearest_groups(
-    prepared: Path, experiment: Path, metrics: dict, manifest: dict
+    prepared: Path, experiment: Path, metrics: dict, manifest: dict, role="test"
 ) -> list:
     """Recover neighbor identities in the checkpoint's standardized feature space."""
     selected = metrics["selected_candidate"]
@@ -92,23 +92,25 @@ def _nearest_groups(
     _, _, train_groups = aggregate_groups(
         features, y, records, splits["train"]["indices"]
     )
-    x, _, test_groups = aggregate_groups(
-        features, y, records, splits["test"]["indices"]
+    x, _, evaluation_groups = aggregate_groups(
+        features, y, records, splits[role]["indices"]
     )
-    seed = metrics["test"][0]["seed"]
+    seed = metrics[role][0]["seed"]
     model = joblib.load(experiment / f"candidate_{selected}_seed_{seed}.joblib")
     distances, neighbors = model.model.kneighbors(
         model.x_scaler.transform(x), n_neighbors=min(3, len(train_groups))
     )
     return [
         {
-            "test_group": group,
+            "group": group,
+            "partition": role,
+            **({"test_group": group} if role == "test" else {}),
             "neighbors": [
                 {"group": train_groups[j], "standardized_feature_distance": float(d)}
                 for d, j in zip(distances[i], neighbors[i])
             ],
         }
-        for i, group in enumerate(test_groups)
+        for i, group in enumerate(evaluation_groups)
     ]
 
 
@@ -296,11 +298,12 @@ def diagnose(
     )
     output.mkdir(parents=True)
     blocks, seeds = [], []
-    neighbors = _nearest_groups(prepared, experiment, metrics, manifest)
-    for entry in metrics["test"]:
+    role = "validation" if metrics.get("test_status") == "deferred" else "test"
+    neighbors = _nearest_groups(prepared, experiment, metrics, manifest, role)
+    for entry in metrics[role]:
         seed = entry["seed"]
         with np.load(
-            experiment / f"test_predictions_seed_{seed}.npz", allow_pickle=False
+            experiment / f"{role}_predictions_seed_{seed}.npz", allow_pickle=False
         ) as saved:
             predicted, reference, meshes = (
                 saved["predicted"],
@@ -372,6 +375,7 @@ def diagnose(
             )
     report = {
         "task": metrics["task"],
+        "evaluation_partition": role,
         "convergence_status": "not_assessed",
         "definitions": definitions,
         "unresolved_definitions": unresolved,
@@ -425,7 +429,7 @@ def diagnose(
     lines += ["", "## Stored prediction errors", ""]
     for neighbor in neighbors:
         lines.append(
-            f"- {neighbor['test_group']} nearest: {neighbor['neighbors'][0]['group']} (standardized input space)."
+            f"- {neighbor['group']} nearest: {neighbor['neighbors'][0]['group']} (standardized input space; {neighbor['partition']})."
         )
     for entry in seeds:
         lines.append(

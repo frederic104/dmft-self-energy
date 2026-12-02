@@ -55,11 +55,9 @@ def causality_metrics(values: np.ndarray, tolerance=1e-10) -> dict:
     }
 
 
-def run_experiment(config: dict, root: Path) -> dict:
+def _prepared_data(config, root, *, require_test, roles):
+    """Validate one immutable prepared snapshot; aggregate only requested roles."""
     prepared = (root / config["prepared"]).resolve()
-    output = (root / config["experiment"]).resolve()
-    if output.exists():
-        raise FileExistsError(f"Use a new experiment directory: {output}")
     manifest = load_json(prepared / "manifest.json")
     if sha256_file(prepared / "arrays.npz") != manifest.get("arrays_sha256"):
         raise ValueError("Prepared arrays checksum differs from the manifest")
@@ -71,13 +69,15 @@ def run_experiment(config: dict, root: Path) -> dict:
     prepared_config = manifest.get("config", {})
     for key, default in (("selection", {}), ("positive_frequency_count", 64)):
         if prepared_config.get(key, default) != config.get(key, default):
-            raise ValueError(f"Training {key} differs from prepared data; prepare again")
+            raise ValueError(
+                f"Training {key} differs from prepared data; prepare again"
+            )
     for key in ("input_semantics", "target_semantics"):
         if len({r.get(key) or "unresolved" for r in records}) > 1:
             raise ValueError(f"Use separate experiments for different {key}")
     if len(x) != len(records):
         raise ValueError("Prepared arrays and manifest sample counts differ")
-    splits = blocked_partition(records, config["split"])
+    splits = blocked_partition(records, config["split"], require_test=require_test)
     # Exact paired duplicates cannot provide an independent evaluation.
     for left, right in (
         ("train", "validation"),
@@ -111,15 +111,81 @@ def run_experiment(config: dict, root: Path) -> dict:
                 raise ValueError("Cannot average replicas on different meshes")
             members = [records[i] for i in indices if records[i]["group_id"] == group]
             for key in [
-                "material", "beta", "input_semantics", "target_semantics",
-                "input_path", "target_path", *parameter_features,
+                "material",
+                "beta",
+                "input_semantics",
+                "target_semantics",
+                "input_path",
+                "target_path",
+                *parameter_features,
             ]:
                 if len({str(r.get(key)) for r in members}) != 1:
                     raise ValueError(f"Inconsistent {key} within replica group {group}")
     grouped = {
-        role: aggregate_groups(features, y, records, indices)
-        for role, indices in splits.items()
+        role: aggregate_groups(features, y, records, splits[role]) for role in roles
     }
+    return prepared, manifest, records, x, y, meshes, splits, grouped
+
+
+def _metric_options(config):
+    evaluation = config.get("evaluation", {})
+    options = {
+        "low_count": evaluation.get("low_frequency_count", 10),
+        "floor": evaluation.get("relative_rms_floor", 1e-12),
+    }
+    if (
+        type(options["low_count"]) is not int
+        or options["low_count"] < 1
+        or not np.isfinite(options["floor"])
+        or options["floor"] <= 0
+    ):
+        raise ValueError(
+            "Evaluation frequency count and finite RMS floor must be positive"
+        )
+    return options
+
+
+def _score_test(models, seeds, grouped, meshes, records, splits, output, options):
+    test_x, test_y, test_groups = grouped["test"]
+    test_mesh = np.stack(
+        [
+            meshes[next(i for i in splits["test"] if records[i]["group_id"] == group)]
+            for group in test_groups
+        ]
+    )
+    tests = []
+    for seed, model in zip(seeds, models, strict=True):
+        prediction = decode(model.predict(test_x), test_y.shape[1:])
+        np.savez_compressed(
+            output / f"test_predictions_seed_{seed}.npz",
+            predicted=prediction,
+            reference=test_y,
+            groups=np.asarray(test_groups),
+            meshes=test_mesh,
+        )
+        tests.append(
+            {
+                "seed": seed,
+                "errors": error_metrics(prediction, test_y, **options),
+                "prediction_causality": causality_metrics(prediction),
+                "reference_causality": causality_metrics(test_y),
+            }
+        )
+    return tests
+
+
+def run_experiment(config: dict, root: Path, *, validation_only: bool = True) -> dict:
+    """Fit/select on development data; legacy combined scoring is explicit opt-in."""
+    output = (root / config["experiment"]).resolve()
+    if output.exists():
+        raise FileExistsError(f"Use a new experiment directory: {output}")
+    roles = (
+        ("train", "validation") if validation_only else ("train", "validation", "test")
+    )
+    prepared, manifest, records, x, y, meshes, splits, grouped = _prepared_data(
+        config, root, require_test=not validation_only, roles=roles
+    )
+    parameter_features = config.get("parameter_features", [])
     train_x, train_y, _ = grouped["train"]
     validation_x, validation_y, _ = grouped["validation"]
     candidates = config.get(
@@ -135,20 +201,7 @@ def run_experiment(config: dict, root: Path) -> dict:
     seeds = config.get("seeds", [0])
     if not seeds or len(set(seeds)) != len(seeds):
         raise ValueError("Specify distinct seeds")
-    evaluation = config.get("evaluation", {})
-    metric_options = {
-        "low_count": evaluation.get("low_frequency_count", 10),
-        "floor": evaluation.get("relative_rms_floor", 1e-12),
-    }
-    if (
-        type(metric_options["low_count"]) is not int
-        or metric_options["low_count"] < 1
-        or not np.isfinite(metric_options["floor"])
-        or metric_options["floor"] <= 0
-    ):
-        raise ValueError(
-            "Evaluation frequency count and finite RMS floor must be positive"
-        )
+    metric_options = _metric_options(config)
     output.mkdir(parents=True)
     write_json(output / "config.json", config)
     write_json(
@@ -167,15 +220,15 @@ def run_experiment(config: dict, root: Path) -> dict:
         {
             role: {
                 "indices": indices,
-                "groups": grouped[role][2],
+                "groups": list(dict.fromkeys(records[i]["group_id"] for i in indices)),
                 "sources": [records[i]["relative_source_path"] for i in indices],
             }
             for role, indices in splits.items()
         },
     )
-    scores, fitted = [], []
+    scores, fitted, validation_predictions = [], [], []
     for index, specification in enumerate(candidates):
-        seed_scores, models = [], []
+        seed_scores, models, predictions = [], [], []
         for seed in seeds:
             with warnings.catch_warnings(record=True) as caught:
                 warnings.simplefilter("always")
@@ -185,6 +238,7 @@ def run_experiment(config: dict, root: Path) -> dict:
             model.target_shape = y.shape[1:]
             model.training_groups = grouped["train"][2]
             prediction = decode(model.predict(validation_x), y.shape[1:])
+            predictions.append(prediction)
             metrics = error_metrics(prediction, validation_y, **metric_options)
             if model.pca is not None:
                 projected = model.pca.inverse_transform(
@@ -216,32 +270,36 @@ def run_experiment(config: dict, root: Path) -> dict:
             }
         )
         fitted.append(models)
+        validation_predictions.append(predictions)
     selected = min(range(len(scores)), key=lambda i: scores[i]["validation_rmse"])
-    # Test data are scored once for the validation-selected specification; no refit.
-    test_x, test_y, test_groups = grouped["test"]
-    test_mesh = np.stack(
+    validation_mesh = np.stack(
         [
-            meshes[next(i for i in splits["test"] if records[i]["group_id"] == group)]
-            for group in test_groups
+            meshes[
+                next(i for i in splits["validation"] if records[i]["group_id"] == group)
+            ]
+            for group in grouped["validation"][2]
         ]
     )
-    tests = []
-    for seed, model in zip(seeds, fitted[selected]):
-        prediction = decode(model.predict(test_x), y.shape[1:])
+    for seed, prediction in zip(seeds, validation_predictions[selected], strict=True):
         np.savez_compressed(
-            output / f"test_predictions_seed_{seed}.npz",
+            output / f"validation_predictions_seed_{seed}.npz",
             predicted=prediction,
-            reference=test_y,
-            groups=np.asarray(test_groups),
-            meshes=test_mesh,
+            reference=validation_y,
+            groups=np.asarray(grouped["validation"][2]),
+            meshes=validation_mesh,
         )
-        tests.append(
-            {
-                "seed": seed,
-                "errors": error_metrics(prediction, test_y, **metric_options),
-                "prediction_causality": causality_metrics(prediction),
-                "reference_causality": causality_metrics(test_y),
-            }
+    test_groups = list(dict.fromkeys(records[i]["group_id"] for i in splits["test"]))
+    tests = []
+    if not validation_only:
+        tests = _score_test(
+            fitted[selected],
+            seeds,
+            grouped,
+            meshes,
+            records,
+            splits,
+            output,
+            metric_options,
         )
     try:
         revision = subprocess.check_output(
@@ -271,6 +329,11 @@ def run_experiment(config: dict, root: Path) -> dict:
         "selected_candidate": selected,
         "test_groups": test_groups,
         "test": tests,
+        "validation": [
+            {"seed": entry["seed"], "errors": entry["validation"]}
+            for entry in scores[selected]["seeds"]
+        ],
+        "test_status": "deferred" if validation_only else "legacy_combined_evaluation",
         "prepared_manifest_sha256": sha256_file(prepared / "manifest.json"),
         "prepared_arrays_sha256": sha256_file(prepared / "arrays.npz"),
         "git_revision": revision,
@@ -285,6 +348,120 @@ def run_experiment(config: dict, root: Path) -> dict:
             "Sign checks alone do not establish causality, spectral accuracy, or filling.",
             "Real-frequency spectra and lattice DOS are not evaluated.",
         ],
+    }
+    write_json(output / "metrics.json", report)
+    write_json(
+        output / "selection.json",
+        {
+            "schema_version": 1,
+            "validation_only": validation_only,
+            "selected_candidate": selected,
+            "prepared": str(prepared),
+            "prepared_manifest_sha256": report["prepared_manifest_sha256"],
+            "prepared_arrays_sha256": report["prepared_arrays_sha256"],
+            "files_sha256": {
+                name: sha256_file(output / name)
+                for name in (
+                    "config.json",
+                    "metrics.json",
+                    "splits.json",
+                    "feature_layout.json",
+                )
+            },
+            "checkpoints": [
+                {
+                    "seed": seed,
+                    "file": f"candidate_{selected}_seed_{seed}.joblib",
+                    "sha256": sha256_file(
+                        output / f"candidate_{selected}_seed_{seed}.joblib"
+                    ),
+                }
+                for seed in seeds
+            ],
+            "provenance_note": "Hashes detect changes; they are not authenticated signatures.",
+        },
+    )
+    return report
+
+
+def evaluate_test(experiment: Path, output: Path) -> dict:
+    """Evaluate the frozen validation winner without fitting or changing selection.
+
+    Only use trusted local joblib checkpoints. A separate invocation does not
+    establish that the holdout was previously unseen or physically independent.
+    """
+    experiment, output = Path(experiment).resolve(), Path(output).resolve()
+    if output.exists():
+        raise FileExistsError(f"Use a new test output directory: {output}")
+    selection = load_json(experiment / "selection.json")
+    if selection.get("schema_version") != 1 or not selection.get("validation_only"):
+        raise ValueError("Requires a frozen validation-only experiment")
+    for name, expected in selection["files_sha256"].items():
+        if sha256_file(experiment / name) != expected:
+            raise ValueError(f"Frozen experiment changed: {name}")
+    metrics = load_json(experiment / "metrics.json")
+    selected = metrics["selected_candidate"]
+    expected_seeds = [
+        entry["seed"] for entry in metrics["candidates"][selected]["seeds"]
+    ]
+    if (
+        selection["selected_candidate"] != selected
+        or [entry["seed"] for entry in selection["checkpoints"]] != expected_seeds
+        or any(
+            entry["file"] != f"candidate_{selected}_seed_{entry['seed']}.joblib"
+            for entry in selection["checkpoints"]
+        )
+    ):
+        raise ValueError(
+            "Frozen selection differs from validation-selected candidate/seeds"
+        )
+    prepared = Path(selection["prepared"])
+    for name, key in (
+        ("manifest.json", "prepared_manifest_sha256"),
+        ("arrays.npz", "prepared_arrays_sha256"),
+    ):
+        if sha256_file(prepared / name) != selection[key]:
+            raise ValueError(f"Frozen prepared data changed: {name}")
+    config = load_json(experiment / "config.json")
+    config["prepared"] = str(prepared)
+    _, _, records, _, _, meshes, splits, grouped = _prepared_data(
+        config, experiment, require_test=True, roles=("test",)
+    )
+    checkpoints = selection["checkpoints"]
+    for entry in checkpoints:
+        if sha256_file(experiment / entry["file"]) != entry["sha256"]:
+            raise ValueError(f"Frozen checkpoint changed: {entry['file']}")
+    models = [joblib.load(experiment / entry["file"]) for entry in checkpoints]
+    output.mkdir(parents=True)
+    tests = _score_test(
+        models,
+        [entry["seed"] for entry in checkpoints],
+        grouped,
+        meshes,
+        records,
+        splits,
+        output,
+        _metric_options(config),
+    )
+    report = {
+        "status": "completed",
+        "phase": "frozen_holdout_evaluation",
+        "selected_candidate": selection["selected_candidate"],
+        "selection_sha256": sha256_file(experiment / "selection.json"),
+        "prepared_manifest_sha256": selection["prepared_manifest_sha256"],
+        "prepared_arrays_sha256": selection["prepared_arrays_sha256"],
+        "checkpoints": checkpoints,
+        "test_groups": grouped["test"][2],
+        "test": tests,
+        "refit": False,
+        "python": platform.python_version(),
+        "versions": {
+            p: importlib.metadata.version(p)
+            for p in ("numpy", "scikit-learn", "joblib")
+        },
+        "evaluation_code_sha256": sha256_file(Path(__file__)),
+        "holdout_independence": "not_certified_by_this_command",
+        "interpretation": "Previously inspected CVO/BVO remain exploratory. Separate execution does not create a new blind test.",
     }
     write_json(output / "metrics.json", report)
     return report

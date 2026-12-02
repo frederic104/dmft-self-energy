@@ -1,6 +1,12 @@
 
 # DMFT Self-Energy
 
+The [focused input-provenance follow-up](docs/upstream_data_contract.md)
+checks the Zenodo archive directory and bounded SVO input hypotheses, and updates
+the [CVO saved-result review](docs/cvo_reference_and_group.md). Producer assignments
+and convergence evidence remain missing. Training now defaults to validation-only;
+[frozen test evaluation](docs/learning_workflow.md) is a separate command.
+
 The [CVO reference and group diagnostic](docs/cvo_reference_and_group.md)
 extends the pilot to the nominated validation archive under explicit assumed
 conventions and explains run/group Sigma error differences using saved models.

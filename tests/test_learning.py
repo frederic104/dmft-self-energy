@@ -100,7 +100,7 @@ def test_selected_path_complex_mesh_and_metadata_only_blocks(tmp_path):
 def test_end_to_end_preparation_training_reload_and_reproducibility(tmp_path):
     config = setup_experiment(tmp_path)
     manifest = prepare(config, tmp_path)
-    report = run_experiment(config, tmp_path)
+    report = run_experiment(config, tmp_path, validation_only=False)
     assert manifest["sample_count"] == 8
     assert manifest["group_count"] == 4
     assert all(r["physical_state_id"] is None for r in manifest["records"])
@@ -121,7 +121,7 @@ def test_end_to_end_preparation_training_reload_and_reproducibility(tmp_path):
             model.x_scaler.mean_, x[splits["train"]["indices"]].mean(axis=0)
         )
     repeated = {**config, "experiment": "repeat"}
-    second = run_experiment(repeated, tmp_path)
+    second = run_experiment(repeated, tmp_path, validation_only=False)
     assert second["test"] == report["test"]
     assert report["candidates"][2]["seeds"][0]["actual_latent_dimension"] == 1
     assert (tmp_path / "experiment/test_predictions_seed_3.npz").is_file()
@@ -263,12 +263,12 @@ def test_exact_copies_cannot_cross_partitions(tmp_path):
 def test_test_values_cannot_change_validation_selection(tmp_path):
     config = setup_experiment(tmp_path)
     prepare(config, tmp_path)
-    original = run_experiment(config, tmp_path)
+    original = run_experiment(config, tmp_path, validation_only=False)
     for replica in (0, 1):
         write_run(tmp_path / "raw/BVO" / f"run{replica}.h5", 20 + replica * 0.01)
     changed = {**config, "prepared": "changed_prepared", "experiment": "changed_test"}
     prepare(changed, tmp_path)
-    repeated = run_experiment(changed, tmp_path)
+    repeated = run_experiment(changed, tmp_path, validation_only=False)
     assert original["selected_candidate"] == repeated["selected_candidate"]
     assert original["candidates"] == repeated["candidates"]
     assert (

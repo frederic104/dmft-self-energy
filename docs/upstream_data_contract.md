@@ -1,5 +1,85 @@
 # Source evidence and the minimum material-data contract
 
+## Focused follow-up: 2026-12-02
+
+The v0.1.0 baseline remains at `625ce3805a7909765e4c453e597f930a97a6448a`.
+The user confirmed that no separate producer scripts or iteration logs were
+received. No author was contacted. This follow-up did not train a material model.
+
+The [Zenodo API](https://zenodo.org/api/records/17215589) was retrieved successfully.
+It lists one `Data Files.zip`, 714,035,484 bytes, with metadata-reported MD5
+`b327d572763a5446252693127d643220`. HTTP byte ranges were used to read its ZIP
+directory only; the archive was not downloaded and no HDF5 payload was extracted.
+The directory has 112 entries: 62 actual HDF5 files, directories and macOS
+metadata. There are no separate producer scripts, parameter files or logs in
+that directory. This does not exclude information embedded inside HDF5 or held
+elsewhere by the producer. The central-directory SHA256 is
+`613ce73186d862723c3a6be5f2d32d629bc3dcf6c186af3438c7c402cf33a9d6`.
+The paper HTML request returned a browser-check page, not article text; prior
+publication-level method notes below have not been upgraded to run-level evidence.
+
+### Bounded numerical input check
+
+The nominated SVO source hash is unchanged. Existing conditional unit factors,
+active bands, rotations, symmetry and the explicit block map were retained.
+Only this source was inspected. Its stored iteration counter is **55**, whereas
+stored `G0` indices are **1 through 25**. Neither the counter nor the index range
+certifies convergence, restart history or the paper's stated iteration count.
+
+Six hypotheses were declared before comparison: projected noninteracting G and
+an initial Weiss candidate with Sigma_init equal to the stored DC, each at zero
+stored-reference mu, archive-final mu, or a noninteracting electron-count mu.
+For the last candidate only, solve
+`2 sum_k w_k sum_b f(beta * (epsilon_kb - mu)) = density_required - charge_below`
+using active stored bands. This assumes compatible native energy/beta units and
+spin degeneracy. The right side is 0.9999999999; it is not a measured correlated
+occupancy. The resulting mu is -0.033532316181767934, with count residual 1.11e-16.
+No mu/DC, unit factor or orbital permutation was fitted to G0 or Sigma.
+
+| Chemical-potential hypothesis | Projected noninteracting G RMS vs G0-1 | Initial Weiss candidate RMS vs G0-1 |
+|---|---:|---:|
+| Zero in stored energy reference | 0.567319795 | 0.017662976 |
+| Archive-final mu = 0.0241904584 | 0.533482255 | 0.021021768 |
+| Noninteracting count constraint | 0.606387966 | 0.016025038 |
+
+All values are native. The Weiss candidate is
+`inverse(inverse(G_projected) + stored_DC)`; this corresponds to the explicitly
+assumed initialization Sigma_init=DC and zero lattice effective correction.
+It is closer for these six candidates but is not an exact reconstruction.
+Stored DC need not be initial DC, and H/P need not be pre-DMFT. Therefore these
+numbers neither identify the producer assignment nor certify a DFT-only input.
+They reject identifying G0-1 with these particular unshifted projected-G
+candidates under the retained assumptions. No candidate was adopted as a new
+model input, and no original checkpoint received substituted features.
+
+Reviewed scalar outputs are in
+[the input diagnostic](../reports/input_provenance/svo_candidates.json) and
+[the saved-result check](../reports/input_provenance/saved_result_check.json).
+The reproducible local scripts and access snapshots are retained in
+`reports/local/input_provenance_20261202/`; they read WSL arrays in place and
+export scalar JSON only. Raw/prepared arrays and checkpoints remain on WSL.
+The CVO saved-result findings are detailed in [the existing CVO guide](cvo_reference_and_group.md).
+
+### Remaining decision and minimum producer request (not sent)
+
+The current data remain an exploratory stored-input to archive-final mapping.
+The following producer evidence is decisive for the nominated SVO hash:
+
+1. Code revision and assignments writing G0-1 and Sigma_iw, including the
+   before/after-solver and mixing stages, initialization and restart path.
+2. Initial and final mu/DC definitions and values; whether Sigma includes DC;
+   explanation of iteration counter 55 versus numbered G0 entries 1..25.
+3. Per-run U/J or interaction tensor, beta, electron-count constraint, magnetic
+   symmetry, basis/order, energy zero and units.
+4. The DFT/converter inputs defining XC, structure, window and projectors, and
+   whether the stored H/P precede DMFT or include charge-self-consistent feedback.
+5. The stopping criterion and run-specific residual/measurement history for the
+   exact selected Sigma_iw target.
+
+Without those records, a fully logged new reference calculation can establish
+a new task but cannot retrospectively certify this archive. No DFT-only dataset
+builder is enabled by silently assigning these missing definitions.
+
 ## Closeout review: 2026-11-28
 
 A subsequent [one-file local feasibility check](surrogate_property_assessment.md#one-nominated-material-record-payload-exists-interpretation-is-incomplete)

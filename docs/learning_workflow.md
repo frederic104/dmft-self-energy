@@ -5,6 +5,41 @@ existing complex reconstruction code and reads **selected quantity groups**
 from local raw HDF5 files. It does not require creating the older compatibility
 canonical HDF5 files first. Raw data remain unchanged.
 
+## Development and reserved evaluation after v0.1.0
+
+`train` now stops after validation-based selection. It saves the selected
+validation predictions and a `selection.json` containing checkpoint/config/data
+hashes. It never predicts or scores reserved test groups. `diagnose` uses those
+validation predictions, and the single-run exporter rejects reserved-test views
+from a deferred experiment. Historical v0.1.0 outputs remain readable.
+
+After freezing the comparison protocol, use a separate invocation:
+
+```bash
+python -m dmft_data evaluate-test \
+  --experiment reports/local/experiments/NEW_DEVELOPMENT_RUN \
+  --output reports/local/experiments/NEW_HELDOUT_EVALUATION
+```
+
+This uses the frozen selected candidate and preset seeds, with no model/scaler/PCA
+fitting. It rejects changed configuration, metrics, splits, prepared data or
+selected checkpoints, and refuses an existing output directory. Only trusted
+local joblib files may be used. Hashes provide change detection, not signatures.
+This command does not certify that a test is independent or unseen: CVO/BVO
+remain previously inspected exploratory sets.
+
+Development may omit `split.test`, or reserve labels whose samples are not yet
+collected. A separate evaluation requires a nonempty test in the same frozen
+prepared snapshot. It does not silently append new states to that snapshot.
+For later collected states, establish a new prepared snapshot/experiment with
+the prescribed protocol; preserve all old experiments. Shared prepared NPZ
+arrays are read for integrity/schema checks, but test targets are neither
+aggregated nor scored during development. This is not an access-control vault.
+
+Programmatic `run_experiment(..., validation_only=False)` retains the old combined
+behavior solely as an explicit compatibility path; the CLI never selects it.
+Unmodified v0.1.0 code/configuration remain available at the frozen tag.
+
 ## Ubuntu: install, inspect, prepare, train
 
 The catalog is a local review template: block paths, original shapes and dtypes,
@@ -107,8 +142,9 @@ parameters can be listed in `parameter_features`. Missing values are not inferre
 
 ## Splits, representation and evaluation
 
-The YAML fixes validation and final test blocks before fitting. The example
-holds out CVO for validation and BVO for testing; remaining materials train.
+The YAML fixes validation and reserved test blocks before fitting. The historical
+example assigns CVO to validation and BVO to the already-inspected test role;
+remaining materials train.
 Other dimensions are `beta`, `parameter_block`, and `group_id`. Every replica in a
 group stays in one partition, and an exact paired input/target payload cannot
 cross partitions. Temperature holdouts within one material should be described
@@ -123,8 +159,8 @@ may become the same model. Validation reconstruction-only RMSE separates target
 compression error from mapping error. MLP stopping uses training data, without
 an internal random split of replicas. Optimizer warnings are saved.
 
-Validation mean complex RMSE selects the specification; test scores are produced
-only for that specification, across the preset seeds. The test set is not used
+Validation mean complex RMSE selects the specification; the separate evaluation
+produces test scores only for that specification, across the preset seeds. The test set is not used
 for hyperparameters, PCA, preprocessing, or stopping. To compare all models on
 a final test, freeze the comparison protocol beforehand; do not use repeated
 test-driven edits as model selection. Seed variation measures optimizer
@@ -147,7 +183,8 @@ causality. Reference and predicted sign violations are both reported.
 
 `metrics.json`, `splits.json`, `feature_layout.json`, saved YAML-equivalent config,
 dependency versions, git revision, data hashes, fitted scalers/PCA/model checkpoints
-and test predictions with meshes are written to local output directories. Each
+and selected validation predictions with meshes are written to the development
+directory. Test predictions are written only to the separate evaluation directory. Each
 experiment/preparation uses a new directory so stale artifacts cannot be reused.
 Checkpoints use joblib; load only locally generated, trusted files.
 

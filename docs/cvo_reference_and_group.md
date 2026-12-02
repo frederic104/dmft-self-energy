@@ -1,5 +1,43 @@
 # CVO reference propagation and run/group discrepancy
 
+## Saved Ubuntu results checked on 2026-12-02
+
+Actual `reports/local/cvo_validation_v2` outputs were found on WSL. This updates
+the PR58 implementation-time statement below. Reference artifact hashes and group
+NPZ/CSV hashes were checked. The reference lattice reconstruction and group error
+identities were recomputed from saved arrays and agreed with saved outputs.
+No training, checkpoint inference, raw-array transfer or model selection occurred.
+The scalar record is [saved_result_check.json](../reports/input_provenance/saved_result_check.json).
+
+The nominated input differs from its six-run mean by only 3.8969e-17 RMS.
+Prediction shifts are zero for mean/nearest and below 7.65e-17 for PCA4/PCA6.
+The run target differs from its group mean by 0.127793744 RMS. Thus this specific
+run/group discrepancy is explained by the target shift and its signed cross
+term with the group error, with negligible input-induced prediction shift.
+For nearest, `0.107255002^2 = 0.052945028^2 + 0.127793744^2 - 0.007630782`
+up to rounding. The unrounded MSE identity residual is 8.67e-19. This does not
+identify the target spread as solver noise, nonconvergence or a physical change.
+
+The conditional reference G RMS is **0.035040249**, and its first-eight RMS is
+**0.097223429** across six diagonal channels. The eight physical conventions
+remain assumed. This residual is substantial relative to model propagation
+errors; it cannot certify the archive conventions or support a material-DOS claim.
+
+| Candidate | Single-run Sigma RMS | Propagated G RMS | Total G RMS |
+|---|---:|---:|---:|
+| Mean | 0.140096430 | 0.113873550 | 0.114215035 |
+| Nearest | 0.107255002 | 0.042611473 | 0.049553721 |
+| PCA4 | 0.107245422 | 0.024759866 | 0.047263474 |
+| PCA6 | 0.107249802 | 0.024663729 | 0.047179956 |
+
+These are native-unit values. Propagation columns were aggregated from the
+checksum-verified existing CSV using root-mean-square across equally sized
+channels; the model lattice predictions were not regenerated in this check.
+PCA propagates less G error than nearest under this conditional CVO embedding,
+unlike the SVO training-run example. Neither pattern establishes generalization.
+
+## Original protocol and user-reported results
+
 Question: does the nominated validation run's Sigma error propagate strongly
 to G, and why does its Sigma error differ from the original group-mean score?
 Keep mean, nearest, PCA4 and requested PCA8 (actual six in this experiment),
@@ -147,6 +185,6 @@ identify noise. A large prediction shift points to input sensitivity worth
 investigating. Neither finding licenses changing the group definition or tuning
 on the inspected validation data without a separately declared new study.
 
-The CVO reference and group diagnostic have not been executed on actual WSL
-data in this implementation session. Synthetic tests validate the calculation
-path; they do not validate the material assumptions or predict its results.
+At the PR58 implementation session the actual WSL outputs had not been reviewed.
+The 2026-12-02 saved-result check above supersedes that execution-status gap.
+Synthetic tests still do not validate the material assumptions.

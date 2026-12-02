@@ -30,6 +30,9 @@ def main(argv: list[str] | None = None) -> None:
     storage.add_argument("--output", type=Path, default=Path("laptop-results/run_diagnostics"))
     storage.add_argument("--low-frequency-count", type=int, default=10)
     storage.add_argument("--relative-rms-floor", type=float, default=1e-12)
+    testing = sub.add_parser("evaluate-test", help="Score a frozen selection; no fitting")
+    testing.add_argument("--experiment", type=Path, required=True)
+    testing.add_argument("--output", type=Path, required=True)
     for command in ("prepare", "train", "summary", "diagnose"):
         child = sub.add_parser(command)
         child.add_argument("--config", type=Path, required=True)
@@ -39,6 +42,12 @@ def main(argv: list[str] | None = None) -> None:
             child.add_argument("--raw-run", action="append", default=[])
             child.add_argument("--raw-count", type=int)
     args = parser.parse_args(argv)
+    if args.command == "evaluate-test":
+        from .learning.experiment import evaluate_test
+
+        result = evaluate_test(args.experiment, args.output)
+        LOGGER.info("%s", json.dumps(result, indent=2))
+        return
     if args.command == "catalog":
         if args.output.exists():
             parser.error(
@@ -102,6 +111,7 @@ def main(argv: list[str] | None = None) -> None:
                 metrics["selected_candidate"]
             ]["specification"]
             result["test_rmse"] = [x["errors"]["rmse"] for x in metrics["test"]]
+            result["test_status"] = metrics.get("test_status", "legacy_combined_evaluation")
         LOGGER.info("%s", json.dumps(result, indent=2))
     else:
         from .learning.experiment import run_experiment
@@ -114,6 +124,7 @@ def main(argv: list[str] | None = None) -> None:
                 {
                     "task": result["task"],
                     "selected_model": selected,
+                    "test_status": result["test_status"],
                     "test_rmse": [x["errors"]["rmse"] for x in result["test"]],
                 }
             ),
