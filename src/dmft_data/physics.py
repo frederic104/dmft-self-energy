@@ -264,6 +264,12 @@ def diagnose(
         raise FileExistsError(f"Choose a new diagnostic output directory: {output}")
     manifest = load_json(prepared / "manifest.json")
     metrics = load_json(experiment / "metrics.json")
+    if metrics.get("test_status") == "deferred":
+        selection = load_json(experiment / "selection.json")
+        if selection.get("schema_version") == 2:
+            for name, expected in selection["files_sha256"].items():
+                if sha256_file(experiment / name) != expected:
+                    raise ValueError(f"Frozen diagnostic artifact changed: {name}")
     if metrics["prepared_manifest_sha256"] != sha256_file(
         prepared / "manifest.json"
     ) or metrics["prepared_arrays_sha256"] != sha256_file(prepared / "arrays.npz"):

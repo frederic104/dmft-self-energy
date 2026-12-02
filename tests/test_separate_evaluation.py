@@ -175,3 +175,74 @@ def test_evaluate_test_cli(tmp_path, caplog):
     report = json.loads((tmp_path / "heldout/metrics.json").read_text())
     assert report["phase"] == "frozen_holdout_evaluation"
     assert report["refit"] is False
+
+
+def test_standalone_test_report_preserves_scientific_scope(tmp_path):
+    config = setup_experiment(tmp_path)
+    config["models"] = [{"name": "pca_ridge", "latent_dimension": 16}]
+    config["assumptions"] = ["Synthetic only; input semantics unresolved."]
+    prepare(config, tmp_path)
+    training = run_experiment(config, tmp_path)
+    result = evaluate_test(tmp_path / "experiment", tmp_path / "heldout")
+    assert result["task"] == "exploratory"
+    assert result["declared_assumptions"] == config["assumptions"]
+    assert result["quantity_pairs"] == training["quantity_pairs"]
+    assert result["selected_model"]["seeds"][0]["actual_latent_dimension"] == 1
+    assert result["target_convergence_statuses"] == ["not_assessed"]
+    assert result["test_run_count"] == 2 and result["test_group_count"] == 1
+    assert result["aggregation"] == training["aggregation"]
+    for filename, digest in result["artifacts_sha256"].items():
+        assert sha256_file(tmp_path / "heldout" / filename) == digest
+
+
+@pytest.mark.parametrize(
+    "change", ["code", "missing_hash", "validation_prediction", "old_schema"]
+)
+def test_incomplete_or_changed_freeze_is_rejected(tmp_path, monkeypatch, change):
+    config = setup_experiment(tmp_path)
+    config["models"] = [{"name": "mean"}]
+    prepare(config, tmp_path)
+    run_experiment(config, tmp_path)
+    path = tmp_path / "experiment/selection.json"
+    selection = json.loads(path.read_text())
+    if change == "code":
+        monkeypatch.setattr(
+            "dmft_data.learning.experiment.inference_code_hashes", dict
+        )
+    elif change == "missing_hash":
+        selection["files_sha256"].pop("config.json")
+    elif change == "old_schema":
+        selection["schema_version"] = 1
+    else:
+        with (tmp_path / "experiment/validation_predictions_seed_3.npz").open(
+            "ab"
+        ) as f:
+            f.write(b"changed")
+    path.write_text(json.dumps(selection))
+    with pytest.raises(ValueError):
+        evaluate_test(tmp_path / "experiment", tmp_path / "heldout")
+    assert not (tmp_path / "heldout").exists()
+
+
+def test_changed_validation_predictions_cannot_feed_physics_diagnostic(tmp_path):
+    from dmft_data.physics import diagnose
+
+    config = setup_experiment(tmp_path)
+    config["models"] = [{"name": "mean"}]
+    prepare(config, tmp_path)
+    run_experiment(config, tmp_path)
+    with (tmp_path / "experiment/validation_predictions_seed_3.npz").open("ab") as f:
+        f.write(b"changed")
+    with pytest.raises(ValueError, match="diagnostic artifact changed"):
+        diagnose(config, tmp_path)
+    assert not (tmp_path / "experiment/physics_diagnostics").exists()
+
+
+@pytest.mark.parametrize("invalid", ["nan", "broadcast"])
+def test_metrics_reject_invalid_predictions(invalid):
+    from dmft_data.learning.experiment import error_metrics
+
+    target = np.ones((2, 1, 1, 1, 4), complex)
+    predicted = target[:1] if invalid == "broadcast" else target * np.nan
+    with pytest.raises(ValueError, match="identically shaped"):
+        error_metrics(predicted, target)

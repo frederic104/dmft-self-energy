@@ -28,6 +28,21 @@ local joblib files may be used. Hashes provide change detection, not signatures.
 This command does not certify that a test is independent or unseen: CVO/BVO
 remain previously inspected exploratory sets.
 
+The PR review uses selection schema 2. It additionally binds the selected
+validation prediction files and inference source (`experiment.py`, `models.py`,
+`splits.py`), checks checkpoint metadata, and rejects non-finite or mismatched
+arrays before scoring. Physics diagnostics check these saved artifacts as well.
+Do not upgrade old selections by editing the schema number: keep their original
+code/results, or create a new development experiment with the new code. Existing
+v0.1.0 single-run views remain supported. Package versions are recorded, but
+bitwise equivalence across different dependency versions is not guaranteed.
+
+The separate test report carries the exploratory/primary label, unresolved
+quantity meanings, assumptions, target convergence status, aggregation rule,
+actual PCA dimensions, run/group counts and output hashes. These are recorded
+evidence states, not new physical certifications. A provisional group count
+never becomes a count of independently verified physical states.
+
 Development may omit `split.test`, or reserve labels whose samples are not yet
 collected. A separate evaluation requires a nonempty test in the same frozen
 prepared snapshot. It does not silently append new states to that snapshot.

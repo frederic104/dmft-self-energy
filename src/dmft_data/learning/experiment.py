@@ -17,9 +17,26 @@ from .models import Baseline, decode, encode
 from .splits import aggregate_groups, blocked_partition
 
 
+def inference_code_hashes():
+    """Freeze feature construction, grouping, decoding and prediction behavior."""
+    directory = Path(__file__).parent
+    return {
+        name: sha256_file(directory / name)
+        for name in ("experiment.py", "models.py", "splits.py")
+    }
+
+
 def error_metrics(
     predicted: np.ndarray, reference: np.ndarray, low_count=10, floor=1e-12
 ) -> dict:
+    if (
+        predicted.shape != reference.shape
+        or predicted.ndim < 2
+        or not predicted.size
+        or not np.isfinite(predicted).all()
+        or not np.isfinite(reference).all()
+    ):
+        raise ValueError("Metrics require finite, nonempty, identically shaped arrays")
     difference = np.abs(predicted - reference)
     per_sample = np.sqrt(np.mean(difference**2, axis=tuple(range(1, difference.ndim))))
     denominator = np.sqrt(np.mean(np.abs(reference) ** 2))
@@ -75,9 +92,21 @@ def _prepared_data(config, root, *, require_test, roles):
     for key in ("input_semantics", "target_semantics"):
         if len({r.get(key) or "unresolved" for r in records}) > 1:
             raise ValueError(f"Use separate experiments for different {key}")
-    if len(x) != len(records):
+    if (
+        len(x) != len(records)
+        or len(y) != len(records)
+        or meshes.ndim != 2
+        or len(meshes) != len(records)
+        or x.ndim != 5
+        or y.ndim != 5
+        or x.shape[-1] != meshes.shape[-1]
+        or y.shape[-1] != meshes.shape[-1]
+    ):
         raise ValueError("Prepared arrays and manifest sample counts differ")
     splits = blocked_partition(records, config["split"], require_test=require_test)
+    evaluated_indices = [i for role in roles for i in splits[role]]
+    if not all(np.isfinite(a[evaluated_indices]).all() for a in (x, y, meshes)):
+        raise ValueError("Non-finite arrays in the requested evaluation partitions")
     # Exact paired duplicates cannot provide an independent evaluation.
     for left, right in (
         ("train", "validation"),
@@ -156,6 +185,7 @@ def _score_test(models, seeds, grouped, meshes, records, splits, output, options
     tests = []
     for seed, model in zip(seeds, models, strict=True):
         prediction = decode(model.predict(test_x), test_y.shape[1:])
+        errors = error_metrics(prediction, test_y, **options)
         np.savez_compressed(
             output / f"test_predictions_seed_{seed}.npz",
             predicted=prediction,
@@ -166,7 +196,7 @@ def _score_test(models, seeds, grouped, meshes, records, splits, output, options
         tests.append(
             {
                 "seed": seed,
-                "errors": error_metrics(prediction, test_y, **options),
+                "errors": errors,
                 "prediction_causality": causality_metrics(prediction),
                 "reference_causality": causality_metrics(test_y),
             }
@@ -353,7 +383,8 @@ def run_experiment(config: dict, root: Path, *, validation_only: bool = True) ->
     write_json(
         output / "selection.json",
         {
-            "schema_version": 1,
+            "schema_version": 2,
+            "inference_code_sha256": inference_code_hashes(),
             "validation_only": validation_only,
             "selected_candidate": selected,
             "prepared": str(prepared),
@@ -367,6 +398,7 @@ def run_experiment(config: dict, root: Path, *, validation_only: bool = True) ->
                     "splits.json",
                     "feature_layout.json",
                 )
+                + tuple(f"validation_predictions_seed_{seed}.npz" for seed in seeds)
             },
             "checkpoints": [
                 {
@@ -394,8 +426,25 @@ def evaluate_test(experiment: Path, output: Path) -> dict:
     if output.exists():
         raise FileExistsError(f"Use a new test output directory: {output}")
     selection = load_json(experiment / "selection.json")
-    if selection.get("schema_version") != 1 or not selection.get("validation_only"):
-        raise ValueError("Requires a frozen validation-only experiment")
+    if (
+        selection.get("schema_version") != 2
+        or selection.get("validation_only") is not True
+    ):
+        raise ValueError(
+            "Requires a schema-2 frozen validation-only experiment; do not relabel old selections"
+        )
+    if selection.get("inference_code_sha256") != inference_code_hashes():
+        raise ValueError(
+            "Frozen inference code changed; use the original code revision"
+        )
+    required_files = {
+        "config.json",
+        "metrics.json",
+        "splits.json",
+        "feature_layout.json",
+    }
+    if not required_files.issubset(selection.get("files_sha256", {})):
+        raise ValueError("Frozen selection is missing required artifact hashes")
     for name, expected in selection["files_sha256"].items():
         if sha256_file(experiment / name) != expected:
             raise ValueError(f"Frozen experiment changed: {name}")
@@ -404,6 +453,10 @@ def evaluate_test(experiment: Path, output: Path) -> dict:
     expected_seeds = [
         entry["seed"] for entry in metrics["candidates"][selected]["seeds"]
     ]
+    if not {
+        f"validation_predictions_seed_{seed}.npz" for seed in expected_seeds
+    }.issubset(selection["files_sha256"]):
+        raise ValueError("Frozen selection is missing validation prediction hashes")
     if (
         selection["selected_candidate"] != selected
         or [entry["seed"] for entry in selection["checkpoints"]] != expected_seeds
@@ -424,7 +477,7 @@ def evaluate_test(experiment: Path, output: Path) -> dict:
             raise ValueError(f"Frozen prepared data changed: {name}")
     config = load_json(experiment / "config.json")
     config["prepared"] = str(prepared)
-    _, _, records, _, _, meshes, splits, grouped = _prepared_data(
+    _, manifest, records, _, y, meshes, splits, grouped = _prepared_data(
         config, experiment, require_test=True, roles=("test",)
     )
     checkpoints = selection["checkpoints"]
@@ -432,6 +485,18 @@ def evaluate_test(experiment: Path, output: Path) -> dict:
         if sha256_file(experiment / entry["file"]) != entry["sha256"]:
             raise ValueError(f"Frozen checkpoint changed: {entry['file']}")
     models = [joblib.load(experiment / entry["file"]) for entry in checkpoints]
+    trained_groups = list(
+        dict.fromkeys(records[i]["group_id"] for i in splits["train"])
+    )
+    for entry, model in zip(checkpoints, models, strict=True):
+        if (
+            model.seed != entry["seed"]
+            or model.specification != metrics["candidates"][selected]["specification"]
+            or tuple(model.target_shape) != y.shape[1:]
+            or model.training_groups != trained_groups
+            or model.task != manifest["task"]
+        ):
+            raise ValueError("Checkpoint metadata differs from the frozen experiment")
     output.mkdir(parents=True)
     tests = _score_test(
         models,
@@ -454,6 +519,33 @@ def evaluate_test(experiment: Path, output: Path) -> dict:
         "test_groups": grouped["test"][2],
         "test": tests,
         "refit": False,
+        "task": metrics["task"],
+        "scientific_interpretation": metrics["interpretation"],
+        "quantity_pairs": metrics["quantity_pairs"],
+        "input_semantics": metrics["input_semantics"],
+        "target_semantics": sorted(
+            {r.get("target_semantics") or "unresolved" for r in records}
+        ),
+        "declared_assumptions": metrics["declared_assumptions"],
+        "aggregation": metrics["aggregation"],
+        "selected_model": metrics["candidates"][selected],
+        "evaluation_options": _metric_options(config),
+        "test_run_count": len(splits["test"]),
+        "test_group_count": len(grouped["test"][2]),
+        "target_convergence_statuses": sorted(
+            {
+                records[i].get("convergence_status", "not_assessed")
+                for i in splits["test"]
+            }
+        ),
+        "limitations": metrics["limitations"],
+        "inference_code_sha256": selection["inference_code_sha256"],
+        "artifacts_sha256": {
+            f"test_predictions_seed_{entry['seed']}.npz": sha256_file(
+                output / f"test_predictions_seed_{entry['seed']}.npz"
+            )
+            for entry in checkpoints
+        },
         "python": platform.python_version(),
         "versions": {
             p: importlib.metadata.version(p)
