@@ -14,16 +14,20 @@ def block_key(value) -> str:
     return str(value)
 
 
-def blocked_partition(records: list[dict], specification: dict) -> dict[str, list[int]]:
+def blocked_partition(
+    records: list[dict], specification: dict, *, require_test: bool = True
+) -> dict[str, list[int]]:
     dimension = specification.get("dimension", "material")
     if dimension not in {"material", "beta", "parameter_block", "group_id"}:
         raise ValueError(
             "Split dimension must be material, beta, parameter_block, or group_id"
         )
     validation = {block_key(v) for v in specification["validation"]}
-    test = {block_key(v) for v in specification["test"]}
-    if not validation or not test or validation & test:
-        raise ValueError("Validation and test blocks must be non-empty and disjoint")
+    test = {block_key(v) for v in specification.get("test", [])}
+    if not validation or (require_test and not test) or validation & test:
+        raise ValueError(
+            "Required validation/test blocks must be non-empty and disjoint"
+        )
     partitions = {"train": [], "validation": [], "test": []}
     group_roles: dict[str, set[str]] = defaultdict(set)
     for index, record in enumerate(records):
@@ -43,8 +47,11 @@ def blocked_partition(records: list[dict], specification: dict) -> dict[str, lis
         group_roles[record["group_id"]].add(role)
     if any(len(roles) > 1 for roles in group_roles.values()):
         raise ValueError("Replica/physical-state group crosses partition boundaries")
-    if any(not indices for indices in partitions.values()):
-        raise ValueError("Train, validation, and test must all have samples")
+    required = (
+        ("train", "validation", "test") if require_test else ("train", "validation")
+    )
+    if any(not partitions[role] for role in required):
+        raise ValueError("Required train, validation, and test partitions need samples")
     return partitions
 
 

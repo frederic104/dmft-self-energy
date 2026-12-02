@@ -1,0 +1,96 @@
+{
+  "source": "SVO/svo_beta40_nwarmup100000.h5",
+  "source_sha256": "4cfff84764d8f13b9fafd8f4aeef6fcd771c87e8f4eb43e347befa050b2e6526",
+  "config_sha256": "b3a0fc09e9e42eb845ffaf947a7cec9ea9a5893066a43a9e4f68607d43efd8cf",
+  "beta_native": 40.0,
+  "density_required": 40.9999999999,
+  "charge_below": 40.0,
+  "assumed_window_electron_count": 0.9999999998999982,
+  "count_equation_residual": 1.1102230246251565e-16,
+  "stored_iteration_counter": 55,
+  "stored_G0_indices": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "candidates": [
+    {
+      "mu_hypothesis": "zero_in_stored_energy_reference",
+      "mu": 0.0,
+      "input_hypothesis": "projected_noninteracting",
+      "rms": 0.5673197946232764,
+      "first_8_rms": 1.559431351675161,
+      "max_abs": 2.929469197794369
+    },
+    {
+      "mu_hypothesis": "zero_in_stored_energy_reference",
+      "mu": 0.0,
+      "input_hypothesis": "initial_weiss_if_sigma_init_equals_stored_dc",
+      "rms": 0.01766297620155775,
+      "first_8_rms": 0.04841501946044688,
+      "max_abs": 0.09812757293588621
+    },
+    {
+      "mu_hypothesis": "archive_final_mu",
+      "mu": 0.024190458378013074,
+      "input_hypothesis": "projected_noninteracting",
+      "rms": 0.5334822553940711,
+      "first_8_rms": 1.4621336673823766,
+      "max_abs": 2.5587668408711037
+    },
+    {
+      "mu_hypothesis": "archive_final_mu",
+      "mu": 0.024190458378013074,
+      "input_hypothesis": "initial_weiss_if_sigma_init_equals_stored_dc",
+      "rms": 0.021021768397062823,
+      "first_8_rms": 0.0588734479388255,
+      "max_abs": 0.12766925570437554
+    },
+    {
+      "mu_hypothesis": "noninteracting_count_constraint",
+      "mu": -0.033532316181767934,
+      "input_hypothesis": "projected_noninteracting",
+      "rms": 0.606387965868471,
+      "first_8_rms": 1.6712623882798217,
+      "max_abs": 3.325687795757094
+    },
+    {
+      "mu_hypothesis": "noninteracting_count_constraint",
+      "mu": -0.033532316181767934,
+      "input_hypothesis": "initial_weiss_if_sigma_init_equals_stored_dc",
+      "rms": 0.016025037523057,
+      "first_8_rms": 0.040947371612958285,
+      "max_abs": 0.06137022106323646
+    }
+  ],
+  "assumptions": [
+    "Existing v0.1.0 unit factors and block map remain assumed.",
+    "Two spin-degenerate copies of the stored active bands for the count equation.",
+    "density_required minus charge_below is a candidate count, not verified correlated occupancy.",
+    "Stored H/P may not be pre-DMFT; stored DC may not be initial DC.",
+    "No mu, DC, scale or permutation was fitted to G0 or Sigma."
+  ],
+  "conclusion_scope": "Numerical consistency of declared hypotheses only; no assignment, stage, convergence or DFT-only provenance certification."
+}
