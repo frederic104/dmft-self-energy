@@ -36,8 +36,9 @@ in those inspected segments; this does not classify every other run.
 
 The next question is narrower: **does the already nominated SVO reference violate
 necessary matrix conditions anywhere on its stored Matsubara mesh, including
-outside the 64-point ML window?** The independent unit remains one physical
-condition/run, not the number of frequencies or scalar blocks. The baseline is
+outside the 64-point ML window?** This audit covers one nominated run of one
+physical condition; runs, frequencies and blocks do not add independent physical
+states. The baseline is
 the existing selected-window sign check. A clean result only removes these
 specific objections; a discrepancy changes whether the reference is usable
 under the assumed conventions. It cannot establish DFT-input semantics.
