@@ -21,6 +21,7 @@ jobs:
           src/dmft_data/__main__.py tests/test_learning.py
           tests/test_separate_evaluation.py
           src/dmft_data/physics.py tests/test_physics.py
+          src/dmft_data/matsubara_checks.py tests/test_matsubara_checks.py
           src/dmft_data/iteration_analysis.py tests/test_iteration_analysis.py
           src/dmft_data/plotting.py src/dmft_data/validation_protocol.py
           src/dmft_data/lattice.py tests/test_lattice.py

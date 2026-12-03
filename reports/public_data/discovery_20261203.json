@@ -1,0 +1,309 @@
+{
+  "audit_date": "2026-12-03",
+  "scope": "Public-source discovery, paper-to-repository linkage, README/file-manifest and selected small-text inspection. No DMFT/ML calculation, no WSL access, no numerical HDF5 or fixed-point certification. Physical-state counts are not inferred from files.",
+  "items": [
+    {
+      "id": "adga_srvo3",
+      "status": "priority_reference",
+      "material": "SrVO3",
+      "publication": "https://doi.org/10.1016/j.cpc.2019.07.012",
+      "source": "https://github.com/AbinitioDGA/ADGA/tree/master/srvo3-testdata",
+      "verified": [
+        "Paper describes DMFT one-particle input for an AbinitioDGA test.",
+        "GitHub lists srvo3-1pg.hdf5 (14958072 bytes) and srvo3_k20.hk (3344043 bytes)."
+      ],
+      "remaining": [
+        "HDF5 payload, exact physical conditions, basis/DC convention, fixed-point history.",
+        "Use local DMFT input, not nonlocal DGA output, as target."
+      ],
+      "independent_states": "Not counted; single reference example is not a training corpus."
+    },
+    {
+      "id": "ana_cont_srvo3",
+      "status": "priority_reference",
+      "material": "SrVO3",
+      "publication": "https://doi.org/10.1016/j.cpc.2022.108519",
+      "source": "https://josefkaufmann.github.io/ana_cont/tutorial_svo.html",
+      "download": "https://raw.githubusercontent.com/wiki/josefkaufmann/ana_cont/datafiles/dmft_svo.hdf5",
+      "verified": [
+        "Producer documentation states a measurement on top of converged paramagnetic three-orbital DMFT.",
+        "Documents siw-full/value, siw-full/error, smom/value.",
+        "HEAD returned HTTP 200, 22042752 bytes."
+      ],
+      "remaining": [
+        "No independent convergence-history verification.",
+        "Matched lattice Hamiltonian/projectors not established."
+      ]
+    },
+    {
+      "id": "rutgers_w2k",
+      "status": "priority_archive_audit",
+      "material": "SrVO3 and multiple d/f-electron materials",
+      "publication": "https://doi.org/10.1103/PhysRevLett.115.196403",
+      "source": "https://hauleweb.rutgers.edu/database_w2k/",
+      "verified": [
+        "Public material table exposes Sigma, G, Delta, input files and per-entry references.",
+        "Read SrVO3 output/sig.inp headers s_oo and Edc, plus info.iterate rows 1-9.",
+        "SVO config specifies U=10, J=0.7, beta=50 and DCs=fixn; linked paper title does not override the actual config."
+      ],
+      "remaining": [
+        "Interpret stored Sigma subtraction convention using producer code.",
+        "Audit convergence/error records and reconstruct same-source DFT input.",
+        "Different solver variants, duplicate versions and placeholders must not be counted as independent states."
+      ]
+    },
+    {
+      "id": "cvo_lno_csc",
+      "status": "priority_multi_condition_candidate",
+      "material": "CaVO3, LuNiO3",
+      "publication": "https://doi.org/10.1103/PhysRevResearch.2.033088",
+      "source": "https://archive.materialscloud.org/records/fcwhc-7rd27",
+      "verified": [
+        "Manifest: prr_2_033088_data_notebooks.tar.gz, 1.5 GiB.",
+        "Read producer README; TRIQS 2.2.x/Python 2 workflow.",
+        "Some figure folders supply input only."
+      ],
+      "remaining": [
+        "Tar interior and raw Sigma output coverage not inspected.",
+        "Keep one-shot and CSC conditions separate; identify initial versus final CSC Hamiltonian."
+      ]
+    },
+    {
+      "id": "nickelate_structural_mit",
+      "status": "multi_condition_candidate",
+      "material": "Rare-earth nickelates",
+      "publication": "https://doi.org/10.1103/PhysRevB.99.245127",
+      "source": "https://archive.materialscloud.org/records/qbnj9-m7a91",
+      "verified": [
+        "Manifest lists prb_data_notebooks.tar.gz at 9.1 GiB.",
+        "README describes dmft_script, input h5-archives and observables_imp files."
+      ],
+      "remaining": [
+        "Raw Sigma output coverage not verified.",
+        "README claims approximately 1.7 GB uncompressed, inconsistent with current manifest size."
+      ]
+    },
+    {
+      "id": "bmro_mott",
+      "status": "multi_condition_candidate_complex_basis",
+      "material": "Ba2MgReO6",
+      "publication": "https://doi.org/10.1103/PhysRevResearch.6.023233",
+      "source": "https://archive.materialscloud.org/records/n8kdb-k1m52",
+      "verified": [
+        "Main data.tar.gz listed at 2.8 GiB.",
+        "README documents solid_dmft commit 4712080, TRIQS/DFTTools/CTHYB 3.1-based versions, projectors and 5dmft folders.",
+        "SOC strength, structures and correlated subspaces vary."
+      ],
+      "remaining": [
+        "Binary HDF5 payload, conditions and convergence not independently inspected.",
+        "Current narrow material adapter does not support general SOC/multi-shell conversion."
+      ]
+    },
+    {
+      "id": "bmro_hidden_order",
+      "status": "multi_condition_candidate_complex_basis",
+      "material": "Ba2MgReO6",
+      "publication": "https://doi.org/10.1038/s41467-024-53893-z",
+      "source": "https://zenodo.org/records/13831237",
+      "verified": [
+        "Journal explicitly links this repository for DFT+DMFT and experimental data.",
+        "Manifest lists data.tar.gz about 2.4 GB and code."
+      ],
+      "remaining": [
+        "Separate DMFT from experimental and other theory components.",
+        "Compare conditions/hashes with bmro_mott before counting distinct states.",
+        "Raw targets and convergence not inspected."
+      ]
+    },
+    {
+      "id": "onetep_toscam",
+      "status": "secondary_scope_mismatch",
+      "material": "Iron porphyrin/CO molecular system",
+      "publication": "https://doi.org/10.1021/acs.jctc.0c00162",
+      "source": "https://archive.materialscloud.org/records/vdkt3-46517",
+      "verified": [
+        "Journal-linked approximately 1 MiB input/output example."
+      ],
+      "remaining": [
+        "Molecular nonorthogonal-basis workflow; not a direct lattice DOS training family.",
+        "Raw self-energy coverage not independently inspected."
+      ]
+    },
+    {
+      "id": "cvo_interfaces",
+      "status": "raw_sigma_unverified",
+      "material": "CaVO3/SrTiO3 and CaVO3/LaAlO3",
+      "publication": "https://doi.org/10.1103/PhysRevMaterials.4.125002",
+      "source": "https://archive.materialscloud.org/records/esfsq-aer05",
+      "verified": [
+        "Manifest: Phys_Rev_M_4_125002.tar.gz, 291.8 KiB.",
+        "README describes inputs, notebooks and observables_imp data."
+      ],
+      "remaining": [
+        "No raw Sigma payload verified; do not count as paired training data.",
+        "Heterostructures require multiple-shell handling."
+      ]
+    },
+    {
+      "id": "ligand_interactions",
+      "status": "not_established_as_sigma_training_data",
+      "material": "LaTiO3, LaVO3, rare-earth nickelates",
+      "publication": "https://doi.org/10.1038/s41524-025-01928-4",
+      "source": "https://archive.materialscloud.org/records/f8k8b-6p870",
+      "verified": [
+        "Official API: materials_cloud.zip, 172238550 bytes, MD5 949ba69cad6926a1a09a38eb451882a7.",
+        "Read full ZIP central directory via HTTP ranges: 21426 entries including directories.",
+        "No .h5/.hdf5 entries; no Sigma-named numerical files identified. Inputs, logs, observables and plots are present.",
+        "Read archive README."
+      ],
+      "remaining": [
+        "Filename-level audit does not prove numerical Sigma is absent from every log.",
+        "No usable full G0-Sigma pair established; lower priority for direct training."
+      ],
+      "inventory": "ligand_interactions_inventory.json"
+    },
+    {
+      "id": "colors_nio_mnf2",
+      "status": "exclude_as_dmft_sigma_release",
+      "material": "NiO, MnF2",
+      "publication": "https://doi.org/10.1038/s41467-023-41314-6",
+      "source": "https://doi.org/10.6084/m9.figshare.23590236.v1",
+      "verified": [
+        "API: TCSCES_data.zip, 492845897 bytes.",
+        "Read all 30 ZIP entries and README.",
+        "README identifies sigm.lm as QSGW/QSGW-with-vertex output, not an identified DMFT Sigma target."
+      ],
+      "remaining": [
+        "Do not substitute GW self-energy for DMFT target.",
+        "Zenodo 8077373 is associated with the same study; not an additional independent corpus."
+      ],
+      "inventory": "correlated_colors_inventory.json"
+    },
+    {
+      "id": "bristol_svo_sto",
+      "status": "inputs_only",
+      "material": "SrVO3/SrTiO3",
+      "publication": "https://doi.org/10.1103/PhysRevResearch.3.023149",
+      "source": "https://data.bris.ac.uk/data/dataset/1n5ra5bhdim102ct2wb6ehfojw",
+      "verified": [
+        "476.3 KiB release.",
+        "Read complete README file tree: calculation inputs, scripts and interface code, not released converged Sigma outputs."
+      ]
+    },
+    {
+      "id": "ca2ruo4_source_data",
+      "status": "figure_data_only_not_paired_archive",
+      "material": "Ca2RuO4",
+      "publication": "https://doi.org/10.1038/s41567-024-02629-3",
+      "source": "https://doi.org/10.6084/m9.figshare.26347204.v1",
+      "verified": [
+        "Figshare API lists five CSV files named Suen_SourceData_Fig1 through Fig5.",
+        "No complete DFT/HDF5/iteration archive listed."
+      ],
+      "remaining": [
+        "Figure CSV payload not inspected; cannot treat as full paired training corpus."
+      ]
+    },
+    {
+      "id": "sigml",
+      "status": "author_request_not_public_training_release",
+      "material": "Fe, FeO, NiO",
+      "publication": "https://arxiv.org/abs/2512.25061v4",
+      "source": "https://github.com/Rutgers-ZRG/SigML",
+      "verified": [
+        "Read v4 Data availability: code open, training configurations and other data available upon request.",
+        "Inspected full nontruncated GitHub main tree; no training dataset present."
+      ],
+      "remaining": [
+        "Preprint publication status; journal publication not verified.",
+        "Structure-conditioned warm-start task differs from DFT G0 to final Sigma surrogate."
+      ]
+    },
+    {
+      "id": "mldmft_2026",
+      "status": "author_request_model_impurity",
+      "material": "Synthetic impurity training; SrVO3/SrMnO3 benchmarks",
+      "publication": "https://arxiv.org/abs/2603.15741",
+      "source": "https://github.com/agnes-valenti/mlDMFT",
+      "verified": [
+        "Paper states data/code available on request; public one-orbital trained model and example.",
+        "Training mapping uses hybridization and local interactions to impurity Green functions."
+      ],
+      "remaining": [
+        "Not a verified public real-material paired training corpus.",
+        "Preprint; journal publication not verified."
+      ]
+    },
+    {
+      "id": "scalinn",
+      "status": "controlled_impurity_dataset",
+      "material": "Model Anderson impurity problems",
+      "publication": "https://doi.org/10.1103/bk5q-pfb2",
+      "source": "https://doi.org/10.6084/m9.figshare.23144474.v1",
+      "verified": [
+        "Figshare API lists example_db.tar, 175165440 bytes.",
+        "Paper links example database."
+      ],
+      "remaining": [
+        "Not material DFT-G0 to converged lattice-DMFT Sigma pairs.",
+        "Archive payload not inspected; no recommendation to reopen completed Track B search."
+      ]
+    },
+    {
+      "id": "nrg_impurity_spectra",
+      "status": "controlled_impurity_dataset",
+      "material": "Synthetic host DOS and impurity parameters",
+      "publication": "https://doi.org/10.1088/1674-1056/ad3908",
+      "source": "https://doi.org/10.57760/sciencedb.j00113.00192",
+      "verified": [
+        "Data paper describes a million NRG-generated impurity spectral examples, with compressed representation."
+      ],
+      "remaining": [
+        "No real-material lattice-DMFT labels established.",
+        "Repository payload and usable sample count not independently inspected."
+      ]
+    },
+    {
+      "id": "ni3in_effective_model",
+      "status": "material_inspired_model_preprint",
+      "material": "Ni3In-inspired single-band Hubbard model",
+      "publication": "https://arxiv.org/abs/2605.21386",
+      "source": "https://zenodo.org/records/20328088",
+      "verified": [
+        "Zenodo lists ni3in_zenodo.tar.gz around 9.9 MB.",
+        "Description specifies self_en plain-text frequency/ReSigma/ImSigma data for varying parameters.",
+        "Paper abstract identifies a minimal single-band Hubbard model."
+      ],
+      "remaining": [
+        "Not a full multi-orbital DFT+DMFT dataset.",
+        "Input Hamiltonian pairing and numerical convergence not inspected; journal publication not verified."
+      ]
+    },
+    {
+      "id": "rutgers_lmto",
+      "status": "secondary_legacy_database",
+      "material": "Primarily f-electron compounds",
+      "source": "https://hauleweb.rutgers.edu/database/",
+      "verified": [
+        "Public LMTO database with material-specific result links."
+      ],
+      "remaining": [
+        "Legacy solver/basis/units and per-entry paper linkage need separate review.",
+        "Do not count as independent from W2K merely because portal differs."
+      ]
+    },
+    {
+      "id": "ta_dichalcogenide_bilayers",
+      "status": "publication_link_only",
+      "material": "Ta-dichalcogenide bilayers",
+      "publication": "https://doi.org/10.1038/s41467-024-45392-y",
+      "source": "https://doi.org/10.58160/125",
+      "verified": [
+        "Paper Data availability identifies WueData for plotted data and reproduction input files."
+      ],
+      "remaining": [
+        "Repository payload could not be inspected; raw Sigma availability unverified."
+      ]
+    }
+  ]
+}
