@@ -1,6 +1,13 @@
 
 # DMFT Self-Energy
 
+A [bounded Matsubara reference check](docs/physics_validation_protocol.md#bounded-next-check-stored-matsubara-matrix-consistency)
+now inspects the full stored mesh for matrix sign conditions and paired-frequency
+adjoint symmetry, with source-hash verification and explicit missing coverage.
+The documented next run is one nominated SVO file; no real-data result or
+convergence certificate is claimed. External database discovery is recorded there
+and remains deferred.
+
 The [focused input-provenance follow-up](docs/upstream_data_contract.md)
 checks the Zenodo archive directory and bounded SVO input hypotheses, and updates
 the [CVO saved-result review](docs/cvo_reference_and_group.md). Producer assignments

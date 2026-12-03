@@ -26,6 +26,132 @@ verified physics. The plan does not block exploratory execution.
 
 ## Energy and frequency checks
 
+### Bounded next check: stored Matsubara matrix consistency
+
+The v0.1.0 follow-up has already inspected input hypotheses and CVO iteration
+behavior. Do not repeat candidate searches, fit offsets, average spin/iterations,
+or reinterpret the last stored value as converged. The two user-reported CVO
+late-iteration sequences provide evidence against stable fixed-point convergence
+in those inspected segments; this does not classify every other run.
+
+The next question is narrower: **does the already nominated SVO reference violate
+necessary matrix conditions anywhere on its stored Matsubara mesh, including
+outside the 64-point ML window?** This audit covers one nominated run of one
+physical condition; runs, frequencies and blocks do not add independent physical
+states. The baseline is
+the existing selected-window sign check. A clean result only removes these
+specific objections; a discrepancy changes whether the reference is usable
+under the assumed conventions. It cannot establish DFT-input semantics.
+
+`python -m dmft_data.matsubara_checks` reuses the complex HDF5 decoder and mesh
+association, with an explicit full-mesh reader mode. No TRIQS installation,
+training, ED calculation, new adapter, or DMFT loop is needed. It checks:
+
+- `sign(omega) * (F - F.conj().T)/(2i)` is negative semidefinite at each stored
+  nonzero imaginary frequency, within the declared numerical tolerance. This
+  uses matrix eigenvalues, not the signs of individual off-diagonal entries or
+  just the trace. Under the conventional fermionic Green/self-energy definition
+  it is a necessary pointwise condition, not a causal-interpolation certificate.
+- `F(-iw) = F(iw).conj().T` on actual stored pairs. Positive-only storage is
+  `not_assessed`; partial coverage is reported explicitly. The producer may have
+  imposed this symmetry, so agreement is not independent solver validation.
+- Optional consistency with `omega_n=(2n+1)*pi/beta`, preserving missing points
+  rather than filling them. When meshes are reconstructed from beta metadata,
+  this is a construction consistency check, not independent verification of beta.
+
+The matrix sign test follows the spectral representation and positive
+semidefinite matrix measure; see the [TRIQS MaxEnt mathematical conventions](https://triqs.github.io/maxent/unstable/basicnotions/mathematics.html)
+and [Huang, Gull and Lin, matrix Green-function continuation](https://arxiv.org/abs/2210.04187).
+The Hermitian constant term of a conventional self-energy drops out of its
+anti-Hermitian part. A finite-window mean is not used to estimate that constant.
+
+The reader retains block labels and matrix elements. It requires common meshes
+and equal square block sizes; unsupported schemas and ambiguous frequency axes
+are explicit errors, not silently skipped data. The present six scalar blocks
+remain six labels: this does not verify a six-orbital basis, missing inter-block
+elements, paramagnetism, or orbital degeneracy. No symmetrization is performed.
+
+#### Ubuntu execution: one nominated SVO file
+
+Run after checking out the PR branch (or after merging it). The source hash is
+the existing SVO pilot nomination, not a newly chosen favorable run. If the hash
+differs, stop and resolve file identity; do not simply replace the expected hash.
+
+```bash
+cd ~/projects/dmft-self-energy
+conda activate physai
+export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+source_file=data/raw/hdf5/SVO/svo_beta40_nwarmup100000.h5
+source_hash=4cfff84764d8f13b9fafd8f4aeef6fcd771c87e8f4eb43e347befa050b2e6526
+
+python -m dmft_data.matsubara_checks \
+  --source "$source_file" --source-sha256 "$source_hash" \
+  --quantity /dmft_output/G0-1 --quantity /dmft_output/G_iw \
+  --beta 40 --atol 1e-10 --rtol 1e-8 \
+  --output reports/local/svo_matsubara_green.json
+
+python -m dmft_data.matsubara_checks \
+  --source "$source_file" --source-sha256 "$source_hash" \
+  --quantity /dmft_output/Sigma_iw \
+  --beta 40 --atol 1e-10 --rtol 1e-8 \
+  --output reports/local/svo_matsubara_sigma.json
+```
+
+These absolute tolerances are numerical screening choices in each quantity's
+native units (Green and Sigma have different dimensions), not accepted QMC noise
+levels or DMFT convergence criteria. No eV conversion is assumed. Sign thresholds
+are `atol + rtol * max(abs(eigenvalues))` at each frequency; symmetry uses the
+Frobenius residual with `atol + rtol * max(norm(F+), norm(F-))`. Mesh tolerances
+are recorded separately. Maxima, violation counts and worst-excess frequencies
+are retained for interpretation without changing thresholds to hide discrepancies.
+
+Reports contain source basename/hash, internal HDF5 paths, software versions,
+mesh reconstruction metadata, coverage and per-block results, without raw arrays
+or absolute source paths. Read errors are saved and give CLI exit code 2. Exit
+code 0 means the diagnostics were produced, **not** that the physical conditions
+passed. Existing reports cannot be overwritten. Inspect both JSON files before
+sharing. No real-data results from this command have been obtained in this PR.
+
+Stop after this nominated file and these three quantities:
+
+- On a read/mesh error, resolve the specific extraction mismatch before scoring
+  physical conditions. Do not scan for another file that happens to pass.
+- On a condition violation, distinguish format/convention problems from numerical
+  or solver uncertainty; the tolerance is not a statistical error model. Preserve
+  the observation, without repairing the source or diagnosing a mixing cause.
+- On `within_tolerance`, close this bounded check. Keep input semantics, basis,
+  moments, statistical uncertainty, convergence and real-axis spectra unresolved
+  where their required evidence is absent. Do not automatically audit all runs.
+
+High-frequency moment tests remain separate: normalization needs the correct
+basis/metric, and Sigma moments require reviewed interaction/density information.
+The existing conditional Dyson/material-reference code remains available but
+does not acquire stronger physical status from these new checks. Track B's
+closed candidate comparison and synthetic lattice scope are unchanged.
+
+### Deferred external data discovery
+
+External database/adapter work is paused. The
+[2026-12-03 discovery catalog](../reports/public_data/discovery_20261203.json)
+preserves 20 source leads, publication links, inspected metadata and remaining
+questions from the earlier source search; it is not a validated dataset or an
+eligibility registry. Its `priority_*` values are discovery priorities only.
+No HDF5 numerical payload or fixed-point validation is implied by these entries.
+
+If resumed, begin with related vanadate/perovskite references: ADGA SrVO3 has
+one-particle DMFT input plus a lattice Hamiltonian candidate; ana_cont SrVO3
+offers a self-energy/error/moment reference but a matched lattice input is not
+established; the Rutgers SVO example uses different interaction/DC settings;
+the CaVO3/LuNiO3 archive contains several structures/workflows requiring explicit
+condition matching. Later material families are retained in the catalog only.
+Materials Project/OQMD DFT entries do not supply matched converged DMFT targets
+and cannot repair the current source's input semantics by chemical formula alone.
+
+Any future adapter must preserve source conventions and complex blocks, verify
+units/basis/U/J/beta/mu/DC and the available convergence evidence, and keep
+different conditions separate. One compatible reference is pipeline validation,
+not a training corpus. No external adapter is implemented in this change.
+
 Confirm native units before converting Sigma or omega to meV. Define the error
 budget for an observable, not by copying DFT SCF total-energy tolerances. For a
 proposed sensitivity study, perturb static and frequency-dependent Sigma terms
