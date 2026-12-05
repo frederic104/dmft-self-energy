@@ -7,7 +7,7 @@ import pytest
 from test_material_reference import fixture
 
 from dmft_data.material_pilot import align_prediction, compare, green, run
-from dmft_data.material_reference import read_archive
+from dmft_data.material_reference import CONTRACT, read_archive
 from dmft_data.material_reference import run as reference_run
 from dmft_data.provenance import sha256_file
 
@@ -158,3 +158,35 @@ def test_declared_scales_and_named_orbital_mapping(tmp_path):
     saved["reference"][[0, 1]] = saved["reference"][[1, 0]]
     with pytest.raises(ValueError, match="Prepared Sigma"):
         align_prediction(saved, summary, arrays, config)
+
+
+def test_reviewed_conventions_and_zero_prediction_error_are_not_material_validation(
+    tmp_path,
+):
+    import csv
+
+    import yaml
+
+    path, cfg, config = fixture(tmp_path)
+    config["definitions"] = {
+        key: {"value": value, "status": "reviewed", "evidence": "Synthetic convention"}
+        for key, value in CONTRACT.items()
+    }
+    cfg.write_text(yaml.safe_dump(config))
+    reference = tmp_path / "reference"
+    reference_run(path, cfg, reference)
+    arrays, _ = read_archive(path, config)
+    directory, saved, summary = export(tmp_path, config, arrays)
+    saved["predicted"] = saved["reference"].copy()
+    np.savez_compressed(directory / "prediction.npz", **saved)
+    summary["prediction_sha256"] = sha256_file(directory / "prediction.npz")
+    (directory / "summary.json").write_text(json.dumps(summary))
+    out = tmp_path / "identity"
+    result = run(reference, [directory], out)
+    assert result["comparison_status"] == "numerical_comparison"
+    assert result["convergence_status"] == "not_assessed"
+    assert result["material_generalization"] == "not_assessed"
+    with (out / "comparison.csv").open() as stream:
+        rows = list(csv.DictReader(stream))
+    assert all(float(row["sigma_rms"]) == 0 for row in rows)
+    assert all(float(row["propagated_g_rms"]) == 0 for row in rows)

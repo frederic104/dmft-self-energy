@@ -1,0 +1,4010 @@
+{
+  "review_date": "2026-12-05",
+  "purpose": "Frozen imported evidence for the human go/no-go decision in docs/research_integration.md; not a new eligibility registry or execution gate.",
+  "review_scope": "Read user-exported scalar reports, verify SVO code/config hashes against historical commits and aggregate reported metrics. No raw HDF5 access, WSL access, training, checkpoint inference or analytic continuation.",
+  "source_sha256": "4cfff84764d8f13b9fafd8f4aeef6fcd771c87e8f4eb43e347befa050b2e6526",
+  "summary": {
+    "svo_signed_mesh": [
+      {
+        "path": "/dmft_output/G0-1",
+        "block_labels": [
+          "down_0",
+          "down_1",
+          "down_2",
+          "up_0",
+          "up_1",
+          "up_2"
+        ],
+        "frequency_count_per_block": [
+          2050
+        ],
+        "sign_violations": 0,
+        "symmetry_violations": 0,
+        "max_symmetry_residual": 5.551115123125783e-16
+      },
+      {
+        "path": "/dmft_output/G_iw",
+        "block_labels": [
+          "down_0",
+          "down_1",
+          "down_2",
+          "up_0",
+          "up_1",
+          "up_2"
+        ],
+        "frequency_count_per_block": [
+          2050
+        ],
+        "sign_violations": 0,
+        "symmetry_violations": 0,
+        "max_symmetry_residual": 2.3914935841127266e-15
+      },
+      {
+        "path": "/dmft_output/Sigma_iw",
+        "block_labels": [
+          "down_0",
+          "down_1",
+          "down_2",
+          "up_0",
+          "up_1",
+          "up_2"
+        ],
+        "frequency_count_per_block": [
+          2050
+        ],
+        "sign_violations": 0,
+        "symmetry_violations": 0,
+        "max_symmetry_residual": 4.0943002132167226e-15
+      }
+    ],
+    "normalization_reference_m0_diagonal": [
+      0.9999998642211541,
+      0.9999998642211541,
+      0.9999998642211541
+    ],
+    "normalization_windows": [
+      {
+        "path": "/dmft_output/G_iw",
+        "window": [
+          257,
+          512
+        ],
+        "estimated_m0_range": [
+          0.9999940841566876,
+          0.9999955792661032
+        ],
+        "max_abs_conditional_m0_difference": 5.78006446649848e-06,
+        "max_design_condition_number": 5.692953928231032
+      },
+      {
+        "path": "/dmft_output/G_iw",
+        "window": [
+          513,
+          768
+        ],
+        "estimated_m0_range": [
+          0.9999992686262085,
+          0.99999942368601
+        ],
+        "max_abs_conditional_m0_difference": 5.955949455849208e-07,
+        "max_design_condition_number": 8.905785304749637
+      },
+      {
+        "path": "/dmft_output/G_iw",
+        "window": [
+          769,
+          1025
+        ],
+        "estimated_m0_range": [
+          0.9999997185554428,
+          0.9999997565313563
+        ],
+        "max_abs_conditional_m0_difference": 1.4566571127083705e-07,
+        "max_design_condition_number": 12.250638957802096
+      },
+      {
+        "path": "/dmft_output/G0-1",
+        "window": [
+          257,
+          512
+        ],
+        "estimated_m0_range": [
+          0.9999996088648668,
+          0.999999608864867
+        ],
+        "max_abs_conditional_m0_difference": null,
+        "max_design_condition_number": 5.692953928231032
+      },
+      {
+        "path": "/dmft_output/G0-1",
+        "window": [
+          513,
+          768
+        ],
+        "estimated_m0_range": [
+          0.9999998380140735,
+          0.9999998380140738
+        ],
+        "max_abs_conditional_m0_difference": null,
+        "max_design_condition_number": 8.905785304749637
+      },
+      {
+        "path": "/dmft_output/G0-1",
+        "window": [
+          769,
+          1025
+        ],
+        "estimated_m0_range": [
+          0.9999998578171995,
+          0.9999998578171998
+        ],
+        "max_abs_conditional_m0_difference": null,
+        "max_design_condition_number": 12.250638957802096
+      }
+    ],
+    "named_moment_candidates": [
+      {
+        "path": "/dft_input/density_required",
+        "candidate_attributes": [],
+        "kind": "dataset",
+        "shape": [],
+        "dtype": "float64"
+      }
+    ],
+    "m0_order_sensitivity": "Not independently assessed: degree 2 and 3 have identical even real-part powers 0 and 2. Agreement of intercepts cannot bound even-order truncation bias.",
+    "independent_sigma_moments": "Unavailable from this inspection. Only density_required was found; name matching does not prove absence under other names.",
+    "cvo_inspected_late_iterations": [
+      {
+        "source": "CVO/CVO_beta40_nwarmup100000.h5",
+        "source_sha256": "a925cbd02e05180f46a08d0e21580f9271bf32823aceb2c9367d2028553b3001",
+        "warmup_label_not_physical_parameter": 100000,
+        "inspected_iterations": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "final_matches_prepared_target_reported": true,
+        "exact_final_matches": [
+          15
+        ],
+        "adjacent_complex_rms": [
+          0.0961121146904084,
+          0.1278376649683802,
+          0.15829788370284242,
+          0.18378081239569286
+        ],
+        "strictly_increasing_changes": true
+      },
+      {
+        "source": "CVO/CVO_beta40_nwarmup350000.h5",
+        "source_sha256": "84974a72e436a6457ec645e6b9aa7012f05b47d10090121bbc4308e6b6e43703",
+        "warmup_label_not_physical_parameter": 350000,
+        "inspected_iterations": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "final_matches_prepared_target_reported": true,
+        "exact_final_matches": [
+          15
+        ],
+        "adjacent_complex_rms": [
+          0.05678555294798949,
+          0.08045909033623334,
+          0.11051274910573593,
+          0.14300684238916683
+        ],
+        "strictly_increasing_changes": true
+      }
+    ],
+    "cvo_scope": "Evidence against stable fixed-point convergence in the two inspected stored tails; no cause attribution or all-material conclusion. Selection used previously inspected channel differences, not a representative random sample."
+  },
+  "incoming_reports": [
+    {
+      "filename": "svo_matsubara_green.json",
+      "original_file_sha256": "1c947d6a597b7dad1e5e561a238f1cce2757e9706208be476c9744eaaa2d6494",
+      "canonical_content_sha256": "bd3f5f1128c803eaa11ae9e354769e2dc50f1666b0248a3976b1ae6a3c721db1",
+      "report": {
+        "schema_version": 1,
+        "source": "svo_beta40_nwarmup100000.h5",
+        "source_sha256": "4cfff84764d8f13b9fafd8f4aeef6fcd771c87e8f4eb43e347befa050b2e6526",
+        "software": {
+          "python": "3.13.16",
+          "h5py": "3.16.0",
+          "numpy": "2.5.2"
+        },
+        "implementation_sha256": {
+          "matsubara_checks.py": "5c086d3c0d8e0728df504167425704f8350221d57e46378cf04d22363d13c3db",
+          "hdf.py": "c79dd806c8d3a67ebb395d747ed5bb75c77e5057b76c0116596023990cbdbe75",
+          "extraction.py": "ef97409c11b35b317bf8fbf9620dcaa4c6fe1035db6a39f462517a8c9a6bc3c7"
+        },
+        "tolerances": {
+          "atol": 1e-10,
+          "rtol": 1e-08,
+          "mesh_atol": 1e-12,
+          "mesh_rtol": 1e-10
+        },
+        "declared_beta": 40.0,
+        "interpretation": "Conditional necessary-condition diagnostics in native units; conventional fermionic Green/self-energy sign and compatible matrix basis assumed, not established by path names. No convergence, input-semantics, moment, causal-continuation or spectral-accuracy certification.",
+        "convergence_status": "not_assessed",
+        "input_semantics": "unresolved",
+        "quantities": [
+          {
+            "path": "/dmft_output/G0-1",
+            "status": "observed",
+            "blocks": [
+              {
+                "label": "down_0",
+                "data_path": "/dmft_output/G0-1/down_0/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "matrix_size": 1,
+                "frequency_count": 2050,
+                "omega_min": -160.92808368013718,
+                "omega_max": 160.92808368013718,
+                "sign_condition": {
+                  "positive": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.006213659755669373,
+                    "worst_excess_index": 2049,
+                    "worst_excess_omega": 160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.006213659755669373,
+                    "threshold_at_worst_excess": 1.6213659755669373e-10
+                  },
+                  "negative": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.006213659755669373,
+                    "worst_excess_index": 0,
+                    "worst_excess_omega": -160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.006213659755669373,
+                    "threshold_at_worst_excess": 1.6213659755669373e-10
+                  }
+                },
+                "adjoint_symmetry": {
+                  "status": "within_tolerance",
+                  "pair_count": 1025,
+                  "unpaired_positive_count": 0,
+                  "unpaired_negative_count": 0,
+                  "coverage": "complete",
+                  "note": "Stored pairs only; producer-imposed symmetry is not independent evidence.",
+                  "violating_pair_count": 0,
+                  "max_frobenius_residual": 5.551115123125783e-16,
+                  "worst_excess_positive_omega": 160.92808368013718,
+                  "residual_at_worst_excess": 3.3881317890172014e-20,
+                  "threshold_at_worst_excess": 1.6213774369621674e-10
+                },
+                "fermionic_grid": {
+                  "status": "within_tolerance",
+                  "declared_beta": 40.0,
+                  "violating_frequency_count": 0,
+                  "max_abs_frequency_residual": 2.842170943040401e-14,
+                  "distinct_index_count": 2050,
+                  "note": "Conditional on declared beta/units; metadata reconstruction is not an independent temperature check."
+                }
+              },
+              {
+                "label": "down_1",
+                "data_path": "/dmft_output/G0-1/down_1/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "matrix_size": 1,
+                "frequency_count": 2050,
+                "omega_min": -160.92808368013718,
+                "omega_max": 160.92808368013718,
+                "sign_condition": {
+                  "positive": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.006213659755669372,
+                    "worst_excess_index": 2049,
+                    "worst_excess_omega": 160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.006213659755669372,
+                    "threshold_at_worst_excess": 1.6213659755669373e-10
+                  },
+                  "negative": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.006213659755669372,
+                    "worst_excess_index": 0,
+                    "worst_excess_omega": -160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.006213659755669372,
+                    "threshold_at_worst_excess": 1.6213659755669373e-10
+                  }
+                },
+                "adjoint_symmetry": {
+                  "status": "within_tolerance",
+                  "pair_count": 1025,
+                  "unpaired_positive_count": 0,
+                  "unpaired_negative_count": 0,
+                  "coverage": "complete",
+                  "note": "Stored pairs only; producer-imposed symmetry is not independent evidence.",
+                  "violating_pair_count": 0,
+                  "max_frobenius_residual": 4.47545209131181e-16,
+                  "worst_excess_positive_omega": 160.92808368013718,
+                  "residual_at_worst_excess": 2.710505431213761e-20,
+                  "threshold_at_worst_excess": 1.6213774369621674e-10
+                },
+                "fermionic_grid": {
+                  "status": "within_tolerance",
+                  "declared_beta": 40.0,
+                  "violating_frequency_count": 0,
+                  "max_abs_frequency_residual": 2.842170943040401e-14,
+                  "distinct_index_count": 2050,
+                  "note": "Conditional on declared beta/units; metadata reconstruction is not an independent temperature check."
+                }
+              },
+              {
+                "label": "down_2",
+                "data_path": "/dmft_output/G0-1/down_2/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "matrix_size": 1,
+                "frequency_count": 2050,
+                "omega_min": -160.92808368013718,
+                "omega_max": 160.92808368013718,
+                "sign_condition": {
+                  "positive": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.006213659755669372,
+                    "worst_excess_index": 2049,
+                    "worst_excess_omega": 160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.006213659755669372,
+                    "threshold_at_worst_excess": 1.6213659755669373e-10
+                  },
+                  "negative": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.006213659755669372,
+                    "worst_excess_index": 0,
+                    "worst_excess_omega": -160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.006213659755669372,
+                    "threshold_at_worst_excess": 1.6213659755669373e-10
+                  }
+                },
+                "adjoint_symmetry": {
+                  "status": "within_tolerance",
+                  "pair_count": 1025,
+                  "unpaired_positive_count": 0,
+                  "unpaired_negative_count": 0,
+                  "coverage": "complete",
+                  "note": "Stored pairs only; producer-imposed symmetry is not independent evidence.",
+                  "violating_pair_count": 0,
+                  "max_frobenius_residual": 4.335559509131367e-16,
+                  "worst_excess_positive_omega": 160.92808368013718,
+                  "residual_at_worst_excess": 4.743384504624082e-20,
+                  "threshold_at_worst_excess": 1.6213774369621674e-10
+                },
+                "fermionic_grid": {
+                  "status": "within_tolerance",
+                  "declared_beta": 40.0,
+                  "violating_frequency_count": 0,
+                  "max_abs_frequency_residual": 2.842170943040401e-14,
+                  "distinct_index_count": 2050,
+                  "note": "Conditional on declared beta/units; metadata reconstruction is not an independent temperature check."
+                }
+              },
+              {
+                "label": "up_0",
+                "data_path": "/dmft_output/G0-1/up_0/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "matrix_size": 1,
+                "frequency_count": 2050,
+                "omega_min": -160.92808368013718,
+                "omega_max": 160.92808368013718,
+                "sign_condition": {
+                  "positive": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.006213659755669373,
+                    "worst_excess_index": 2049,
+                    "worst_excess_omega": 160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.006213659755669373,
+                    "threshold_at_worst_excess": 1.6213659755669373e-10
+                  },
+                  "negative": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.006213659755669373,
+                    "worst_excess_index": 0,
+                    "worst_excess_omega": -160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.006213659755669373,
+                    "threshold_at_worst_excess": 1.6213659755669373e-10
+                  }
+                },
+                "adjoint_symmetry": {
+                  "status": "within_tolerance",
+                  "pair_count": 1025,
+                  "unpaired_positive_count": 0,
+                  "unpaired_negative_count": 0,
+                  "coverage": "complete",
+                  "note": "Stored pairs only; producer-imposed symmetry is not independent evidence.",
+                  "violating_pair_count": 0,
+                  "max_frobenius_residual": 5.551115123125783e-16,
+                  "worst_excess_positive_omega": 160.92808368013718,
+                  "residual_at_worst_excess": 3.3881317890172014e-20,
+                  "threshold_at_worst_excess": 1.6213774369621674e-10
+                },
+                "fermionic_grid": {
+                  "status": "within_tolerance",
+                  "declared_beta": 40.0,
+                  "violating_frequency_count": 0,
+                  "max_abs_frequency_residual": 2.842170943040401e-14,
+                  "distinct_index_count": 2050,
+                  "note": "Conditional on declared beta/units; metadata reconstruction is not an independent temperature check."
+                }
+              },
+              {
+                "label": "up_1",
+                "data_path": "/dmft_output/G0-1/up_1/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "matrix_size": 1,
+                "frequency_count": 2050,
+                "omega_min": -160.92808368013718,
+                "omega_max": 160.92808368013718,
+                "sign_condition": {
+                  "positive": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.006213659755669372,
+                    "worst_excess_index": 2049,
+                    "worst_excess_omega": 160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.006213659755669372,
+                    "threshold_at_worst_excess": 1.6213659755669373e-10
+                  },
+                  "negative": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.006213659755669372,
+                    "worst_excess_index": 0,
+                    "worst_excess_omega": -160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.006213659755669372,
+                    "threshold_at_worst_excess": 1.6213659755669373e-10
+                  }
+                },
+                "adjoint_symmetry": {
+                  "status": "within_tolerance",
+                  "pair_count": 1025,
+                  "unpaired_positive_count": 0,
+                  "unpaired_negative_count": 0,
+                  "coverage": "complete",
+                  "note": "Stored pairs only; producer-imposed symmetry is not independent evidence.",
+                  "violating_pair_count": 0,
+                  "max_frobenius_residual": 4.47545209131181e-16,
+                  "worst_excess_positive_omega": 160.92808368013718,
+                  "residual_at_worst_excess": 2.710505431213761e-20,
+                  "threshold_at_worst_excess": 1.6213774369621674e-10
+                },
+                "fermionic_grid": {
+                  "status": "within_tolerance",
+                  "declared_beta": 40.0,
+                  "violating_frequency_count": 0,
+                  "max_abs_frequency_residual": 2.842170943040401e-14,
+                  "distinct_index_count": 2050,
+                  "note": "Conditional on declared beta/units; metadata reconstruction is not an independent temperature check."
+                }
+              },
+              {
+                "label": "up_2",
+                "data_path": "/dmft_output/G0-1/up_2/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "matrix_size": 1,
+                "frequency_count": 2050,
+                "omega_min": -160.92808368013718,
+                "omega_max": 160.92808368013718,
+                "sign_condition": {
+                  "positive": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.006213659755669372,
+                    "worst_excess_index": 2049,
+                    "worst_excess_omega": 160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.006213659755669372,
+                    "threshold_at_worst_excess": 1.6213659755669373e-10
+                  },
+                  "negative": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.006213659755669372,
+                    "worst_excess_index": 0,
+                    "worst_excess_omega": -160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.006213659755669372,
+                    "threshold_at_worst_excess": 1.6213659755669373e-10
+                  }
+                },
+                "adjoint_symmetry": {
+                  "status": "within_tolerance",
+                  "pair_count": 1025,
+                  "unpaired_positive_count": 0,
+                  "unpaired_negative_count": 0,
+                  "coverage": "complete",
+                  "note": "Stored pairs only; producer-imposed symmetry is not independent evidence.",
+                  "violating_pair_count": 0,
+                  "max_frobenius_residual": 4.335559509131367e-16,
+                  "worst_excess_positive_omega": 160.92808368013718,
+                  "residual_at_worst_excess": 4.743384504624082e-20,
+                  "threshold_at_worst_excess": 1.6213774369621674e-10
+                },
+                "fermionic_grid": {
+                  "status": "within_tolerance",
+                  "declared_beta": 40.0,
+                  "violating_frequency_count": 0,
+                  "max_abs_frequency_residual": 2.842170943040401e-14,
+                  "distinct_index_count": 2050,
+                  "note": "Conditional on declared beta/units; metadata reconstruction is not an independent temperature check."
+                }
+              }
+            ]
+          },
+          {
+            "path": "/dmft_output/G_iw",
+            "status": "observed",
+            "blocks": [
+              {
+                "label": "down_0",
+                "data_path": "/dmft_output/G_iw/down_0/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "matrix_size": 1,
+                "frequency_count": 2050,
+                "omega_min": -160.92808368013718,
+                "omega_max": 160.92808368013718,
+                "sign_condition": {
+                  "positive": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.006212936112487981,
+                    "worst_excess_index": 2049,
+                    "worst_excess_omega": 160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.006212936112487981,
+                    "threshold_at_worst_excess": 1.6212936112487982e-10
+                  },
+                  "negative": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.006212936112487981,
+                    "worst_excess_index": 0,
+                    "worst_excess_omega": -160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.006212936112487981,
+                    "threshold_at_worst_excess": 1.6212936112487982e-10
+                  }
+                },
+                "adjoint_symmetry": {
+                  "status": "within_tolerance",
+                  "pair_count": 1025,
+                  "unpaired_positive_count": 0,
+                  "unpaired_negative_count": 0,
+                  "coverage": "complete",
+                  "note": "Stored pairs only; producer-imposed symmetry is not independent evidence.",
+                  "violating_pair_count": 0,
+                  "max_frobenius_residual": 1.1957467920563633e-15,
+                  "worst_excess_positive_omega": 160.92808368013718,
+                  "residual_at_worst_excess": 8.809142651444724e-20,
+                  "threshold_at_worst_excess": 1.621311989750856e-10
+                },
+                "fermionic_grid": {
+                  "status": "within_tolerance",
+                  "declared_beta": 40.0,
+                  "violating_frequency_count": 0,
+                  "max_abs_frequency_residual": 2.842170943040401e-14,
+                  "distinct_index_count": 2050,
+                  "note": "Conditional on declared beta/units; metadata reconstruction is not an independent temperature check."
+                }
+              },
+              {
+                "label": "down_1",
+                "data_path": "/dmft_output/G_iw/down_1/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "matrix_size": 1,
+                "frequency_count": 2050,
+                "omega_min": -160.92808368013718,
+                "omega_max": 160.92808368013718,
+                "sign_condition": {
+                  "positive": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.006212911552290331,
+                    "worst_excess_index": 2049,
+                    "worst_excess_omega": 160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.006212911552290331,
+                    "threshold_at_worst_excess": 1.6212911552290334e-10
+                  },
+                  "negative": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.006212911552290331,
+                    "worst_excess_index": 0,
+                    "worst_excess_omega": -160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.006212911552290331,
+                    "threshold_at_worst_excess": 1.6212911552290334e-10
+                  }
+                },
+                "adjoint_symmetry": {
+                  "status": "within_tolerance",
+                  "pair_count": 1025,
+                  "unpaired_positive_count": 0,
+                  "unpaired_negative_count": 0,
+                  "coverage": "complete",
+                  "note": "Stored pairs only; producer-imposed symmetry is not independent evidence.",
+                  "violating_pair_count": 0,
+                  "max_frobenius_residual": 1.1957467920563633e-15,
+                  "worst_excess_positive_omega": 160.92808368013718,
+                  "residual_at_worst_excess": 7.453889935837843e-20,
+                  "threshold_at_worst_excess": 1.6213096764125164e-10
+                },
+                "fermionic_grid": {
+                  "status": "within_tolerance",
+                  "declared_beta": 40.0,
+                  "violating_frequency_count": 0,
+                  "max_abs_frequency_residual": 2.842170943040401e-14,
+                  "distinct_index_count": 2050,
+                  "note": "Conditional on declared beta/units; metadata reconstruction is not an independent temperature check."
+                }
+              },
+              {
+                "label": "down_2",
+                "data_path": "/dmft_output/G_iw/down_2/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "matrix_size": 1,
+                "frequency_count": 2050,
+                "omega_min": -160.92808368013718,
+                "omega_max": 160.92808368013718,
+                "sign_condition": {
+                  "positive": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.00621290361397408,
+                    "worst_excess_index": 2049,
+                    "worst_excess_omega": 160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.00621290361397408,
+                    "threshold_at_worst_excess": 1.6212903613974082e-10
+                  },
+                  "negative": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.00621290361397408,
+                    "worst_excess_index": 0,
+                    "worst_excess_omega": -160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.00621290361397408,
+                    "threshold_at_worst_excess": 1.6212903613974082e-10
+                  }
+                },
+                "adjoint_symmetry": {
+                  "status": "within_tolerance",
+                  "pair_count": 1025,
+                  "unpaired_positive_count": 0,
+                  "unpaired_negative_count": 0,
+                  "coverage": "complete",
+                  "note": "Stored pairs only; producer-imposed symmetry is not independent evidence.",
+                  "violating_pair_count": 0,
+                  "max_frobenius_residual": 2.3914935841127266e-15,
+                  "worst_excess_positive_omega": 160.92808368013718,
+                  "residual_at_worst_excess": 6.776263578034403e-20,
+                  "threshold_at_worst_excess": 1.6213093109741896e-10
+                },
+                "fermionic_grid": {
+                  "status": "within_tolerance",
+                  "declared_beta": 40.0,
+                  "violating_frequency_count": 0,
+                  "max_abs_frequency_residual": 2.842170943040401e-14,
+                  "distinct_index_count": 2050,
+                  "note": "Conditional on declared beta/units; metadata reconstruction is not an independent temperature check."
+                }
+              },
+              {
+                "label": "up_0",
+                "data_path": "/dmft_output/G_iw/up_0/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "matrix_size": 1,
+                "frequency_count": 2050,
+                "omega_min": -160.92808368013718,
+                "omega_max": 160.92808368013718,
+                "sign_condition": {
+                  "positive": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.00621295261281215,
+                    "worst_excess_index": 2049,
+                    "worst_excess_omega": 160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.00621295261281215,
+                    "threshold_at_worst_excess": 1.621295261281215e-10
+                  },
+                  "negative": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.00621295261281215,
+                    "worst_excess_index": 0,
+                    "worst_excess_omega": -160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.00621295261281215,
+                    "threshold_at_worst_excess": 1.621295261281215e-10
+                  }
+                },
+                "adjoint_symmetry": {
+                  "status": "within_tolerance",
+                  "pair_count": 1025,
+                  "unpaired_positive_count": 0,
+                  "unpaired_negative_count": 0,
+                  "coverage": "complete",
+                  "note": "Stored pairs only; producer-imposed symmetry is not independent evidence.",
+                  "violating_pair_count": 0,
+                  "max_frobenius_residual": 7.447602459741819e-16,
+                  "worst_excess_positive_omega": 160.92808368013718,
+                  "residual_at_worst_excess": 8.809142651444724e-20,
+                  "threshold_at_worst_excess": 1.6213130799076938e-10
+                },
+                "fermionic_grid": {
+                  "status": "within_tolerance",
+                  "declared_beta": 40.0,
+                  "violating_frequency_count": 0,
+                  "max_abs_frequency_residual": 2.842170943040401e-14,
+                  "distinct_index_count": 2050,
+                  "note": "Conditional on declared beta/units; metadata reconstruction is not an independent temperature check."
+                }
+              },
+              {
+                "label": "up_1",
+                "data_path": "/dmft_output/G_iw/up_1/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "matrix_size": 1,
+                "frequency_count": 2050,
+                "omega_min": -160.92808368013718,
+                "omega_max": 160.92808368013718,
+                "sign_condition": {
+                  "positive": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.006212921967086435,
+                    "worst_excess_index": 2049,
+                    "worst_excess_omega": 160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.006212921967086435,
+                    "threshold_at_worst_excess": 1.6212921967086435e-10
+                  },
+                  "negative": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.006212921967086435,
+                    "worst_excess_index": 0,
+                    "worst_excess_omega": -160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.006212921967086435,
+                    "threshold_at_worst_excess": 1.6212921967086435e-10
+                  }
+                },
+                "adjoint_symmetry": {
+                  "status": "within_tolerance",
+                  "pair_count": 1025,
+                  "unpaired_positive_count": 0,
+                  "unpaired_negative_count": 0,
+                  "coverage": "complete",
+                  "note": "Stored pairs only; producer-imposed symmetry is not independent evidence.",
+                  "violating_pair_count": 0,
+                  "max_frobenius_residual": 2.1868857395626282e-15,
+                  "worst_excess_positive_omega": 160.92808368013718,
+                  "residual_at_worst_excess": 7.453889935837843e-20,
+                  "threshold_at_worst_excess": 1.6213112237749972e-10
+                },
+                "fermionic_grid": {
+                  "status": "within_tolerance",
+                  "declared_beta": 40.0,
+                  "violating_frequency_count": 0,
+                  "max_abs_frequency_residual": 2.842170943040401e-14,
+                  "distinct_index_count": 2050,
+                  "note": "Conditional on declared beta/units; metadata reconstruction is not an independent temperature check."
+                }
+              },
+              {
+                "label": "up_2",
+                "data_path": "/dmft_output/G_iw/up_2/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "matrix_size": 1,
+                "frequency_count": 2050,
+                "omega_min": -160.92808368013718,
+                "omega_max": 160.92808368013718,
+                "sign_condition": {
+                  "positive": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.006212900353434146,
+                    "worst_excess_index": 2049,
+                    "worst_excess_omega": 160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.006212900353434146,
+                    "threshold_at_worst_excess": 1.6212900353434147e-10
+                  },
+                  "negative": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.006212900353434146,
+                    "worst_excess_index": 0,
+                    "worst_excess_omega": -160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.006212900353434146,
+                    "threshold_at_worst_excess": 1.6212900353434147e-10
+                  }
+                },
+                "adjoint_symmetry": {
+                  "status": "within_tolerance",
+                  "pair_count": 1025,
+                  "unpaired_positive_count": 0,
+                  "unpaired_negative_count": 0,
+                  "coverage": "complete",
+                  "note": "Stored pairs only; producer-imposed symmetry is not independent evidence.",
+                  "violating_pair_count": 0,
+                  "max_frobenius_residual": 2.094764613337708e-15,
+                  "worst_excess_positive_omega": 160.92808368013718,
+                  "residual_at_worst_excess": 7.453889935837843e-20,
+                  "threshold_at_worst_excess": 1.6213091235351207e-10
+                },
+                "fermionic_grid": {
+                  "status": "within_tolerance",
+                  "declared_beta": 40.0,
+                  "violating_frequency_count": 0,
+                  "max_abs_frequency_residual": 2.842170943040401e-14,
+                  "distinct_index_count": 2050,
+                  "note": "Conditional on declared beta/units; metadata reconstruction is not an independent temperature check."
+                }
+              }
+            ]
+          }
+        ],
+        "read_error_count": 0
+      },
+      "code_checks": {
+        "revision": "0cfb368",
+        "implementation_matches": {
+          "matsubara_checks.py": true,
+          "hdf.py": true,
+          "extraction.py": true
+        }
+      }
+    },
+    {
+      "filename": "svo_matsubara_sigma.json",
+      "original_file_sha256": "99840efb7f1f2718e79435e68b820933d8b7929746e66ee2244d4d685a4a7761",
+      "canonical_content_sha256": "2b7a09c3b561469cdb83c06495b34171c627693a12e8a802528bd7284d05d8b2",
+      "report": {
+        "schema_version": 1,
+        "source": "svo_beta40_nwarmup100000.h5",
+        "source_sha256": "4cfff84764d8f13b9fafd8f4aeef6fcd771c87e8f4eb43e347befa050b2e6526",
+        "software": {
+          "python": "3.13.16",
+          "h5py": "3.16.0",
+          "numpy": "2.5.2"
+        },
+        "implementation_sha256": {
+          "matsubara_checks.py": "5c086d3c0d8e0728df504167425704f8350221d57e46378cf04d22363d13c3db",
+          "hdf.py": "c79dd806c8d3a67ebb395d747ed5bb75c77e5057b76c0116596023990cbdbe75",
+          "extraction.py": "ef97409c11b35b317bf8fbf9620dcaa4c6fe1035db6a39f462517a8c9a6bc3c7"
+        },
+        "tolerances": {
+          "atol": 1e-10,
+          "rtol": 1e-08,
+          "mesh_atol": 1e-12,
+          "mesh_rtol": 1e-10
+        },
+        "declared_beta": 40.0,
+        "interpretation": "Conditional necessary-condition diagnostics in native units; conventional fermionic Green/self-energy sign and compatible matrix basis assumed, not established by path names. No convergence, input-semantics, moment, causal-continuation or spectral-accuracy certification.",
+        "convergence_status": "not_assessed",
+        "input_semantics": "unresolved",
+        "quantities": [
+          {
+            "path": "/dmft_output/Sigma_iw",
+            "status": "observed",
+            "blocks": [
+              {
+                "label": "down_0",
+                "data_path": "/dmft_output/Sigma_iw/down_0/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "matrix_size": 1,
+                "frequency_count": 2050,
+                "omega_min": -160.92808368013718,
+                "omega_max": 160.92808368013718,
+                "sign_condition": {
+                  "positive": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.015159700861026134,
+                    "worst_excess_index": 2049,
+                    "worst_excess_omega": 160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.015159700861026134,
+                    "threshold_at_worst_excess": 2.5159700861026136e-10
+                  },
+                  "negative": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.015159700861026134,
+                    "worst_excess_index": 0,
+                    "worst_excess_omega": -160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.015159700861026134,
+                    "threshold_at_worst_excess": 2.5159700861026136e-10
+                  }
+                },
+                "adjoint_symmetry": {
+                  "status": "within_tolerance",
+                  "pair_count": 1025,
+                  "unpaired_positive_count": 0,
+                  "unpaired_negative_count": 0,
+                  "coverage": "complete",
+                  "note": "Stored pairs only; producer-imposed symmetry is not independent evidence.",
+                  "violating_pair_count": 0,
+                  "max_frobenius_residual": 3.66205343881779e-15,
+                  "worst_excess_positive_omega": 0.07853981633974483,
+                  "residual_at_worst_excess": 4.965068306494546e-16,
+                  "threshold_at_worst_excess": 1.4506444579805623e-08
+                },
+                "fermionic_grid": {
+                  "status": "within_tolerance",
+                  "declared_beta": 40.0,
+                  "violating_frequency_count": 0,
+                  "max_abs_frequency_residual": 2.842170943040401e-14,
+                  "distinct_index_count": 2050,
+                  "note": "Conditional on declared beta/units; metadata reconstruction is not an independent temperature check."
+                }
+              },
+              {
+                "label": "down_1",
+                "data_path": "/dmft_output/Sigma_iw/down_1/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "matrix_size": 1,
+                "frequency_count": 2050,
+                "omega_min": -160.92808368013718,
+                "omega_max": 160.92808368013718,
+                "sign_condition": {
+                  "positive": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.01572197206861655,
+                    "worst_excess_index": 2049,
+                    "worst_excess_omega": 160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.01572197206861655,
+                    "threshold_at_worst_excess": 2.572197206861655e-10
+                  },
+                  "negative": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.01572197206861655,
+                    "worst_excess_index": 0,
+                    "worst_excess_omega": -160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.01572197206861655,
+                    "threshold_at_worst_excess": 2.572197206861655e-10
+                  }
+                },
+                "adjoint_symmetry": {
+                  "status": "within_tolerance",
+                  "pair_count": 1025,
+                  "unpaired_positive_count": 0,
+                  "unpaired_negative_count": 0,
+                  "coverage": "complete",
+                  "note": "Stored pairs only; producer-imposed symmetry is not independent evidence.",
+                  "violating_pair_count": 0,
+                  "max_frobenius_residual": 3.4684476073050936e-15,
+                  "worst_excess_positive_omega": 0.07853981633974483,
+                  "residual_at_worst_excess": 2.2887833992611187e-16,
+                  "threshold_at_worst_excess": 1.4515831641641933e-08
+                },
+                "fermionic_grid": {
+                  "status": "within_tolerance",
+                  "declared_beta": 40.0,
+                  "violating_frequency_count": 0,
+                  "max_abs_frequency_residual": 2.842170943040401e-14,
+                  "distinct_index_count": 2050,
+                  "note": "Conditional on declared beta/units; metadata reconstruction is not an independent temperature check."
+                }
+              },
+              {
+                "label": "down_2",
+                "data_path": "/dmft_output/Sigma_iw/down_2/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "matrix_size": 1,
+                "frequency_count": 2050,
+                "omega_min": -160.92808368013718,
+                "omega_max": 160.92808368013718,
+                "sign_condition": {
+                  "positive": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.015705657858006084,
+                    "worst_excess_index": 2049,
+                    "worst_excess_omega": 160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.015705657858006084,
+                    "threshold_at_worst_excess": 2.5705657858006084e-10
+                  },
+                  "negative": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.015705657858006084,
+                    "worst_excess_index": 0,
+                    "worst_excess_omega": -160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.015705657858006084,
+                    "threshold_at_worst_excess": 2.5705657858006084e-10
+                  }
+                },
+                "adjoint_symmetry": {
+                  "status": "within_tolerance",
+                  "pair_count": 1025,
+                  "unpaired_positive_count": 0,
+                  "unpaired_negative_count": 0,
+                  "coverage": "complete",
+                  "note": "Stored pairs only; producer-imposed symmetry is not independent evidence.",
+                  "violating_pair_count": 0,
+                  "max_frobenius_residual": 4.021398830883446e-15,
+                  "worst_excess_positive_omega": 0.07853981633974483,
+                  "residual_at_worst_excess": 6.684427777288335e-16,
+                  "threshold_at_worst_excess": 1.4509572506610746e-08
+                },
+                "fermionic_grid": {
+                  "status": "within_tolerance",
+                  "declared_beta": 40.0,
+                  "violating_frequency_count": 0,
+                  "max_abs_frequency_residual": 2.842170943040401e-14,
+                  "distinct_index_count": 2050,
+                  "note": "Conditional on declared beta/units; metadata reconstruction is not an independent temperature check."
+                }
+              },
+              {
+                "label": "up_0",
+                "data_path": "/dmft_output/Sigma_iw/up_0/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "matrix_size": 1,
+                "frequency_count": 2050,
+                "omega_min": -160.92808368013718,
+                "omega_max": 160.92808368013718,
+                "sign_condition": {
+                  "positive": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.015022349164085581,
+                    "worst_excess_index": 2049,
+                    "worst_excess_omega": 160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.015022349164085581,
+                    "threshold_at_worst_excess": 2.502234916408558e-10
+                  },
+                  "negative": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.015022349164085581,
+                    "worst_excess_index": 0,
+                    "worst_excess_omega": -160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.015022349164085581,
+                    "threshold_at_worst_excess": 2.502234916408558e-10
+                  }
+                },
+                "adjoint_symmetry": {
+                  "status": "within_tolerance",
+                  "pair_count": 1025,
+                  "unpaired_positive_count": 0,
+                  "unpaired_negative_count": 0,
+                  "coverage": "complete",
+                  "note": "Stored pairs only; producer-imposed symmetry is not independent evidence.",
+                  "violating_pair_count": 0,
+                  "max_frobenius_residual": 3.66205343881779e-15,
+                  "worst_excess_positive_omega": 0.07853981633974483,
+                  "residual_at_worst_excess": 4.002966042486721e-16,
+                  "threshold_at_worst_excess": 1.4510404999470802e-08
+                },
+                "fermionic_grid": {
+                  "status": "within_tolerance",
+                  "declared_beta": 40.0,
+                  "violating_frequency_count": 0,
+                  "max_abs_frequency_residual": 2.842170943040401e-14,
+                  "distinct_index_count": 2050,
+                  "note": "Conditional on declared beta/units; metadata reconstruction is not an independent temperature check."
+                }
+              },
+              {
+                "label": "up_1",
+                "data_path": "/dmft_output/Sigma_iw/up_1/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "matrix_size": 1,
+                "frequency_count": 2050,
+                "omega_min": -160.92808368013718,
+                "omega_max": 160.92808368013718,
+                "sign_condition": {
+                  "positive": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.01519010420329162,
+                    "worst_excess_index": 2049,
+                    "worst_excess_omega": 160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.01519010420329162,
+                    "threshold_at_worst_excess": 2.519010420329162e-10
+                  },
+                  "negative": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.01519010420329162,
+                    "worst_excess_index": 0,
+                    "worst_excess_omega": -160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.01519010420329162,
+                    "threshold_at_worst_excess": 2.519010420329162e-10
+                  }
+                },
+                "adjoint_symmetry": {
+                  "status": "within_tolerance",
+                  "pair_count": 1025,
+                  "unpaired_positive_count": 0,
+                  "unpaired_negative_count": 0,
+                  "coverage": "complete",
+                  "note": "Stored pairs only; producer-imposed symmetry is not independent evidence.",
+                  "violating_pair_count": 0,
+                  "max_frobenius_residual": 3.233018248352212e-15,
+                  "worst_excess_positive_omega": 0.07853981633974483,
+                  "residual_at_worst_excess": 3.1401849173675503e-16,
+                  "threshold_at_worst_excess": 1.4508744793116497e-08
+                },
+                "fermionic_grid": {
+                  "status": "within_tolerance",
+                  "declared_beta": 40.0,
+                  "violating_frequency_count": 0,
+                  "max_abs_frequency_residual": 2.842170943040401e-14,
+                  "distinct_index_count": 2050,
+                  "note": "Conditional on declared beta/units; metadata reconstruction is not an independent temperature check."
+                }
+              },
+              {
+                "label": "up_2",
+                "data_path": "/dmft_output/Sigma_iw/up_2/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "matrix_size": 1,
+                "frequency_count": 2050,
+                "omega_min": -160.92808368013718,
+                "omega_max": 160.92808368013718,
+                "sign_condition": {
+                  "positive": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.015718302803558896,
+                    "worst_excess_index": 2049,
+                    "worst_excess_omega": 160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.015718302803558896,
+                    "threshold_at_worst_excess": 2.57183028035589e-10
+                  },
+                  "negative": {
+                    "status": "within_tolerance",
+                    "frequency_count": 1025,
+                    "violating_frequency_count": 0,
+                    "max_eigenvalue": -0.015718302803558896,
+                    "worst_excess_index": 0,
+                    "worst_excess_omega": -160.92808368013718,
+                    "eigenvalue_at_worst_excess": -0.015718302803558896,
+                    "threshold_at_worst_excess": 2.57183028035589e-10
+                  }
+                },
+                "adjoint_symmetry": {
+                  "status": "within_tolerance",
+                  "pair_count": 1025,
+                  "unpaired_positive_count": 0,
+                  "unpaired_negative_count": 0,
+                  "coverage": "complete",
+                  "note": "Stored pairs only; producer-imposed symmetry is not independent evidence.",
+                  "violating_pair_count": 0,
+                  "max_frobenius_residual": 4.0943002132167226e-15,
+                  "worst_excess_positive_omega": 0.07853981633974483,
+                  "residual_at_worst_excess": 7.108895957933346e-16,
+                  "threshold_at_worst_excess": 1.4509190223799712e-08
+                },
+                "fermionic_grid": {
+                  "status": "within_tolerance",
+                  "declared_beta": 40.0,
+                  "violating_frequency_count": 0,
+                  "max_abs_frequency_residual": 2.842170943040401e-14,
+                  "distinct_index_count": 2050,
+                  "note": "Conditional on declared beta/units; metadata reconstruction is not an independent temperature check."
+                }
+              }
+            ]
+          }
+        ],
+        "read_error_count": 0
+      },
+      "code_checks": {
+        "revision": "0cfb368",
+        "implementation_matches": {
+          "matsubara_checks.py": true,
+          "hdf.py": true,
+          "extraction.py": true
+        }
+      }
+    },
+    {
+      "filename": "svo_normalization_moments.json",
+      "original_file_sha256": "5ff44b6a65a0d74a3b5c0f9ac90f7727b0464bce6ec3931b90f32c3ad221a02b",
+      "canonical_content_sha256": "124211a3074febfc35ca8c52d46d79de7dff24487dd29aafd23c8cede607cc7a",
+      "report": {
+        "schema_version": 1,
+        "source": "svo_beta40_nwarmup100000.h5",
+        "source_sha256": "4cfff84764d8f13b9fafd8f4aeef6fcd771c87e8f4eb43e347befa050b2e6526",
+        "software": {
+          "python": "3.13.16",
+          "h5py": "3.16.0",
+          "numpy": "2.5.2"
+        },
+        "implementation_sha256": {
+          "matsubara_checks.py": "b242365ea7ec0bdcbbe5650713ec1748741bd336d74b78cc159588a52e82ec83",
+          "hdf.py": "c79dd806c8d3a67ebb395d747ed5bb75c77e5057b76c0116596023990cbdbe75",
+          "extraction.py": "ef97409c11b35b317bf8fbf9620dcaa4c6fe1035db6a39f462517a8c9a6bc3c7",
+          "material_reference.py": "7f0a8582a800c52023fb13073b37b6104ea7c1b3a7ab90b0a40562a096b61817",
+          "lattice.py": "d5dba0840ff58b024d9f08c2a9293a99012799e9823d6dec51d18abd0a565585",
+          "physics.py": "20270fef22408e724fa06a4c23b505329c62234aa8b0cad61c1601471816d44f"
+        },
+        "tolerances": {
+          "atol": 1e-10,
+          "rtol": 1e-08,
+          "mesh_atol": 1e-12,
+          "mesh_rtol": 1e-10
+        },
+        "declared_beta": null,
+        "interpretation": "Conditional necessary-condition diagnostics in native units; conventional fermionic Green/self-energy sign and compatible matrix basis assumed, not established by path names. No convergence, input-semantics, moment, causal-continuation or spectral-accuracy certification.",
+        "convergence_status": "not_assessed",
+        "input_semantics": "unresolved",
+        "quantities": [
+          {
+            "path": "/dmft_output/G_iw",
+            "status": "observed",
+            "blocks": [
+              {
+                "label": "down_0",
+                "data_path": "/dmft_output/G_iw/down_0/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "status": "observed",
+                "positive_frequency_count": 1025,
+                "conditional_expected_m0": 0.9999998642211541,
+                "m0_window_order_spread": 4.760090920097326e-06,
+                "fits": [
+                  {
+                    "start_positive_index": 257,
+                    "stop_positive_index": 512,
+                    "omega_min": 40.2909257822891,
+                    "omega_max": 80.34623211555896,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 56.89660864282298,
+                    "estimated_m0": 0.9999949812398554,
+                    "conditional_m0_difference": -4.88298129863729e-06,
+                    "zg_fit_complex_rms": 2.9547030898304365e-05,
+                    "design_condition_number": 5.112074590631054,
+                    "max_abs_zg_minus_conditional_m0": 0.030648068202973767
+                  },
+                  {
+                    "start_positive_index": 257,
+                    "stop_positive_index": 512,
+                    "omega_min": 40.2909257822891,
+                    "omega_max": 80.34623211555896,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 56.89660864282298,
+                    "estimated_m0": 0.9999949812398552,
+                    "conditional_m0_difference": -4.882981298859335e-06,
+                    "zg_fit_complex_rms": 6.811493377798097e-07,
+                    "design_condition_number": 5.692953928231032,
+                    "max_abs_zg_minus_conditional_m0": 0.030648068202973767
+                  },
+                  {
+                    "start_positive_index": 513,
+                    "stop_positive_index": 768,
+                    "omega_min": 80.50331174823845,
+                    "omega_max": 120.55861808150831,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 98.51582621768179,
+                    "estimated_m0": 0.9999993616279544,
+                    "conditional_m0_difference": -5.025931996138766e-07,
+                    "zg_fit_complex_rms": 3.1700097019981196e-06,
+                    "design_condition_number": 8.604927268132148,
+                    "max_abs_zg_minus_conditional_m0": 0.015369319687624169
+                  },
+                  {
+                    "start_positive_index": 513,
+                    "stop_positive_index": 768,
+                    "omega_min": 80.50331174823845,
+                    "omega_max": 120.55861808150831,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 98.51582621768179,
+                    "estimated_m0": 0.9999993616279547,
+                    "conditional_m0_difference": -5.02593199391832e-07,
+                    "zg_fit_complex_rms": 2.4404765483228244e-08,
+                    "design_condition_number": 8.905785304749637,
+                    "max_abs_zg_minus_conditional_m0": 0.015369319687624169
+                  },
+                  {
+                    "start_positive_index": 769,
+                    "stop_positive_index": 1025,
+                    "omega_min": 120.71569771418781,
+                    "omega_max": 160.92808368013718,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 139.3791444343628,
+                    "estimated_m0": 0.9999997413307753,
+                    "conditional_m0_difference": -1.2289037876200837e-07,
+                    "zg_fit_complex_rms": 7.866200992821383e-07,
+                    "design_condition_number": 12.04347415613961,
+                    "max_abs_zg_minus_conditional_m0": 0.010253316099881591
+                  },
+                  {
+                    "start_positive_index": 769,
+                    "stop_positive_index": 1025,
+                    "omega_min": 120.71569771418781,
+                    "omega_max": 160.92808368013718,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 139.3791444343628,
+                    "estimated_m0": 0.9999997413307751,
+                    "conditional_m0_difference": -1.2289037898405297e-07,
+                    "zg_fit_complex_rms": 3.0382351007626367e-09,
+                    "design_condition_number": 12.250638957802096,
+                    "max_abs_zg_minus_conditional_m0": 0.010253316099881591
+                  }
+                ],
+                "interpretation": "Scalar diagonal Green hypothesis; finite-window fits, not independently measured moments. Spread/residuals are descriptive, not confidence intervals, convergence or an asymptotic-regime certificate."
+              },
+              {
+                "label": "down_1",
+                "data_path": "/dmft_output/G_iw/down_1/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "status": "observed",
+                "positive_frequency_count": 1025,
+                "conditional_expected_m0": 0.9999998642211541,
+                "m0_window_order_spread": 5.216065494750843e-06,
+                "fits": [
+                  {
+                    "start_positive_index": 257,
+                    "stop_positive_index": 512,
+                    "omega_min": 40.2909257822891,
+                    "omega_max": 80.34623211555896,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 56.89660864282298,
+                    "estimated_m0": 0.9999945134512431,
+                    "conditional_m0_difference": -5.350769910927866e-06,
+                    "zg_fit_complex_rms": 3.073529794467062e-05,
+                    "design_condition_number": 5.112074590631054,
+                    "max_abs_zg_minus_conditional_m0": 0.030764647724333814
+                  },
+                  {
+                    "start_positive_index": 257,
+                    "stop_positive_index": 512,
+                    "omega_min": 40.2909257822891,
+                    "omega_max": 80.34623211555896,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 56.89660864282298,
+                    "estimated_m0": 0.9999945134512431,
+                    "conditional_m0_difference": -5.350769910927866e-06,
+                    "zg_fit_complex_rms": 7.463663902650373e-07,
+                    "design_condition_number": 5.692953928231032,
+                    "max_abs_zg_minus_conditional_m0": 0.030764647724333814
+                  },
+                  {
+                    "start_positive_index": 513,
+                    "stop_positive_index": 768,
+                    "omega_min": 80.50331174823845,
+                    "omega_max": 120.55861808150831,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 98.51582621768179,
+                    "estimated_m0": 0.9999993133412104,
+                    "conditional_m0_difference": -5.508799436615419e-07,
+                    "zg_fit_complex_rms": 3.2991542768676928e-06,
+                    "design_condition_number": 8.604927268132148,
+                    "max_abs_zg_minus_conditional_m0": 0.015428735114042195
+                  },
+                  {
+                    "start_positive_index": 513,
+                    "stop_positive_index": 768,
+                    "omega_min": 80.50331174823845,
+                    "omega_max": 120.55861808150831,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 98.51582621768179,
+                    "estimated_m0": 0.9999993133412106,
+                    "conditional_m0_difference": -5.508799434394973e-07,
+                    "zg_fit_complex_rms": 2.6749045336538645e-08,
+                    "design_condition_number": 8.905785304749637,
+                    "max_abs_zg_minus_conditional_m0": 0.015428735114042195
+                  },
+                  {
+                    "start_positive_index": 769,
+                    "stop_positive_index": 1025,
+                    "omega_min": 120.71569771418781,
+                    "omega_max": 160.92808368013718,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 139.3791444343628,
+                    "estimated_m0": 0.9999997295167379,
+                    "conditional_m0_difference": -1.3470441617702278e-07,
+                    "zg_fit_complex_rms": 8.187578134878781e-07,
+                    "design_condition_number": 12.04347415613961,
+                    "max_abs_zg_minus_conditional_m0": 0.010293073401697621
+                  },
+                  {
+                    "start_positive_index": 769,
+                    "stop_positive_index": 1025,
+                    "omega_min": 120.71569771418781,
+                    "omega_max": 160.92808368013718,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 139.3791444343628,
+                    "estimated_m0": 0.9999997295167378,
+                    "conditional_m0_difference": -1.3470441628804508e-07,
+                    "zg_fit_complex_rms": 3.330289868732672e-09,
+                    "design_condition_number": 12.250638957802096,
+                    "max_abs_zg_minus_conditional_m0": 0.010293073401697621
+                  }
+                ],
+                "interpretation": "Scalar diagonal Green hypothesis; finite-window fits, not independently measured moments. Spread/residuals are descriptive, not confidence intervals, convergence or an asymptotic-regime certificate."
+              },
+              {
+                "label": "down_2",
+                "data_path": "/dmft_output/G_iw/down_2/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "status": "observed",
+                "positive_frequency_count": 1025,
+                "conditional_expected_m0": 0.9999998642211541,
+                "m0_window_order_spread": 5.634398755338665e-06,
+                "fits": [
+                  {
+                    "start_positive_index": 257,
+                    "stop_positive_index": 512,
+                    "omega_min": 40.2909257822891,
+                    "omega_max": 80.34623211555896,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 56.89660864282298,
+                    "estimated_m0": 0.9999940841566878,
+                    "conditional_m0_difference": -5.7800644662764356e-06,
+                    "zg_fit_complex_rms": 3.432735668796446e-05,
+                    "design_condition_number": 5.112074590631054,
+                    "max_abs_zg_minus_conditional_m0": 0.03109776344144164
+                  },
+                  {
+                    "start_positive_index": 257,
+                    "stop_positive_index": 512,
+                    "omega_min": 40.2909257822891,
+                    "omega_max": 80.34623211555896,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 56.89660864282298,
+                    "estimated_m0": 0.9999940841566876,
+                    "conditional_m0_difference": -5.78006446649848e-06,
+                    "zg_fit_complex_rms": 8.063463265713198e-07,
+                    "design_condition_number": 5.692953928231032,
+                    "max_abs_zg_minus_conditional_m0": 0.03109776344144164
+                  },
+                  {
+                    "start_positive_index": 513,
+                    "stop_positive_index": 768,
+                    "omega_min": 80.50331174823845,
+                    "omega_max": 120.55861808150831,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 98.51582621768179,
+                    "estimated_m0": 0.9999992686262085,
+                    "conditional_m0_difference": -5.955949455849208e-07,
+                    "zg_fit_complex_rms": 3.6880197414072513e-06,
+                    "design_condition_number": 8.604927268132148,
+                    "max_abs_zg_minus_conditional_m0": 0.01560402401940876
+                  },
+                  {
+                    "start_positive_index": 513,
+                    "stop_positive_index": 768,
+                    "omega_min": 80.50331174823845,
+                    "omega_max": 120.55861808150831,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 98.51582621768179,
+                    "estimated_m0": 0.9999992686262086,
+                    "conditional_m0_difference": -5.955949454738985e-07,
+                    "zg_fit_complex_rms": 2.892134026460211e-08,
+                    "design_condition_number": 8.905785304749637,
+                    "max_abs_zg_minus_conditional_m0": 0.01560402401940876
+                  },
+                  {
+                    "start_positive_index": 769,
+                    "stop_positive_index": 1025,
+                    "omega_min": 120.71569771418781,
+                    "omega_max": 160.92808368013718,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 139.3791444343628,
+                    "estimated_m0": 0.9999997185554429,
+                    "conditional_m0_difference": -1.4566571115981475e-07,
+                    "zg_fit_complex_rms": 9.154370935130553e-07,
+                    "design_condition_number": 12.04347415613961,
+                    "max_abs_zg_minus_conditional_m0": 0.010411046046289299
+                  },
+                  {
+                    "start_positive_index": 769,
+                    "stop_positive_index": 1025,
+                    "omega_min": 120.71569771418781,
+                    "omega_max": 160.92808368013718,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 139.3791444343628,
+                    "estimated_m0": 0.9999997185554428,
+                    "conditional_m0_difference": -1.4566571127083705e-07,
+                    "zg_fit_complex_rms": 3.601350386739826e-09,
+                    "design_condition_number": 12.250638957802096,
+                    "max_abs_zg_minus_conditional_m0": 0.010411046046289299
+                  }
+                ],
+                "interpretation": "Scalar diagonal Green hypothesis; finite-window fits, not independently measured moments. Spread/residuals are descriptive, not confidence intervals, convergence or an asymptotic-regime certificate."
+              },
+              {
+                "label": "up_0",
+                "data_path": "/dmft_output/G_iw/up_0/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "status": "observed",
+                "positive_frequency_count": 1025,
+                "conditional_expected_m0": 0.9999998642211541,
+                "m0_window_order_spread": 4.1772652532579e-06,
+                "fits": [
+                  {
+                    "start_positive_index": 257,
+                    "stop_positive_index": 512,
+                    "omega_min": 40.2909257822891,
+                    "omega_max": 80.34623211555896,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 56.89660864282298,
+                    "estimated_m0": 0.9999955792661032,
+                    "conditional_m0_difference": -4.284955050892769e-06,
+                    "zg_fit_complex_rms": 2.5038346974980313e-05,
+                    "design_condition_number": 5.112074590631054,
+                    "max_abs_zg_minus_conditional_m0": 0.030202188740580893
+                  },
+                  {
+                    "start_positive_index": 257,
+                    "stop_positive_index": 512,
+                    "omega_min": 40.2909257822891,
+                    "omega_max": 80.34623211555896,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 56.89660864282298,
+                    "estimated_m0": 0.999995579266103,
+                    "conditional_m0_difference": -4.2849550510037915e-06,
+                    "zg_fit_complex_rms": 5.977291620429948e-07,
+                    "design_condition_number": 5.692953928231032,
+                    "max_abs_zg_minus_conditional_m0": 0.030202188740580893
+                  },
+                  {
+                    "start_positive_index": 513,
+                    "stop_positive_index": 768,
+                    "omega_min": 80.50331174823845,
+                    "omega_max": 120.55861808150831,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 98.51582621768179,
+                    "estimated_m0": 0.9999994236860098,
+                    "conditional_m0_difference": -4.4053514425268503e-07,
+                    "zg_fit_complex_rms": 2.68269773842423e-06,
+                    "design_condition_number": 8.604927268132148,
+                    "max_abs_zg_minus_conditional_m0": 0.015135903937499496
+                  },
+                  {
+                    "start_positive_index": 513,
+                    "stop_positive_index": 768,
+                    "omega_min": 80.50331174823845,
+                    "omega_max": 120.55861808150831,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 98.51582621768179,
+                    "estimated_m0": 0.99999942368601,
+                    "conditional_m0_difference": -4.405351440306404e-07,
+                    "zg_fit_complex_rms": 2.1391389847317396e-08,
+                    "design_condition_number": 8.905785304749637,
+                    "max_abs_zg_minus_conditional_m0": 0.015135903937499496
+                  },
+                  {
+                    "start_positive_index": 769,
+                    "stop_positive_index": 1025,
+                    "omega_min": 120.71569771418781,
+                    "omega_max": 160.92808368013718,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 139.3791444343628,
+                    "estimated_m0": 0.9999997565313563,
+                    "conditional_m0_difference": -1.0768979774589127e-07,
+                    "zg_fit_complex_rms": 6.65506218677351e-07,
+                    "design_condition_number": 12.04347415613961,
+                    "max_abs_zg_minus_conditional_m0": 0.01009636986795349
+                  },
+                  {
+                    "start_positive_index": 769,
+                    "stop_positive_index": 1025,
+                    "omega_min": 120.71569771418781,
+                    "omega_max": 160.92808368013718,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 139.3791444343628,
+                    "estimated_m0": 0.9999997565313562,
+                    "conditional_m0_difference": -1.0768979785691357e-07,
+                    "zg_fit_complex_rms": 2.6624304639170806e-09,
+                    "design_condition_number": 12.250638957802096,
+                    "max_abs_zg_minus_conditional_m0": 0.01009636986795349
+                  }
+                ],
+                "interpretation": "Scalar diagonal Green hypothesis; finite-window fits, not independently measured moments. Spread/residuals are descriptive, not confidence intervals, convergence or an asymptotic-regime certificate."
+              },
+              {
+                "label": "up_1",
+                "data_path": "/dmft_output/G_iw/up_1/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "status": "observed",
+                "positive_frequency_count": 1025,
+                "conditional_expected_m0": 0.9999998642211541,
+                "m0_window_order_spread": 5.271559390451763e-06,
+                "fits": [
+                  {
+                    "start_positive_index": 257,
+                    "stop_positive_index": 512,
+                    "omega_min": 40.2909257822891,
+                    "omega_max": 80.34623211555896,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 56.89660864282298,
+                    "estimated_m0": 0.9999944564121042,
+                    "conditional_m0_difference": -5.407809049895462e-06,
+                    "zg_fit_complex_rms": 3.35226802442823e-05,
+                    "design_condition_number": 5.112074590631054,
+                    "max_abs_zg_minus_conditional_m0": 0.031162249411932182
+                  },
+                  {
+                    "start_positive_index": 257,
+                    "stop_positive_index": 512,
+                    "omega_min": 40.2909257822891,
+                    "omega_max": 80.34623211555896,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 56.89660864282298,
+                    "estimated_m0": 0.9999944564121039,
+                    "conditional_m0_difference": -5.407809050117507e-06,
+                    "zg_fit_complex_rms": 7.544244594501632e-07,
+                    "design_condition_number": 5.692953928231032,
+                    "max_abs_zg_minus_conditional_m0": 0.031162249411932182
+                  },
+                  {
+                    "start_positive_index": 513,
+                    "stop_positive_index": 768,
+                    "omega_min": 80.50331174823845,
+                    "omega_max": 120.55861808150831,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 98.51582621768179,
+                    "estimated_m0": 0.9999993071011403,
+                    "conditional_m0_difference": -5.571200137888255e-07,
+                    "zg_fit_complex_rms": 3.5998848093618117e-06,
+                    "design_condition_number": 8.604927268132148,
+                    "max_abs_zg_minus_conditional_m0": 0.015635902890993394
+                  },
+                  {
+                    "start_positive_index": 513,
+                    "stop_positive_index": 768,
+                    "omega_min": 80.50331174823845,
+                    "omega_max": 120.55861808150831,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 98.51582621768179,
+                    "estimated_m0": 0.9999993071011404,
+                    "conditional_m0_difference": -5.571200136778032e-07,
+                    "zg_fit_complex_rms": 2.7053157225275587e-08,
+                    "design_condition_number": 8.905785304749637,
+                    "max_abs_zg_minus_conditional_m0": 0.015635902890993394
+                  },
+                  {
+                    "start_positive_index": 769,
+                    "stop_positive_index": 1025,
+                    "omega_min": 120.71569771418781,
+                    "omega_max": 160.92808368013718,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 139.3791444343628,
+                    "estimated_m0": 0.9999997279714944,
+                    "conditional_m0_difference": -1.3624965966574365e-07,
+                    "zg_fit_complex_rms": 8.934683344341262e-07,
+                    "design_condition_number": 12.04347415613961,
+                    "max_abs_zg_minus_conditional_m0": 0.01043225415401262
+                  },
+                  {
+                    "start_positive_index": 769,
+                    "stop_positive_index": 1025,
+                    "omega_min": 120.71569771418781,
+                    "omega_max": 160.92808368013718,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 139.3791444343628,
+                    "estimated_m0": 0.9999997279714942,
+                    "conditional_m0_difference": -1.3624965988778825e-07,
+                    "zg_fit_complex_rms": 3.3685605343693556e-09,
+                    "design_condition_number": 12.250638957802096,
+                    "max_abs_zg_minus_conditional_m0": 0.01043225415401262
+                  }
+                ],
+                "interpretation": "Scalar diagonal Green hypothesis; finite-window fits, not independently measured moments. Spread/residuals are descriptive, not confidence intervals, convergence or an asymptotic-regime certificate."
+              },
+              {
+                "label": "up_2",
+                "data_path": "/dmft_output/G_iw/up_2/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "status": "observed",
+                "positive_frequency_count": 1025,
+                "conditional_expected_m0": 0.9999998642211541,
+                "m0_window_order_spread": 5.527599270638284e-06,
+                "fits": [
+                  {
+                    "start_positive_index": 257,
+                    "stop_positive_index": 512,
+                    "omega_min": 40.2909257822891,
+                    "omega_max": 80.34623211555896,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 56.89660864282298,
+                    "estimated_m0": 0.9999941937577175,
+                    "conditional_m0_difference": -5.670463436580064e-06,
+                    "zg_fit_complex_rms": 3.3953535626915175e-05,
+                    "design_condition_number": 5.112074590631054,
+                    "max_abs_zg_minus_conditional_m0": 0.031214229875914195
+                  },
+                  {
+                    "start_positive_index": 257,
+                    "stop_positive_index": 512,
+                    "omega_min": 40.2909257822891,
+                    "omega_max": 80.34623211555896,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 56.89660864282298,
+                    "estimated_m0": 0.9999941937577175,
+                    "conditional_m0_difference": -5.670463436580064e-06,
+                    "zg_fit_complex_rms": 7.910156755550749e-07,
+                    "design_condition_number": 5.692953928231032,
+                    "max_abs_zg_minus_conditional_m0": 0.031214229875914195
+                  },
+                  {
+                    "start_positive_index": 513,
+                    "stop_positive_index": 768,
+                    "omega_min": 80.50331174823845,
+                    "omega_max": 120.55861808150831,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 98.51582621768179,
+                    "estimated_m0": 0.9999992800524924,
+                    "conditional_m0_difference": -5.841686616658848e-07,
+                    "zg_fit_complex_rms": 3.646571978346834e-06,
+                    "design_condition_number": 8.604927268132148,
+                    "max_abs_zg_minus_conditional_m0": 0.01566128616475166
+                  },
+                  {
+                    "start_positive_index": 513,
+                    "stop_positive_index": 768,
+                    "omega_min": 80.50331174823845,
+                    "omega_max": 120.55861808150831,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 98.51582621768179,
+                    "estimated_m0": 0.9999992800524924,
+                    "conditional_m0_difference": -5.841686616658848e-07,
+                    "zg_fit_complex_rms": 2.83660502281798e-08,
+                    "design_condition_number": 8.905785304749637,
+                    "max_abs_zg_minus_conditional_m0": 0.01566128616475166
+                  },
+                  {
+                    "start_positive_index": 769,
+                    "stop_positive_index": 1025,
+                    "omega_min": 120.71569771418781,
+                    "omega_max": 160.92808368013718,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 139.3791444343628,
+                    "estimated_m0": 0.9999997213569881,
+                    "conditional_m0_difference": -1.4286416594178064e-07,
+                    "zg_fit_complex_rms": 9.050800255552568e-07,
+                    "design_condition_number": 12.04347415613961,
+                    "max_abs_zg_minus_conditional_m0": 0.01044910236910477
+                  },
+                  {
+                    "start_positive_index": 769,
+                    "stop_positive_index": 1025,
+                    "omega_min": 120.71569771418781,
+                    "omega_max": 160.92808368013718,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 139.3791444343628,
+                    "estimated_m0": 0.9999997213569879,
+                    "conditional_m0_difference": -1.4286416616382525e-07,
+                    "zg_fit_complex_rms": 3.5320597277018682e-09,
+                    "design_condition_number": 12.250638957802096,
+                    "max_abs_zg_minus_conditional_m0": 0.01044910236910477
+                  }
+                ],
+                "interpretation": "Scalar diagonal Green hypothesis; finite-window fits, not independently measured moments. Spread/residuals are descriptive, not confidence intervals, convergence or an asymptotic-regime certificate."
+              }
+            ]
+          },
+          {
+            "path": "/dmft_output/G0-1",
+            "status": "observed",
+            "blocks": [
+              {
+                "label": "down_0",
+                "data_path": "/dmft_output/G0-1/down_0/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "status": "observed",
+                "positive_frequency_count": 1025,
+                "conditional_expected_m0": null,
+                "m0_window_order_spread": 2.4895233297073105e-07,
+                "fits": [
+                  {
+                    "start_positive_index": 257,
+                    "stop_positive_index": 512,
+                    "omega_min": 40.2909257822891,
+                    "omega_max": 80.34623211555896,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 56.89660864282298,
+                    "estimated_m0": 0.999999608864867,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 2.9834851417194106e-06,
+                    "design_condition_number": 5.112074590631054,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 257,
+                    "stop_positive_index": 512,
+                    "omega_min": 40.2909257822891,
+                    "omega_max": 80.34623211555896,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 56.89660864282298,
+                    "estimated_m0": 0.9999996088648668,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 3.5627145064315194e-08,
+                    "design_condition_number": 5.692953928231032,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 513,
+                    "stop_positive_index": 768,
+                    "omega_min": 80.50331174823845,
+                    "omega_max": 120.55861808150831,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 98.51582621768179,
+                    "estimated_m0": 0.9999998380140735,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 3.183008409539956e-07,
+                    "design_condition_number": 8.604927268132148,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 513,
+                    "stop_positive_index": 768,
+                    "omega_min": 80.50331174823845,
+                    "omega_max": 120.55861808150831,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 98.51582621768179,
+                    "estimated_m0": 0.9999998380140738,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 1.272624854843711e-09,
+                    "design_condition_number": 8.905785304749637,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 769,
+                    "stop_positive_index": 1025,
+                    "omega_min": 120.71569771418781,
+                    "omega_max": 160.92808368013718,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 139.3791444343628,
+                    "estimated_m0": 0.9999998578171998,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 7.888752554852837e-08,
+                    "design_condition_number": 12.04347415613961,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 769,
+                    "stop_positive_index": 1025,
+                    "omega_min": 120.71569771418781,
+                    "omega_max": 160.92808368013718,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 139.3791444343628,
+                    "estimated_m0": 0.9999998578171997,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 1.5833008352182564e-10,
+                    "design_condition_number": 12.250638957802096,
+                    "max_abs_zg_minus_conditional_m0": null
+                  }
+                ],
+                "interpretation": "Scalar diagonal Green hypothesis; finite-window fits, not independently measured moments. Spread/residuals are descriptive, not confidence intervals, convergence or an asymptotic-regime certificate."
+              },
+              {
+                "label": "down_1",
+                "data_path": "/dmft_output/G0-1/down_1/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "status": "observed",
+                "positive_frequency_count": 1025,
+                "conditional_expected_m0": null,
+                "m0_window_order_spread": 2.4895233274868644e-07,
+                "fits": [
+                  {
+                    "start_positive_index": 257,
+                    "stop_positive_index": 512,
+                    "omega_min": 40.2909257822891,
+                    "omega_max": 80.34623211555896,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 56.89660864282298,
+                    "estimated_m0": 0.9999996088648668,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 2.9834851417146037e-06,
+                    "design_condition_number": 5.112074590631054,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 257,
+                    "stop_positive_index": 512,
+                    "omega_min": 40.2909257822891,
+                    "omega_max": 80.34623211555896,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 56.89660864282298,
+                    "estimated_m0": 0.9999996088648668,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 3.5627145037029695e-08,
+                    "design_condition_number": 5.692953928231032,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 513,
+                    "stop_positive_index": 768,
+                    "omega_min": 80.50331174823845,
+                    "omega_max": 120.55861808150831,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 98.51582621768179,
+                    "estimated_m0": 0.9999998380140735,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 3.183008409542161e-07,
+                    "design_condition_number": 8.604927268132148,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 513,
+                    "stop_positive_index": 768,
+                    "omega_min": 80.50331174823845,
+                    "omega_max": 120.55861808150831,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 98.51582621768179,
+                    "estimated_m0": 0.9999998380140738,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 1.2726248650096033e-09,
+                    "design_condition_number": 8.905785304749637,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 769,
+                    "stop_positive_index": 1025,
+                    "omega_min": 120.71569771418781,
+                    "omega_max": 160.92808368013718,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 139.3791444343628,
+                    "estimated_m0": 0.9999998578171996,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 7.888752554776551e-08,
+                    "design_condition_number": 12.04347415613961,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 769,
+                    "stop_positive_index": 1025,
+                    "omega_min": 120.71569771418781,
+                    "omega_max": 160.92808368013718,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 139.3791444343628,
+                    "estimated_m0": 0.9999998578171995,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 1.583300516910355e-10,
+                    "design_condition_number": 12.250638957802096,
+                    "max_abs_zg_minus_conditional_m0": null
+                  }
+                ],
+                "interpretation": "Scalar diagonal Green hypothesis; finite-window fits, not independently measured moments. Spread/residuals are descriptive, not confidence intervals, convergence or an asymptotic-regime certificate."
+              },
+              {
+                "label": "down_2",
+                "data_path": "/dmft_output/G0-1/down_2/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "status": "observed",
+                "positive_frequency_count": 1025,
+                "conditional_expected_m0": null,
+                "m0_window_order_spread": 2.4895233274868644e-07,
+                "fits": [
+                  {
+                    "start_positive_index": 257,
+                    "stop_positive_index": 512,
+                    "omega_min": 40.2909257822891,
+                    "omega_max": 80.34623211555896,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 56.89660864282298,
+                    "estimated_m0": 0.9999996088648668,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 2.983485141714468e-06,
+                    "design_condition_number": 5.112074590631054,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 257,
+                    "stop_positive_index": 512,
+                    "omega_min": 40.2909257822891,
+                    "omega_max": 80.34623211555896,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 56.89660864282298,
+                    "estimated_m0": 0.9999996088648668,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 3.562714503789543e-08,
+                    "design_condition_number": 5.692953928231032,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 513,
+                    "stop_positive_index": 768,
+                    "omega_min": 80.50331174823845,
+                    "omega_max": 120.55861808150831,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 98.51582621768179,
+                    "estimated_m0": 0.9999998380140738,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 3.183008409547696e-07,
+                    "design_condition_number": 8.604927268132148,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 513,
+                    "stop_positive_index": 768,
+                    "omega_min": 80.50331174823845,
+                    "omega_max": 120.55861808150831,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 98.51582621768179,
+                    "estimated_m0": 0.9999998380140738,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 1.272624874146169e-09,
+                    "design_condition_number": 8.905785304749637,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 769,
+                    "stop_positive_index": 1025,
+                    "omega_min": 120.71569771418781,
+                    "omega_max": 160.92808368013718,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 139.3791444343628,
+                    "estimated_m0": 0.9999998578171996,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 7.888752554767057e-08,
+                    "design_condition_number": 12.04347415613961,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 769,
+                    "stop_positive_index": 1025,
+                    "omega_min": 120.71569771418781,
+                    "omega_max": 160.92808368013718,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 139.3791444343628,
+                    "estimated_m0": 0.9999998578171995,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 1.5833005504521938e-10,
+                    "design_condition_number": 12.250638957802096,
+                    "max_abs_zg_minus_conditional_m0": null
+                  }
+                ],
+                "interpretation": "Scalar diagonal Green hypothesis; finite-window fits, not independently measured moments. Spread/residuals are descriptive, not confidence intervals, convergence or an asymptotic-regime certificate."
+              },
+              {
+                "label": "up_0",
+                "data_path": "/dmft_output/G0-1/up_0/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "status": "observed",
+                "positive_frequency_count": 1025,
+                "conditional_expected_m0": null,
+                "m0_window_order_spread": 2.4895233297073105e-07,
+                "fits": [
+                  {
+                    "start_positive_index": 257,
+                    "stop_positive_index": 512,
+                    "omega_min": 40.2909257822891,
+                    "omega_max": 80.34623211555896,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 56.89660864282298,
+                    "estimated_m0": 0.999999608864867,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 2.9834851417194106e-06,
+                    "design_condition_number": 5.112074590631054,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 257,
+                    "stop_positive_index": 512,
+                    "omega_min": 40.2909257822891,
+                    "omega_max": 80.34623211555896,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 56.89660864282298,
+                    "estimated_m0": 0.9999996088648668,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 3.5627145064315194e-08,
+                    "design_condition_number": 5.692953928231032,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 513,
+                    "stop_positive_index": 768,
+                    "omega_min": 80.50331174823845,
+                    "omega_max": 120.55861808150831,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 98.51582621768179,
+                    "estimated_m0": 0.9999998380140735,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 3.183008409539956e-07,
+                    "design_condition_number": 8.604927268132148,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 513,
+                    "stop_positive_index": 768,
+                    "omega_min": 80.50331174823845,
+                    "omega_max": 120.55861808150831,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 98.51582621768179,
+                    "estimated_m0": 0.9999998380140738,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 1.272624854843711e-09,
+                    "design_condition_number": 8.905785304749637,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 769,
+                    "stop_positive_index": 1025,
+                    "omega_min": 120.71569771418781,
+                    "omega_max": 160.92808368013718,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 139.3791444343628,
+                    "estimated_m0": 0.9999998578171998,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 7.888752554852837e-08,
+                    "design_condition_number": 12.04347415613961,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 769,
+                    "stop_positive_index": 1025,
+                    "omega_min": 120.71569771418781,
+                    "omega_max": 160.92808368013718,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 139.3791444343628,
+                    "estimated_m0": 0.9999998578171997,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 1.5833008352182564e-10,
+                    "design_condition_number": 12.250638957802096,
+                    "max_abs_zg_minus_conditional_m0": null
+                  }
+                ],
+                "interpretation": "Scalar diagonal Green hypothesis; finite-window fits, not independently measured moments. Spread/residuals are descriptive, not confidence intervals, convergence or an asymptotic-regime certificate."
+              },
+              {
+                "label": "up_1",
+                "data_path": "/dmft_output/G0-1/up_1/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "status": "observed",
+                "positive_frequency_count": 1025,
+                "conditional_expected_m0": null,
+                "m0_window_order_spread": 2.4895233274868644e-07,
+                "fits": [
+                  {
+                    "start_positive_index": 257,
+                    "stop_positive_index": 512,
+                    "omega_min": 40.2909257822891,
+                    "omega_max": 80.34623211555896,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 56.89660864282298,
+                    "estimated_m0": 0.9999996088648668,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 2.9834851417146037e-06,
+                    "design_condition_number": 5.112074590631054,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 257,
+                    "stop_positive_index": 512,
+                    "omega_min": 40.2909257822891,
+                    "omega_max": 80.34623211555896,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 56.89660864282298,
+                    "estimated_m0": 0.9999996088648668,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 3.5627145037029695e-08,
+                    "design_condition_number": 5.692953928231032,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 513,
+                    "stop_positive_index": 768,
+                    "omega_min": 80.50331174823845,
+                    "omega_max": 120.55861808150831,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 98.51582621768179,
+                    "estimated_m0": 0.9999998380140735,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 3.183008409542161e-07,
+                    "design_condition_number": 8.604927268132148,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 513,
+                    "stop_positive_index": 768,
+                    "omega_min": 80.50331174823845,
+                    "omega_max": 120.55861808150831,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 98.51582621768179,
+                    "estimated_m0": 0.9999998380140738,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 1.2726248650096033e-09,
+                    "design_condition_number": 8.905785304749637,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 769,
+                    "stop_positive_index": 1025,
+                    "omega_min": 120.71569771418781,
+                    "omega_max": 160.92808368013718,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 139.3791444343628,
+                    "estimated_m0": 0.9999998578171996,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 7.888752554776551e-08,
+                    "design_condition_number": 12.04347415613961,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 769,
+                    "stop_positive_index": 1025,
+                    "omega_min": 120.71569771418781,
+                    "omega_max": 160.92808368013718,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 139.3791444343628,
+                    "estimated_m0": 0.9999998578171995,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 1.583300516910355e-10,
+                    "design_condition_number": 12.250638957802096,
+                    "max_abs_zg_minus_conditional_m0": null
+                  }
+                ],
+                "interpretation": "Scalar diagonal Green hypothesis; finite-window fits, not independently measured moments. Spread/residuals are descriptive, not confidence intervals, convergence or an asymptotic-regime certificate."
+              },
+              {
+                "label": "up_2",
+                "data_path": "/dmft_output/G0-1/up_2/data",
+                "mesh_metadata": {
+                  "source_path": "/mesh",
+                  "frequency_axis": 0,
+                  "reconstructed": true,
+                  "mesh_format": "TRIQS MeshImFreq",
+                  "beta": 40.0,
+                  "statistic": "F",
+                  "positive_freq_only": false
+                },
+                "status": "observed",
+                "positive_frequency_count": 1025,
+                "conditional_expected_m0": null,
+                "m0_window_order_spread": 2.4895233274868644e-07,
+                "fits": [
+                  {
+                    "start_positive_index": 257,
+                    "stop_positive_index": 512,
+                    "omega_min": 40.2909257822891,
+                    "omega_max": 80.34623211555896,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 56.89660864282298,
+                    "estimated_m0": 0.9999996088648668,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 2.983485141714468e-06,
+                    "design_condition_number": 5.112074590631054,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 257,
+                    "stop_positive_index": 512,
+                    "omega_min": 40.2909257822891,
+                    "omega_max": 80.34623211555896,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 56.89660864282298,
+                    "estimated_m0": 0.9999996088648668,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 3.562714503789543e-08,
+                    "design_condition_number": 5.692953928231032,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 513,
+                    "stop_positive_index": 768,
+                    "omega_min": 80.50331174823845,
+                    "omega_max": 120.55861808150831,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 98.51582621768179,
+                    "estimated_m0": 0.9999998380140738,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 3.183008409547696e-07,
+                    "design_condition_number": 8.604927268132148,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 513,
+                    "stop_positive_index": 768,
+                    "omega_min": 80.50331174823845,
+                    "omega_max": 120.55861808150831,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 98.51582621768179,
+                    "estimated_m0": 0.9999998380140738,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 1.272624874146169e-09,
+                    "design_condition_number": 8.905785304749637,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 769,
+                    "stop_positive_index": 1025,
+                    "omega_min": 120.71569771418781,
+                    "omega_max": 160.92808368013718,
+                    "degree_in_inverse_z": 2,
+                    "frequency_scale": 139.3791444343628,
+                    "estimated_m0": 0.9999998578171996,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 7.888752554767057e-08,
+                    "design_condition_number": 12.04347415613961,
+                    "max_abs_zg_minus_conditional_m0": null
+                  },
+                  {
+                    "start_positive_index": 769,
+                    "stop_positive_index": 1025,
+                    "omega_min": 120.71569771418781,
+                    "omega_max": 160.92808368013718,
+                    "degree_in_inverse_z": 3,
+                    "frequency_scale": 139.3791444343628,
+                    "estimated_m0": 0.9999998578171995,
+                    "conditional_m0_difference": null,
+                    "zg_fit_complex_rms": 1.5833005504521938e-10,
+                    "design_condition_number": 12.250638957802096,
+                    "max_abs_zg_minus_conditional_m0": null
+                  }
+                ],
+                "interpretation": "Scalar diagonal Green hypothesis; finite-window fits, not independently measured moments. Spread/residuals are descriptive, not confidence intervals, convergence or an asymptotic-regime certificate."
+              }
+            ]
+          }
+        ],
+        "mode": "green_normalization_and_moment_inventory",
+        "tail_fit_policy": "Declared quantities are treated as scalar Green functions. Fit degrees 2 and 3 in every declared window; no model selection, renormalization, pass threshold or use of atol/rtol for tail fits.",
+        "tail_windows": [
+          [
+            257,
+            512
+          ],
+          [
+            513,
+            768
+          ],
+          [
+            769,
+            1025
+          ]
+        ],
+        "material_config_sha256": "b3a0fc09e9e42eb845ffaf947a7cec9ea9a5893066a43a9e4f68607d43efd8cf",
+        "material_definitions": {
+          "energy_unit": {
+            "value": "eV",
+            "status": "assumed",
+            "evidence": null
+          },
+          "basis": {
+            "value": "orthonormal_bands_local_correlated",
+            "status": "assumed",
+            "evidence": null
+          },
+          "target_semantics": {
+            "value": "impurity_before_dc",
+            "status": "assumed",
+            "evidence": null
+          },
+          "reference_semantics": {
+            "value": "impurity_green",
+            "status": "assumed",
+            "evidence": null
+          },
+          "chemical_potential": {
+            "value": "same_energy_zero_and_stage",
+            "status": "assumed",
+            "evidence": null
+          },
+          "double_counting": {
+            "value": "local_potential_same_stage",
+            "status": "assumed",
+            "evidence": null
+          },
+          "block_mapping": {
+            "value": "listed_scalar_blocks_in_local_orbital_order",
+            "status": "assumed",
+            "evidence": null
+          },
+          "stage_alignment": {
+            "value": "selected_sigma_green_mu_dc_correspond",
+            "status": "assumed",
+            "evidence": null
+          }
+        },
+        "material_scales": {
+          "hopping": 1.0,
+          "sigma": 1.0,
+          "mesh": 1.0,
+          "mu": 1.0,
+          "dc": 1.0
+        },
+        "block_mapping": {
+          "up": [
+            "up_0",
+            "up_1",
+            "up_2"
+          ],
+          "down": [
+            "down_0",
+            "down_1",
+            "down_2"
+          ]
+        },
+        "sigma_moment_comparison": {
+          "status": "not_assessed",
+          "reason": "Inventory first; requires reviewed moment origin, basis, interaction, density and stage. No Sigma-infinity or occupancy inferred."
+        },
+        "normalization_reference": {
+          "status": "conditional",
+          "unverified_contract": [
+            "energy_unit",
+            "basis",
+            "target_semantics",
+            "reference_semantics",
+            "chemical_potential",
+            "double_counting",
+            "block_mapping",
+            "stage_alignment"
+          ],
+          "quantity_path": "/dmft_output/G_iw",
+          "m0_real": [
+            [
+              0.9999998642211541,
+              2.2533378806761183e-32,
+              5.502891349718129e-24
+            ],
+            [
+              2.1377820919234972e-32,
+              0.9999998642211541,
+              -5.079639880583985e-32
+            ],
+            [
+              5.522278393997661e-24,
+              -4.501860936820878e-32,
+              0.9999998642211541
+            ]
+          ],
+          "m0_imag": [
+            [
+              -2.3395031425039294e-18,
+              8.026236331725837e-24,
+              1.1042800062672387e-31
+            ],
+            [
+              -8.039161027912191e-24,
+              -2.339503142503938e-18,
+              1.3053943148217546e-23
+            ],
+            [
+              -1.1431597143579648e-31,
+              -1.302163140775166e-23,
+              -2.3395031425039368e-18
+            ]
+          ],
+          "max_abs_m0_minus_identity": 1.3577884594440093e-07,
+          "interpretation": "Active-band sum of weighted P P-dagger, archive symmetry then local rotation. Compare stored diagonal entries only under declared basis/block mapping. G0-1 has no assigned expectation. No unit conversion or renormalization of zG."
+        },
+        "moment_inventory": {
+          "status": "name_candidates_found",
+          "candidates": [
+            {
+              "path": "/dft_input/density_required",
+              "candidate_attributes": [],
+              "kind": "dataset",
+              "shape": [],
+              "dtype": "float64"
+            }
+          ],
+          "interpretation": "Names/shapes/attribute names only; no values or stage assignments inspected. No matches does not prove absence under other names. density_required is not a measured correlated occupation. Stored moments may have been imposed in tail processing and need provenance review before independent comparison."
+        },
+        "read_error_count": 0
+      },
+      "code_checks": {
+        "revision": "eb4a7b5",
+        "implementation_matches": {
+          "matsubara_checks.py": true,
+          "hdf.py": true,
+          "extraction.py": true,
+          "material_reference.py": true,
+          "lattice.py": true,
+          "physics.py": true
+        },
+        "material_config_matches": true
+      }
+    },
+    {
+      "filename": "iteration_review.json",
+      "original_file_sha256": "2902c988741fc8d93deec18d151de1bf1f0d360f9c61860e6029eaf02739b204",
+      "canonical_content_sha256": "07a087a03ba944670c5195b260ad03db22ccfcb659eee0c4e0851fbcfb67fb4f",
+      "report": {
+        "source_run": "pr59_execution_20261203_015840_443169",
+        "analysis_script_sha256": "59cdbb8bc122cae1502e55f81fd7e2bcc1c47d28986260c2014191ca8f7c639a",
+        "prepared_manifest_sha256": "2a24c293d9fe449b0758602d41090067de65311d58a0f6fc972d2fd747f31b81",
+        "question": "Do CVO channel differences diminish across the last stored Sigma stages?",
+        "selection_reason": "Two previously inspected validation runs with opposite up_2-down_2 signs",
+        "training_performed": false,
+        "test_data_analyzed": false,
+        "stored_iteration_limit_per_run": 5,
+        "runs": [
+          {
+            "source": "CVO/CVO_beta40_nwarmup100000.h5",
+            "source_sha256": "a925cbd02e05180f46a08d0e21580f9271bf32823aceb2c9367d2028553b3001",
+            "group": "candidate:CVO:beta=40.0",
+            "nwarmup_if_recorded": 100000,
+            "target_path": "/dmft_output/Sigma_iw",
+            "target_payload_sha256": "b62a71b21d450c8b066162f93e9dabdbe597d5d91f5649e0e9230194579c7f25",
+            "final_matches_prepared_target": true,
+            "frequency_count": 64,
+            "status": "completed",
+            "available_stored_iterations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "inspected_stored_iterations": [
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "exact_final_matches_within_inspected_tail": [
+              15
+            ],
+            "final": {
+              "six_channel_spread_complex_rms": 0.09942197565391406,
+              "pairs": [
+                {
+                  "label_pair": "up_0-down_0",
+                  "signed_real_window_mean": 0.15092180763542626,
+                  "real_rms": 0.1529165155502313,
+                  "imaginary_rms": 0.031843123098935104,
+                  "complex_rms": 0.15619681564205484
+                },
+                {
+                  "label_pair": "up_1-down_1",
+                  "signed_real_window_mean": -0.12129894404632352,
+                  "real_rms": 0.12323374761530921,
+                  "imaginary_rms": 0.006239207690899086,
+                  "complex_rms": 0.12339158911337475
+                },
+                {
+                  "label_pair": "up_2-down_2",
+                  "signed_real_window_mean": -0.2730696124156112,
+                  "real_rms": 0.27698427002207704,
+                  "imaginary_rms": 0.013502095958345176,
+                  "complex_rms": 0.27731316671757805
+                }
+              ]
+            },
+            "iterations": [
+              {
+                "iteration": 11,
+                "path": "/dmft_output/Sigma-11",
+                "exact_match_final_in_selected_window": false,
+                "difference_to_final": {
+                  "complex_rmse": 0.0740194571515369,
+                  "real_rmse": 0.07242315829779852,
+                  "imaginary_rmse": 0.015289413958037217,
+                  "real_offset_rms": 0.0714208175883441,
+                  "signed_real_offset": [
+                    [
+                      [
+                        0.006801614162927093
+                      ]
+                    ],
+                    [
+                      [
+                        -0.08725805087854777
+                      ]
+                    ],
+                    [
+                      [
+                        -0.11351675208165785
+                      ]
+                    ],
+                    [
+                      [
+                        -0.08683596464077244
+                      ]
+                    ],
+                    [
+                      [
+                        -0.025041957193406964
+                      ]
+                    ],
+                    [
+                      [
+                        0.043494049400373
+                      ]
+                    ]
+                  ],
+                  "real_shape_rmse": 0.012007525675194804,
+                  "oracle_centered_complex_rmse": 0.01944085522863348,
+                  "offset_share_total_squared_error": 0.9310174981989444
+                },
+                "previous_compared_iteration": null,
+                "stored_index_gap": null,
+                "change_from_previous_stored": null,
+                "low_window_change_rmse": null,
+                "six_channel_spread_complex_rms": 0.04211635694838234,
+                "pairs": [
+                  {
+                    "label_pair": "up_0-down_0",
+                    "signed_real_window_mean": 0.05728422883172672,
+                    "real_rms": 0.058069388880384494,
+                    "imaginary_rms": 0.013256428498998203,
+                    "complex_rms": 0.0595633009620049
+                  },
+                  {
+                    "label_pair": "up_1-down_1",
+                    "signed_real_window_mean": -0.05908285036118273,
+                    "real_rms": 0.060067020892165264,
+                    "imaginary_rms": 0.0071813618911998525,
+                    "complex_rms": 0.0604947845476963
+                  },
+                  {
+                    "label_pair": "up_2-down_2",
+                    "signed_real_window_mean": -0.11605881093358031,
+                    "real_rms": 0.11818600696268856,
+                    "imaginary_rms": 0.004508193988576475,
+                    "complex_rms": 0.11827195802396824
+                  }
+                ]
+              },
+              {
+                "iteration": 12,
+                "path": "/dmft_output/Sigma-12",
+                "exact_match_final_in_selected_window": false,
+                "difference_to_final": {
+                  "complex_rmse": 0.15805980561628644,
+                  "real_rmse": 0.15688554103724525,
+                  "imaginary_rmse": 0.019230942902236602,
+                  "real_offset_rms": 0.15453226330965655,
+                  "signed_real_offset": [
+                    [
+                      [
+                        0.0934690911593429
+                      ]
+                    ],
+                    [
+                      [
+                        -0.1369841925646243
+                      ]
+                    ],
+                    [
+                      [
+                        -0.2372985124555129
+                      ]
+                    ],
+                    [
+                      [
+                        -0.16372242625363687
+                      ]
+                    ],
+                    [
+                      [
+                        0.04131488494579573
+                      ]
+                    ],
+                    [
+                      [
+                        0.17594784970789898
+                      ]
+                    ]
+                  ],
+                  "real_shape_rmse": 0.027071250117867512,
+                  "oracle_centered_complex_rmse": 0.03320665216268009,
+                  "offset_share_total_squared_error": 0.9558625438642698
+                },
+                "previous_compared_iteration": 11,
+                "stored_index_gap": 1,
+                "change_from_previous_stored": {
+                  "complex_rmse": 0.0961121146904084,
+                  "real_rmse": 0.09569653679475092,
+                  "imaginary_rmse": 0.008928126105353791,
+                  "real_offset_rms": 0.09413167429289146,
+                  "signed_real_offset": [
+                    [
+                      [
+                        0.08666747699641582
+                      ]
+                    ],
+                    [
+                      [
+                        -0.04972614168607653
+                      ]
+                    ],
+                    [
+                      [
+                        -0.12378176037385505
+                      ]
+                    ],
+                    [
+                      [
+                        -0.0768864616128644
+                      ]
+                    ],
+                    [
+                      [
+                        0.06635684213920269
+                      ]
+                    ],
+                    [
+                      [
+                        0.13245380030752602
+                      ]
+                    ]
+                  ],
+                  "real_shape_rmse": 0.01723528500855487,
+                  "oracle_centered_complex_rmse": 0.019410473592347408,
+                  "offset_share_total_squared_error": 0.9592135414214794
+                },
+                "low_window_change_rmse": 0.06357275915751456,
+                "six_channel_spread_complex_rms": 0.054618956649686926,
+                "pairs": [
+                  {
+                    "label_pair": "up_0-down_0",
+                    "signed_real_window_mean": -0.1062697097775535,
+                    "real_rms": 0.10816389974745703,
+                    "imaginary_rms": 0.01438918294000694,
+                    "complex_rms": 0.10911680802818109
+                  },
+                  {
+                    "label_pair": "up_1-down_1",
+                    "signed_real_window_mean": 0.05700013346409649,
+                    "real_rms": 0.05820063234860501,
+                    "imaginary_rms": 0.0027482425076669633,
+                    "complex_rms": 0.05826548242877969
+                  },
+                  {
+                    "label_pair": "up_2-down_2",
+                    "signed_real_window_mean": 0.14017674974780073,
+                    "real_rms": 0.14238762738749747,
+                    "imaginary_rms": 0.007437000062633049,
+                    "complex_rms": 0.14258171482687543
+                  }
+                ]
+              },
+              {
+                "iteration": 13,
+                "path": "/dmft_output/Sigma-13",
+                "exact_match_final_in_selected_window": false,
+                "difference_to_final": {
+                  "complex_rmse": 0.04034341581683198,
+                  "real_rmse": 0.03921656330133819,
+                  "imaginary_rmse": 0.009468493153714726,
+                  "real_offset_rms": 0.038578401698330614,
+                  "signed_real_offset": [
+                    [
+                      [
+                        -0.005571858835405938
+                      ]
+                    ],
+                    [
+                      [
+                        -0.048537518042270605
+                      ]
+                    ],
+                    [
+                      [
+                        -0.059828652978846326
+                      ]
+                    ],
+                    [
+                      [
+                        -0.04774457218756621
+                      ]
+                    ],
+                    [
+                      [
+                        -0.02391859834256132
+                      ]
+                    ],
+                    [
+                      [
+                        0.01056934055139679
+                      ]
+                    ]
+                  ],
+                  "real_shape_rmse": 0.007045974706888104,
+                  "oracle_centered_complex_rmse": 0.011802462546945428,
+                  "offset_share_total_squared_error": 0.9144145518900869
+                },
+                "previous_compared_iteration": 12,
+                "stored_index_gap": 1,
+                "change_from_previous_stored": {
+                  "complex_rmse": 0.1278376649683802,
+                  "real_rmse": 0.12723313273363582,
+                  "imaginary_rmse": 0.012417669642603256,
+                  "real_offset_rms": 0.1252888637636533,
+                  "signed_real_offset": [
+                    [
+                      [
+                        -0.09904094999474886
+                      ]
+                    ],
+                    [
+                      [
+                        0.08844667452235369
+                      ]
+                    ],
+                    [
+                      [
+                        0.17746985947666655
+                      ]
+                    ],
+                    [
+                      [
+                        0.11597785406607063
+                      ]
+                    ],
+                    [
+                      [
+                        -0.06523348328835706
+                      ]
+                    ],
+                    [
+                      [
+                        -0.1653785091565022
+                      ]
+                    ]
+                  ],
+                  "real_shape_rmse": 0.02215785824550069,
+                  "oracle_centered_complex_rmse": 0.02540018112889224,
+                  "offset_share_total_squared_error": 0.9605219249440823
+                },
+                "low_window_change_rmse": 0.08604697931273735,
+                "six_channel_spread_complex_rms": 0.0737475846654242,
+                "pairs": [
+                  {
+                    "label_pair": "up_0-down_0",
+                    "signed_real_window_mean": 0.10874909428326598,
+                    "real_rms": 0.11013007226056472,
+                    "imaginary_rms": 0.023024878764097322,
+                    "complex_rms": 0.11251123436447841
+                  },
+                  {
+                    "label_pair": "up_1-down_1",
+                    "signed_real_window_mean": -0.09668002434661424,
+                    "real_rms": 0.09822989424767439,
+                    "imaginary_rms": 0.0035849276897439684,
+                    "complex_rms": 0.09829528895348948
+                  },
+                  {
+                    "label_pair": "up_2-down_2",
+                    "signed_real_window_mean": -0.20267161888536805,
+                    "real_rms": 0.20575512304731317,
+                    "imaginary_rms": 0.010607331831040758,
+                    "complex_rms": 0.2060283624863062
+                  }
+                ]
+              },
+              {
+                "iteration": 14,
+                "path": "/dmft_output/Sigma-14",
+                "exact_match_final_in_selected_window": false,
+                "difference_to_final": {
+                  "complex_rmse": 0.18378081239569286,
+                  "real_rmse": 0.1828252047962923,
+                  "imaginary_rmse": 0.018717144440715906,
+                  "real_offset_rms": 0.18007998055819188,
+                  "signed_real_offset": [
+                    [
+                      [
+                        0.13580443905604722
+                      ]
+                    ],
+                    [
+                      [
+                        -0.12597021145172554
+                      ]
+                    ],
+                    [
+                      [
+                        -0.26268820939465126
+                      ]
+                    ],
+                    [
+                      [
+                        -0.16901055123888503
+                      ]
+                    ],
+                    [
+                      [
+                        0.08511118624789923
+                      ]
+                    ],
+                    [
+                      [
+                        0.23547373683056036
+                      ]
+                    ]
+                  ],
+                  "real_shape_rmse": 0.03156352500858312,
+                  "oracle_centered_complex_rmse": 0.036695879972853555,
+                  "offset_share_total_squared_error": 0.9601310976306536
+                },
+                "previous_compared_iteration": 13,
+                "stored_index_gap": 1,
+                "change_from_previous_stored": {
+                  "complex_rmse": 0.15829788370284242,
+                  "real_rmse": 0.15751300466470522,
+                  "imaginary_rmse": 0.015743993975328354,
+                  "real_offset_rms": 0.1550859967416814,
+                  "signed_real_offset": [
+                    [
+                      [
+                        0.14137629789145317
+                      ]
+                    ],
+                    [
+                      [
+                        -0.07743269340945494
+                      ]
+                    ],
+                    [
+                      [
+                        -0.20285955641580494
+                      ]
+                    ],
+                    [
+                      [
+                        -0.1212659790513188
+                      ]
+                    ],
+                    [
+                      [
+                        0.10902978459046056
+                      ]
+                    ],
+                    [
+                      [
+                        0.22490439627916356
+                      ]
+                    ]
+                  ],
+                  "real_shape_rmse": 0.027544150978794722,
+                  "oracle_centered_complex_rmse": 0.0317262288877486,
+                  "offset_share_total_squared_error": 0.9598314006322702
+                },
+                "low_window_change_rmse": 0.10709878837065256,
+                "six_channel_spread_complex_rms": 0.08519672841463637,
+                "pairs": [
+                  {
+                    "label_pair": "up_0-down_0",
+                    "signed_real_window_mean": -0.153893182659506,
+                    "real_rms": 0.15649061736097908,
+                    "imaginary_rms": 0.02408740306210187,
+                    "complex_rms": 0.15833356027165094
+                  },
+                  {
+                    "label_pair": "up_1-down_1",
+                    "signed_real_window_mean": 0.08978245365330126,
+                    "real_rms": 0.09132846705037999,
+                    "imaginary_rms": 0.006237501135913832,
+                    "complex_rms": 0.09154122193958779
+                  },
+                  {
+                    "label_pair": "up_2-down_2",
+                    "signed_real_window_mean": 0.22509233380960048,
+                    "real_rms": 0.22882106694995627,
+                    "imaginary_rms": 0.01351100856254256,
+                    "complex_rms": 0.22921960656212084
+                  }
+                ]
+              },
+              {
+                "iteration": 15,
+                "path": "/dmft_output/Sigma-15",
+                "exact_match_final_in_selected_window": true,
+                "difference_to_final": {
+                  "complex_rmse": 0.0,
+                  "real_rmse": 0.0,
+                  "imaginary_rmse": 0.0,
+                  "real_offset_rms": 0.0,
+                  "signed_real_offset": [
+                    [
+                      [
+                        0.0
+                      ]
+                    ],
+                    [
+                      [
+                        0.0
+                      ]
+                    ],
+                    [
+                      [
+                        0.0
+                      ]
+                    ],
+                    [
+                      [
+                        0.0
+                      ]
+                    ],
+                    [
+                      [
+                        0.0
+                      ]
+                    ],
+                    [
+                      [
+                        0.0
+                      ]
+                    ]
+                  ],
+                  "real_shape_rmse": 0.0,
+                  "oracle_centered_complex_rmse": 0.0,
+                  "offset_share_total_squared_error": 0.0
+                },
+                "previous_compared_iteration": 14,
+                "stored_index_gap": 1,
+                "change_from_previous_stored": {
+                  "complex_rmse": 0.18378081239569286,
+                  "real_rmse": 0.1828252047962923,
+                  "imaginary_rmse": 0.018717144440715906,
+                  "real_offset_rms": 0.18007998055819188,
+                  "signed_real_offset": [
+                    [
+                      [
+                        -0.13580443905604722
+                      ]
+                    ],
+                    [
+                      [
+                        0.12597021145172554
+                      ]
+                    ],
+                    [
+                      [
+                        0.26268820939465126
+                      ]
+                    ],
+                    [
+                      [
+                        0.16901055123888503
+                      ]
+                    ],
+                    [
+                      [
+                        -0.08511118624789923
+                      ]
+                    ],
+                    [
+                      [
+                        -0.23547373683056036
+                      ]
+                    ]
+                  ],
+                  "real_shape_rmse": 0.03156352500858312,
+                  "oracle_centered_complex_rmse": 0.036695879972853555,
+                  "offset_share_total_squared_error": 0.9601310976306536
+                },
+                "low_window_change_rmse": 0.12579616810731334,
+                "six_channel_spread_complex_rms": 0.09942197565391406,
+                "pairs": [
+                  {
+                    "label_pair": "up_0-down_0",
+                    "signed_real_window_mean": 0.15092180763542626,
+                    "real_rms": 0.1529165155502313,
+                    "imaginary_rms": 0.031843123098935104,
+                    "complex_rms": 0.15619681564205484
+                  },
+                  {
+                    "label_pair": "up_1-down_1",
+                    "signed_real_window_mean": -0.12129894404632352,
+                    "real_rms": 0.12323374761530921,
+                    "imaginary_rms": 0.006239207690899086,
+                    "complex_rms": 0.12339158911337475
+                  },
+                  {
+                    "label_pair": "up_2-down_2",
+                    "signed_real_window_mean": -0.2730696124156112,
+                    "real_rms": 0.27698427002207704,
+                    "imaginary_rms": 0.013502095958345176,
+                    "complex_rms": 0.27731316671757805
+                  }
+                ]
+              }
+            ],
+            "read_failures": [],
+            "metadata_candidates": [
+              {
+                "source_path": "/dmft_output/iterations",
+                "kind": "dataset",
+                "shape": [],
+                "value": 15
+              }
+            ],
+            "convergence_status": "not_certified"
+          },
+          {
+            "source": "CVO/CVO_beta40_nwarmup350000.h5",
+            "source_sha256": "84974a72e436a6457ec645e6b9aa7012f05b47d10090121bbc4308e6b6e43703",
+            "group": "candidate:CVO:beta=40.0",
+            "nwarmup_if_recorded": 350000,
+            "target_path": "/dmft_output/Sigma_iw",
+            "target_payload_sha256": "d8c55ca33a1d7eb868d4b921fa2e5ad457eabbb95d2101eaff5cbf15f3ce1995",
+            "final_matches_prepared_target": true,
+            "frequency_count": 64,
+            "status": "completed",
+            "available_stored_iterations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "inspected_stored_iterations": [
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "exact_final_matches_within_inspected_tail": [
+              15
+            ],
+            "final": {
+              "six_channel_spread_complex_rms": 0.0801555292190072,
+              "pairs": [
+                {
+                  "label_pair": "up_0-down_0",
+                  "signed_real_window_mean": 0.03845770298893479,
+                  "real_rms": 0.039282435851672064,
+                  "imaginary_rms": 0.0024913859746699333,
+                  "complex_rms": 0.03936136139052501
+                },
+                {
+                  "label_pair": "up_1-down_1",
+                  "signed_real_window_mean": -0.16434066896221733,
+                  "real_rms": 0.1666405323267619,
+                  "imaginary_rms": 0.020760601487492453,
+                  "complex_rms": 0.16792876343339475
+                },
+                {
+                  "label_pair": "up_2-down_2",
+                  "signed_real_window_mean": 0.21113250218428722,
+                  "real_rms": 0.214292702390524,
+                  "imaginary_rms": 0.014909398717863126,
+                  "complex_rms": 0.21481073638894754
+                }
+              ]
+            },
+            "iterations": [
+              {
+                "iteration": 11,
+                "path": "/dmft_output/Sigma-11",
+                "exact_match_final_in_selected_window": false,
+                "difference_to_final": {
+                  "complex_rmse": 0.06307715937684526,
+                  "real_rmse": 0.062092610845474586,
+                  "imaginary_rmse": 0.011101158202835845,
+                  "real_offset_rms": 0.06114410491407991,
+                  "signed_real_offset": [
+                    [
+                      [
+                        -0.02271712786232388
+                      ]
+                    ],
+                    [
+                      [
+                        -0.08183741421151741
+                      ]
+                    ],
+                    [
+                      [
+                        0.05419935344536127
+                      ]
+                    ],
+                    [
+                      [
+                        -0.04904911820492568
+                      ]
+                    ],
+                    [
+                      [
+                        0.03597715611426823
+                      ]
+                    ],
+                    [
+                      [
+                        -0.09263065075166546
+                      ]
+                    ]
+                  ],
+                  "real_shape_rmse": 0.010811602835081303,
+                  "oracle_centered_complex_rmse": 0.015496014626604084,
+                  "offset_share_total_squared_error": 0.9396474282251883
+                },
+                "previous_compared_iteration": null,
+                "stored_index_gap": null,
+                "change_from_previous_stored": null,
+                "low_window_change_rmse": null,
+                "six_channel_spread_complex_rms": 0.023729071661371556,
+                "pairs": [
+                  {
+                    "label_pair": "up_0-down_0",
+                    "signed_real_window_mean": 0.012125712646332991,
+                    "real_rms": 0.012425250141832425,
+                    "imaginary_rms": 0.0025975030907306493,
+                    "complex_rms": 0.012693851401109988
+                  },
+                  {
+                    "label_pair": "up_1-down_1",
+                    "signed_real_window_mean": -0.04652609863643168,
+                    "real_rms": 0.047293774994937664,
+                    "imaginary_rms": 0.005639140086940408,
+                    "complex_rms": 0.04762878388319325
+                  },
+                  {
+                    "label_pair": "up_2-down_2",
+                    "signed_real_window_mean": 0.06430249798726051,
+                    "real_rms": 0.06548253909391998,
+                    "imaginary_rms": 0.004609533623777166,
+                    "complex_rms": 0.06564457880446405
+                  }
+                ]
+              },
+              {
+                "iteration": 12,
+                "path": "/dmft_output/Sigma-12",
+                "exact_match_final_in_selected_window": false,
+                "difference_to_final": {
+                  "complex_rmse": 0.1156048817189454,
+                  "real_rmse": 0.11481212591591232,
+                  "imaginary_rmse": 0.01351534017034163,
+                  "real_offset_rms": 0.11308238742517591,
+                  "signed_real_offset": [
+                    [
+                      [
+                        -0.0057931333492777515
+                      ]
+                    ],
+                    [
+                      [
+                        -0.1366709947334127
+                      ]
+                    ],
+                    [
+                      [
+                        0.1321772211355446
+                      ]
+                    ],
+                    [
+                      [
+                        -0.05925117758752216
+                      ]
+                    ],
+                    [
+                      [
+                        0.09584165510034866
+                      ]
+                    ],
+                    [
+                      [
+                        -0.16687149005820476
+                      ]
+                    ]
+                  ],
+                  "real_shape_rmse": 0.019854417935404767,
+                  "oracle_centered_complex_rmse": 0.024017958520111,
+                  "offset_share_total_squared_error": 0.9568361839046121
+                },
+                "previous_compared_iteration": 11,
+                "stored_index_gap": 1,
+                "change_from_previous_stored": {
+                  "complex_rmse": 0.05678555294798949,
+                  "real_rmse": 0.05655643123234516,
+                  "imaginary_rmse": 0.005095989586913498,
+                  "real_offset_rms": 0.05563756744634026,
+                  "signed_real_offset": [
+                    [
+                      [
+                        0.016923994513046128
+                      ]
+                    ],
+                    [
+                      [
+                        -0.054833580521895284
+                      ]
+                    ],
+                    [
+                      [
+                        0.07797786769018333
+                      ]
+                    ],
+                    [
+                      [
+                        -0.010202059382596478
+                      ]
+                    ],
+                    [
+                      [
+                        0.05986449898608043
+                      ]
+                    ],
+                    [
+                      [
+                        -0.07424083930653931
+                      ]
+                    ]
+                  ],
+                  "real_shape_rmse": 0.010153373941351986,
+                  "oracle_centered_complex_rmse": 0.011360462678203577,
+                  "offset_share_total_squared_error": 0.9599763842518274
+                },
+                "low_window_change_rmse": 0.03758242077732264,
+                "six_channel_spread_complex_rms": 0.03311228469922957,
+                "pairs": [
+                  {
+                    "label_pair": "up_0-down_0",
+                    "signed_real_window_mean": -0.015000341249309615,
+                    "real_rms": 0.015350014302027124,
+                    "imaginary_rms": 0.0020100849010822137,
+                    "complex_rms": 0.015481065221166015
+                  },
+                  {
+                    "label_pair": "up_1-down_1",
+                    "signed_real_window_mean": 0.06817198087154404,
+                    "real_rms": 0.06919930108978782,
+                    "imaginary_rms": 0.008562426870993286,
+                    "complex_rms": 0.06972702793921606
+                  },
+                  {
+                    "label_pair": "up_2-down_2",
+                    "signed_real_window_mean": -0.08791620900946213,
+                    "real_rms": 0.0893179460729721,
+                    "imaginary_rms": 0.005919728757634707,
+                    "complex_rms": 0.08951390215635958
+                  }
+                ]
+              },
+              {
+                "iteration": 13,
+                "path": "/dmft_output/Sigma-13",
+                "exact_match_final_in_selected_window": false,
+                "difference_to_final": {
+                  "complex_rmse": 0.03868879448027739,
+                  "real_rmse": 0.03789847692294807,
+                  "imaginary_rmse": 0.007779991340478136,
+                  "real_offset_rms": 0.03730538783382088,
+                  "signed_real_offset": [
+                    [
+                      [
+                        -0.0184477197721504
+                      ]
+                    ],
+                    [
+                      [
+                        -0.051507743387999266
+                      ]
+                    ],
+                    [
+                      [
+                        0.027290316554767158
+                      ]
+                    ],
+                    [
+                      [
+                        -0.033244740200796735
+                      ]
+                    ],
+                    [
+                      [
+                        0.018331395536833814
+                      ]
+                    ],
+                    [
+                      [
+                        -0.05630960472130182
+                      ]
+                    ]
+                  ],
+                  "real_shape_rmse": 0.006678517174301239,
+                  "oracle_centered_complex_rmse": 0.010253333940984825,
+                  "offset_share_total_squared_error": 0.929763993695564
+                },
+                "previous_compared_iteration": 12,
+                "stored_index_gap": 1,
+                "change_from_previous_stored": {
+                  "complex_rmse": 0.08045909033623334,
+                  "real_rmse": 0.08012759620505669,
+                  "imaginary_rmse": 0.007296132135148161,
+                  "real_offset_rms": 0.07886939235448767,
+                  "signed_real_offset": [
+                    [
+                      [
+                        -0.012654586422872649
+                      ]
+                    ],
+                    [
+                      [
+                        0.08516325134541344
+                      ]
+                    ],
+                    [
+                      [
+                        -0.10488690458077744
+                      ]
+                    ],
+                    [
+                      [
+                        0.026006437386725426
+                      ]
+                    ],
+                    [
+                      [
+                        -0.07751025956351484
+                      ]
+                    ],
+                    [
+                      [
+                        0.11056188533690293
+                      ]
+                    ]
+                  ],
+                  "real_shape_rmse": 0.014143925312108247,
+                  "oracle_centered_complex_rmse": 0.015914903938385492,
+                  "offset_share_total_squared_error": 0.9608746886270569
+                },
+                "low_window_change_rmse": 0.05375811026729388,
+                "six_channel_spread_complex_rms": 0.0473968362008971,
+                "pairs": [
+                  {
+                    "label_pair": "up_0-down_0",
+                    "signed_real_window_mean": 0.02366068256028846,
+                    "real_rms": 0.02419937126282004,
+                    "imaginary_rms": 0.0027450128404391495,
+                    "complex_rms": 0.024354561482604776
+                  },
+                  {
+                    "label_pair": "up_1-down_1",
+                    "signed_real_window_mean": -0.09450153003738423,
+                    "real_rms": 0.09597548671944651,
+                    "imaginary_rms": 0.011643684782859109,
+                    "complex_rms": 0.09667920896634001
+                  },
+                  {
+                    "label_pair": "up_2-down_2",
+                    "signed_real_window_mean": 0.12753258090821828,
+                    "real_rms": 0.12961100814444249,
+                    "imaginary_rms": 0.008019597239914508,
+                    "complex_rms": 0.12985887482998296
+                  }
+                ]
+              },
+              {
+                "iteration": 14,
+                "path": "/dmft_output/Sigma-14",
+                "exact_match_final_in_selected_window": false,
+                "difference_to_final": {
+                  "complex_rmse": 0.14300684238916683,
+                  "real_rmse": 0.14234311167297867,
+                  "imaginary_rmse": 0.013762104830799916,
+                  "real_offset_rms": 0.14019621635826984,
+                  "signed_real_offset": [
+                    [
+                      [
+                        0.01743591194239132
+                      ]
+                    ],
+                    [
+                      [
+                        -0.15620350424718288
+                      ]
+                    ],
+                    [
+                      [
+                        0.1810169836520383
+                      ]
+                    ],
+                    [
+                      [
+                        -0.048837440810845095
+                      ]
+                    ],
+                    [
+                      [
+                        0.13736829477338253
+                      ]
+                    ],
+                    [
+                      [
+                        -0.19800009171286842
+                      ]
+                    ]
+                  ],
+                  "real_shape_rmse": 0.024628892780051398,
+                  "oracle_centered_complex_rmse": 0.028213080103831167,
+                  "offset_share_total_squared_error": 0.9610786971921087
+                },
+                "previous_compared_iteration": 13,
+                "stored_index_gap": 1,
+                "change_from_previous_stored": {
+                  "complex_rmse": 0.11051274910573593,
+                  "real_rmse": 0.11003034148397205,
+                  "imaginary_rmse": 0.010314633673952706,
+                  "real_offset_rms": 0.10829730324421567,
+                  "signed_real_offset": [
+                    [
+                      [
+                        0.03588363171454172
+                      ]
+                    ],
+                    [
+                      [
+                        -0.10469576085918361
+                      ]
+                    ],
+                    [
+                      [
+                        0.15372666709727117
+                      ]
+                    ],
+                    [
+                      [
+                        -0.015592700610048357
+                      ]
+                    ],
+                    [
+                      [
+                        0.11903689923654873
+                      ]
+                    ],
+                    [
+                      [
+                        -0.1416904869915666
+                      ]
+                    ]
+                  ],
+                  "real_shape_rmse": 0.019451739179566788,
+                  "oracle_centered_complex_rmse": 0.02201730739526822,
+                  "offset_share_total_squared_error": 0.9603079393111014
+                },
+                "low_window_change_rmse": 0.07417573427212522,
+                "six_channel_spread_complex_rms": 0.06319686845640961,
+                "pairs": [
+                  {
+                    "label_pair": "up_0-down_0",
+                    "signed_real_window_mean": -0.027815649764301616,
+                    "real_rms": 0.028307934147572912,
+                    "imaginary_rms": 0.0026659489764051325,
+                    "complex_rms": 0.028433192216986824
+                  },
+                  {
+                    "label_pair": "up_1-down_1",
+                    "signed_real_window_mean": 0.12923113005834808,
+                    "real_rms": 0.13119300546794457,
+                    "imaginary_rms": 0.016406514794129648,
+                    "complex_rms": 0.13221489481674192
+                  },
+                  {
+                    "label_pair": "up_2-down_2",
+                    "signed_real_window_mean": -0.1678845731806195,
+                    "real_rms": 0.1706193314173153,
+                    "imaginary_rms": 0.01098023287777246,
+                    "complex_rms": 0.1709722836232288
+                  }
+                ]
+              },
+              {
+                "iteration": 15,
+                "path": "/dmft_output/Sigma-15",
+                "exact_match_final_in_selected_window": true,
+                "difference_to_final": {
+                  "complex_rmse": 0.0,
+                  "real_rmse": 0.0,
+                  "imaginary_rmse": 0.0,
+                  "real_offset_rms": 0.0,
+                  "signed_real_offset": [
+                    [
+                      [
+                        0.0
+                      ]
+                    ],
+                    [
+                      [
+                        0.0
+                      ]
+                    ],
+                    [
+                      [
+                        0.0
+                      ]
+                    ],
+                    [
+                      [
+                        0.0
+                      ]
+                    ],
+                    [
+                      [
+                        0.0
+                      ]
+                    ],
+                    [
+                      [
+                        0.0
+                      ]
+                    ]
+                  ],
+                  "real_shape_rmse": 0.0,
+                  "oracle_centered_complex_rmse": 0.0,
+                  "offset_share_total_squared_error": 0.0
+                },
+                "previous_compared_iteration": 14,
+                "stored_index_gap": 1,
+                "change_from_previous_stored": {
+                  "complex_rmse": 0.14300684238916683,
+                  "real_rmse": 0.14234311167297867,
+                  "imaginary_rmse": 0.013762104830799916,
+                  "real_offset_rms": 0.14019621635826984,
+                  "signed_real_offset": [
+                    [
+                      [
+                        -0.01743591194239132
+                      ]
+                    ],
+                    [
+                      [
+                        0.15620350424718288
+                      ]
+                    ],
+                    [
+                      [
+                        -0.1810169836520383
+                      ]
+                    ],
+                    [
+                      [
+                        0.048837440810845095
+                      ]
+                    ],
+                    [
+                      [
+                        -0.13736829477338253
+                      ]
+                    ],
+                    [
+                      [
+                        0.19800009171286842
+                      ]
+                    ]
+                  ],
+                  "real_shape_rmse": 0.024628892780051398,
+                  "oracle_centered_complex_rmse": 0.028213080103831167,
+                  "offset_share_total_squared_error": 0.9610786971921087
+                },
+                "low_window_change_rmse": 0.09766804691307117,
+                "six_channel_spread_complex_rms": 0.0801555292190072,
+                "pairs": [
+                  {
+                    "label_pair": "up_0-down_0",
+                    "signed_real_window_mean": 0.03845770298893479,
+                    "real_rms": 0.039282435851672064,
+                    "imaginary_rms": 0.0024913859746699333,
+                    "complex_rms": 0.03936136139052501
+                  },
+                  {
+                    "label_pair": "up_1-down_1",
+                    "signed_real_window_mean": -0.16434066896221733,
+                    "real_rms": 0.1666405323267619,
+                    "imaginary_rms": 0.020760601487492453,
+                    "complex_rms": 0.16792876343339475
+                  },
+                  {
+                    "label_pair": "up_2-down_2",
+                    "signed_real_window_mean": 0.21113250218428722,
+                    "real_rms": 0.214292702390524,
+                    "imaginary_rms": 0.014909398717863126,
+                    "complex_rms": 0.21481073638894754
+                  }
+                ]
+              }
+            ],
+            "read_failures": [],
+            "metadata_candidates": [
+              {
+                "source_path": "/dmft_output/iterations",
+                "kind": "dataset",
+                "shape": [],
+                "value": 15
+              }
+            ],
+            "convergence_status": "not_certified"
+          }
+        ],
+        "limitations": [
+          "Changes between stored stages are descriptive, not a convergence certificate.",
+          "Saved index order may not resolve restarts or overwritten iterations.",
+          "Identical final and last-stored arrays establish storage equivalence only.",
+          "Exact-match search is limited to the inspected tail and selected positive frequencies.",
+          "No QMC error estimates or author convergence criterion are available here.",
+          "Persistent up/down differences do not establish a magnetic phase or solver error.",
+          "The representative pair is selected for diagnosis, not an unbiased population estimate."
+        ]
+      },
+      "code_checks": {
+        "status": "analysis_script_hash_recorded_not_independently_matched"
+      }
+    }
+  ]
+}

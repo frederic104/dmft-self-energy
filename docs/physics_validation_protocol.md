@@ -1,7 +1,13 @@
 # Physics validation protocol and figure conventions
 
-This document specifies the next research checks; it does not report them as
-executed on the real dataset. The user's local exploratory run reported 62 runs
+The [2026-12-05 go/no-go closeout](research_integration.md#go-no-go-closeout--2026-12-05)
+is the current decision. The nominated SVO sign/pairing and conditional
+normalization runs are complete; independent moment comparison is unavailable
+from the inspected evidence. Commands below are retained for reproduction, not
+a request to repeat or expand the diagnostics.
+
+The remaining general checklist originated before the closeout; its entries are
+not uniformly executed. The user's local exploratory run reported 62 runs
 in 9 candidate groups, with final BVO arrays equal to stored iteration 5 and
 large later stored-array changes. Those observations motivate reference review.
 The selected 64-frequency window, unreviewed energy/basis conventions and unknown
@@ -26,7 +32,7 @@ verified physics. The plan does not block exploratory execution.
 
 ## Energy and frequency checks
 
-### Next bounded check: normalization and moment inventory
+### Completed bounded check: normalization and moment inventory
 
 The user-returned SVO reports from PR #60 found no sign/pairing violations in
 G0-1, G_iw or Sigma_iw: six scalar blocks each, 1025 positive and 1025 negative
@@ -85,7 +91,12 @@ this inspection. If fits drift or disagree with the conditional expectation,
 retain that discrepancy and stop automatic normalization/occupation use. Stable
 agreement closes this conditional normalization check; it does not establish
 convergence, global causality, spectral accuracy or the missing producer record.
-No normalization/moment run on the real SVO file has yet been executed here.
+The user executed this run on Ubuntu and returned its scalar report. The
+[evidence snapshot](../reports/material_reference/validation_closeout.json)
+preserves it unchanged in content with provenance hashes. The current review
+did not rerun the raw calculation. Degree 2 and 3 fits share real-part powers
+0 and 2: equal M0 values do not independently validate truncation order. The
+current command explicitly reports that limitation without changing the fits.
 
 ### Bounded next check: stored Matsubara matrix consistency
 

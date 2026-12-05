@@ -114,6 +114,11 @@ def green_normalization(values, mesh, windows, expected_m0=None):
         "positive_frequency_count": len(z),
         "conditional_expected_m0": expected_m0,
         "m0_window_order_spread": max(estimates) - min(estimates),
+        "m0_order_sensitivity": {
+            "status": "not_assessed",
+            "real_part_inverse_z_powers": [0, 2],
+            "reason": "With real coefficients on the imaginary axis, degrees 2 and 3 use the same even-power real-part basis. Adding the imaginary 1/z^3 term does not independently test M0 truncation bias. The legacy spread field describes the range across supplied fits, not an uncertainty bound.",
+        },
         "fits": rows,
         "interpretation": "Scalar diagonal Green hypothesis; finite-window fits, not independently measured moments. Spread/residuals are descriptive, not confidence intervals, convergence or an asymptotic-regime certificate.",
     }

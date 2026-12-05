@@ -1,12 +1,14 @@
 
 # DMFT Self-Energy
 
-A [bounded Matsubara reference check](docs/physics_validation_protocol.md#bounded-next-check-stored-matsubara-matrix-consistency)
-now inspects the full stored mesh for matrix sign conditions and paired-frequency
-adjoint symmetry, with source-hash verification and explicit missing coverage.
-The documented next run is one nominated SVO file; no real-data result or
-convergence certificate is claimed. External database discovery is recorded there
-and remains deferred.
+The [2026-12-05 go/no-go closeout](docs/research_integration.md#go-no-go-closeout--2026-12-05)
+freezes the current results and property-prediction boundaries. The nominated SVO
+passed stored-mesh sign/pair checks and supports conditional leading-coefficient
+normalization; independent Sigma moments were not established. Existing Track B
+results and conditional material Matsubara error propagation remain usable within
+their stated scope. Verified material surrogate, occupation and DOS/A(k,w) claims
+remain **NO-GO**. Imported scalar evidence is preserved; no new raw-data run or
+model search is requested. External database work remains deferred.
 
 The [focused input-provenance follow-up](docs/upstream_data_contract.md)
 checks the Zenodo archive directory and bounded SVO input hypotheses, and updates
