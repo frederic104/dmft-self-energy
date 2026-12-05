@@ -7,7 +7,13 @@ import numpy as np
 import pytest
 
 from dmft_data.hdf import read_quantity
-from dmft_data.matsubara_checks import audit_file, check_block, main
+from dmft_data.matsubara_checks import (
+    audit_file,
+    check_block,
+    green_normalization,
+    main,
+    moment_inventory,
+)
 from dmft_data.provenance import sha256_file
 
 
@@ -275,3 +281,123 @@ def test_finite_square_matrix_required():
         check(values, mesh)
     with pytest.raises(ValueError, match="square matrices"):
         check(np.zeros((len(mesh), 2, 1)), mesh)
+
+
+def test_tail_normalization_recovers_spectral_mass_without_fixing_it():
+    z = 1j * (2 * np.arange(-512, 512) + 1) * np.pi / 40
+    values = 1.7 / (z - 0.4)
+    result = green_normalization(values, z, [(129, 256), (257, 512)], 1.0)
+    assert len(result["fits"]) == 4
+    assert result["m0_window_order_spread"] < 1e-6
+    for row in result["fits"]:
+        assert row["estimated_m0"] == pytest.approx(1.7, abs=1e-6)
+        assert row["conditional_m0_difference"] == pytest.approx(0.7, abs=1e-6)
+    assert (
+        green_normalization(values, z, [(257, 512)])["conditional_expected_m0"] is None
+    )
+    # Reciprocal energy/Green unit changes leave zG and the fitted M0 invariant.
+    scaled = green_normalization(values / 13.6, z * 13.6, [(129, 256), (257, 512)])
+    np.testing.assert_allclose(
+        [r["estimated_m0"] for r in result["fits"]],
+        [r["estimated_m0"] for r in scaled["fits"]],
+    )
+
+
+@pytest.mark.parametrize("windows", [[], [(0, 10)], [(1, 7)], [(5, 20)]])
+def test_tail_windows_are_not_silently_changed(windows):
+    z = 1j * np.arange(1, 17)
+    with pytest.raises(ValueError):
+        green_normalization(1 / z, z, windows)
+
+
+def test_moment_inventory_does_not_read_or_classify_payload(tmp_path, monkeypatch):
+    with h5py.File(tmp_path / "metadata.h5", "w") as h:
+        h.create_dataset(
+            "solver/Sigma_moments/up/data", shape=(1000000000,), dtype="f8"
+        )
+        h.create_dataset("dft_input/density_required", data=1.0)
+        h.create_group("other").attrs["U"] = 5.0
+        monkeypatch.setattr(
+            h5py.Dataset,
+            "__getitem__",
+            lambda *args: pytest.fail("Inventory read a payload"),
+        )
+        report = moment_inventory(h)
+    assert report["status"] == "name_candidates_found"
+    paths = {r["path"]: r for r in report["candidates"]}
+    assert paths["/solver/Sigma_moments/up/data"]["shape"] == [1000000000]
+    assert paths["/other"]["candidate_attributes"] == ["U"]
+    assert "scalar_value" not in paths["/dft_input/density_required"]
+    assert "not a measured correlated occupation" in report["interpretation"]
+
+
+def test_tail_cli_reuses_material_map_and_preserves_unknown_input(tmp_path):
+    from test_material_reference import fixture
+
+    source, cfg, _ = fixture(tmp_path)
+    with h5py.File(source, "r+") as h:
+        h.copy("dmft_output/G_iw", "dmft_output/G0-1")
+        h.create_dataset("solver/Sigma_Hartree/up", data=[2.0, 3.0])
+    import yaml
+
+    config = yaml.safe_load(cfg.read_text())
+    digest = sha256_file(source)
+    config["source_sha256"] = digest
+    cfg.write_text(yaml.safe_dump(config))
+    output = tmp_path / "tail.json"
+    main(
+        [
+            "--source",
+            str(source),
+            "--source-sha256",
+            digest,
+            "--quantity",
+            "/dmft_output/G_iw",
+            "--quantity",
+            "/dmft_output/G0-1",
+            "--output",
+            str(output),
+            "--atol",
+            "1e-10",
+            "--rtol",
+            "1e-8",
+            "--tail-config",
+            str(cfg),
+            "--tail-window",
+            "9:16",
+        ]
+    )
+    report = json.loads(output.read_text())
+    assert report["read_error_count"] == 0
+    assert report["normalization_reference"]["status"] == "conditional"
+    reference, unknown = report["quantities"]
+    expected = {"up_0": 1.0, "down_0": 1.0, "up_1": 0.454, "down_1": 0.454}
+    for block in reference["blocks"]:
+        assert block["conditional_expected_m0"] == pytest.approx(
+            expected[block["label"]]
+        )
+    assert all(b["conditional_expected_m0"] is None for b in unknown["blocks"])
+    assert "sign_condition" not in reference["blocks"][0]
+    assert report["sigma_moment_comparison"]["status"] == "not_assessed"
+    assert report["input_semantics"] == "unresolved"
+    assert report["convergence_status"] == "not_assessed"
+    assert sha256_file(source) == digest
+
+    # Unsupported projector convention does not discard the moment inventory.
+    config["definitions"]["basis"]["value"] = "unsupported"
+    cfg.write_text(yaml.safe_dump(config))
+    partial = audit_file(
+        source,
+        ["/dmft_output/G_iw"],
+        expected_sha256=digest,
+        atol=1e-10,
+        rtol=1e-8,
+        tail_config=cfg,
+        tail_windows=[(9, 16)],
+    )
+    assert partial["read_error_count"] == 1
+    assert partial["moment_inventory"]["status"] == "name_candidates_found"
+    assert partial["normalization_reference"]["status"] == "error"
+    assert all(
+        b["conditional_expected_m0"] is None for b in partial["quantities"][0]["blocks"]
+    )

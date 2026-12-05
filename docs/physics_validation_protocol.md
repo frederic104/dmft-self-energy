@@ -26,6 +26,67 @@ verified physics. The plan does not block exploratory execution.
 
 ## Energy and frequency checks
 
+### Next bounded check: normalization and moment inventory
+
+The user-returned SVO reports from PR #60 found no sign/pairing violations in
+G0-1, G_iw or Sigma_iw: six scalar blocks each, 1025 positive and 1025 negative
+points, no missing pairs/read errors. Reported source and implementation hashes
+matched the nomination and PR code. That check is closed; no all-run expansion.
+
+The next question is whether G_iw's leading 1/z coefficient is consistent with
+the existing conditional projector representation, and whether the same archive
+contains identifiable information for an independent Sigma-moment comparison.
+This still covers one nominated run, not additional independent physical states.
+
+Use the existing command with `--tail-config` to run this mode **instead of**
+repeating the sign checks. It inventories names/shapes/attribute names containing
+moment, Hartree, density, occupation, interaction, U/J, basis or tail indicators;
+it does not read candidate payloads, assign their stage, or certify their meaning.
+No matching names is not proof of absence under other names. A stored moment may
+already have been imposed in tail postprocessing; matching it is then not an
+independent validation. `density_required` is not a correlated occupation.
+
+For each explicitly selected scalar Green block, fit `zG = M0 + c1/z + ...`
+with real diagonal coefficients, using scaled inverse frequencies, degrees 2 and
+3, and **all three** one-based inclusive positive-mesh windows below. Retain M0,
+fit residuals, design conditioning and window/order spread; do not select the
+best fit or turn a small residual into a physical pass. The existing `atol/rtol`
+options are not tail-fit acceptance thresholds. Missing window points cause an
+error rather than clipping. No Sigma-infinity or occupation is fitted.
+
+The G_iw expectation is the active-band weighted sum of P P-dagger, followed by
+the existing symmetry/local rotation. Only its mapped diagonal is compared to
+stored scalar blocks; missing off-diagonals are not measured zeros. The existing
+YAML assumptions remain assumptions. G0-1 receives **no assigned expectation**:
+its fitted M0 does not distinguish a DFT input from Weiss. Identity is not forced,
+and there is no renormalization. Consistent reciprocal energy/G units leave zG
+unchanged; the calculation does not verify eV or the producer's basis.
+
+```bash
+cd ~/projects/dmft-self-energy
+conda activate physai
+export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+python -m dmft_data.matsubara_checks \
+  --source data/raw/hdf5/SVO/svo_beta40_nwarmup100000.h5 \
+  --source-sha256 4cfff84764d8f13b9fafd8f4aeef6fcd771c87e8f4eb43e347befa050b2e6526 \
+  --quantity /dmft_output/G_iw --quantity /dmft_output/G0-1 \
+  --tail-config configs/svo_reference.example.yaml \
+  --tail-window 257:512 --tail-window 513:768 --tail-window 769:1025 \
+  --atol 1e-10 --rtol 1e-8 \
+  --output reports/local/svo_normalization_moments.json
+```
+
+Return this single JSON. On unsupported reference conventions the inventory and
+available tail fits are retained, the projector comparison is unavailable, and
+the command exits with an error. Do not relax the contract or fix source data.
+If moment candidates exist, inspect only their specific content and origin next;
+if they do not, close independent Sigma-moment validation as unavailable from
+this inspection. If fits drift or disagree with the conditional expectation,
+retain that discrepancy and stop automatic normalization/occupation use. Stable
+agreement closes this conditional normalization check; it does not establish
+convergence, global causality, spectral accuracy or the missing producer record.
+No normalization/moment run on the real SVO file has yet been executed here.
+
 ### Bounded next check: stored Matsubara matrix consistency
 
 The v0.1.0 follow-up has already inspected input hypotheses and CVO iteration
@@ -110,7 +171,8 @@ mesh reconstruction metadata, coverage and per-block results, without raw arrays
 or absolute source paths. Read errors are saved and give CLI exit code 2. Exit
 code 0 means the diagnostics were produced, **not** that the physical conditions
 passed. Existing reports cannot be overwritten. Inspect both JSON files before
-sharing. No real-data results from this command have been obtained in this PR.
+sharing. The user-returned sign/pairing results are summarized above; they do not
+promote the unverified physical definitions.
 
 Stop after this nominated file and these three quantities:
 

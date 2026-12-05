@@ -211,6 +211,25 @@ def read_archive(source, config):
     return arrays, info
 
 
+def _local_frame(arrays, raw):
+    """Apply the same symmetry and rotation to G and its leading coefficient."""
+    symmetric = np.zeros_like(raw)
+    for matrix, inverse in zip(arrays["symmetry"], arrays["time_inv"], strict=True):
+        value = raw.swapaxes(-1, -2) if inverse else raw
+        symmetric += matrix @ value @ matrix.conj().T / len(arrays["symmetry"])
+    r = arrays["rotation"]
+    return r.conj().T @ symmetric @ r
+
+
+def projector_normalization(arrays):
+    """Conditional coefficient of 1/z; exclude padding, retain stored matrices."""
+    terms = []
+    for k, nb in enumerate(arrays["n_orbitals"]):
+        p = arrays["projectors"][k, :, :nb]
+        terms.append(p @ p.conj().T)
+    return _local_frame(arrays, bz_average(np.stack(terms), arrays["weights"]))
+
+
 def reconstruct(arrays, sigma, dc):
     """Stream active k blocks through the existing kernel; symmetry then local rotation."""
     a, r = arrays, arrays["rotation"]
@@ -228,11 +247,7 @@ def reconstruct(arrays, sigma, dc):
         )
         projected.append(result["projected_green_k"][0])
     raw = bz_average(np.stack(projected), a["weights"])
-    symmetric = np.zeros_like(raw)
-    for matrix, inverse in zip(a["symmetry"], a["time_inv"], strict=True):
-        value = raw.swapaxes(-1, -2) if inverse else raw
-        symmetric += matrix @ value @ matrix.conj().T / len(a["symmetry"])
-    return r.conj().T @ symmetric @ r, raw
+    return _local_frame(a, raw), raw
 
 
 def evaluate(arrays):
