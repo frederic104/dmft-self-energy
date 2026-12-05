@@ -1,5 +1,157 @@
 # Integrating representation learning with spectral postprocessing
 
+## Go-no-go closeout — 2026-12-05
+
+This is the current decision for the existing data, models and property pipeline.
+It supersedes the historical next-step proposals below. **GO** means retain the
+stated, bounded result or use the existing diagnostic within its scope; it does
+not reopen model selection. **NO-GO** means the specified scientific claim or
+extension is unsupported now, not that self-energy surrogates are impossible.
+
+| Claim / use | Decision | Evidence and boundary |
+| --- | --- | --- |
+| Verified material DFT-derived G0 → converged Sigma surrogate | **NO-GO** | G0-1 producer assignment, basis/conditions and target convergence are unresolved; the two inspected CVO tails oppose stable fixed-point convergence. |
+| Existing Track A stored-input → archive-final baseline comparison | **GO: exploratory record only** | Saved-target errors remain descriptive. Nine provisional material–beta groups are not 62 independent physical states; BVO is an already inspected exploratory test. No renewed hyperparameter search. |
+| Existing material Sigma → Matsubara G error propagation | **GO: conditional diagnostic** | Matched source/hash/grid/map, fixed H/P/mu/DC and explicitly assumed conventions; reference reconstruction residual is kept separate from model propagation. This is already implemented, not a new physical validation. |
+| Validated material occupation, orbital polarization, Z or scattering rate prediction | **NO-GO** | No independent correlated occupation/statistical reference or established low-energy regime and complete per-run conventions. Computing a number is possible under assumptions; validating its accuracy is not presently supported. |
+| Validated material interacting DOS or A(k,w) | **NO-GO** | No validated real-axis Sigma/continuation or matched material spectral reference; subspace/DC conventions and BZ/path convergence are unverified. Matsubara normalization does not remove these requirements. |
+| Track B finite-bath AIM G and occupation results | **GO: closed controlled benchmark** | Known Hamiltonian and ED G/thermal occupations; retain PCA8 versus grid+G comparisons and their mixed property outcomes. No material or lattice-DMFT inference. |
+| Track B impurity spectra / synthetic lattice error propagation | **GO: scoped diagnostics** | Direct complex-z causal candidate and ED reference, matched eta/window. PCA/grid real-axis performance remains unsupported. Synthetic embedding has no DMFT self-consistency loop. |
+| Promote the present causal model as the preferred surrogate, or claim a demonstrated speed advantage | **NO-GO** | Existing comparisons do not establish superiority over the simple baselines; wall-time/memory benefit has not been measured. G0 → Sigma and causality alone are not novelty claims. |
+
+### Frozen evidence and what was actually checked
+
+[validation_closeout.json](../reports/material_reference/validation_closeout.json)
+preserves four user-exported scalar reports, their original file hashes,
+canonical content hashes and compact numerical summaries. SVO implementation
+and config hashes were matched to the historical PR #60/#61 commits. The CVO
+analysis script hash is recorded but was not independently matched. No raw HDF5,
+WSL computation, model inference/training or continuation was executed for this
+closeout; imported report values were reviewed and aggregated. This snapshot is
+evidence for the human decision, not another eligibility registry or run gate.
+
+- **SVO sign/pairing:** G0-1, G_iw and Sigma_iw each have six stored 1x1 blocks,
+  1025 positive and 1025 negative points per block. All reported sign/pair counts
+  are zero violations, with no missing pairs/read errors. Maximum adjoint
+  residuals are 5.55e-16, 2.39e-15 and 4.09e-15 respectively. These tests do not
+  establish spin symmetry or unrecorded inter-block matrix elements. Mesh beta
+  agreement is partly construction consistency because meshes are reconstructed
+  from metadata; it does not independently establish temperature/energy units.
+  The expanded diagnostic mesh did not retrain or extend the 64-point ML models.
+- **Conditional SVO normalization:** the projector-derived diagonal M0 is
+  0.9999998642211541. Across all six G_iw blocks, maximum fitted-coefficient
+  differences are 5.78e-6, 5.96e-7 and 1.46e-7 in positive-index windows 257–512,
+  513–768 and 769–1025. This supports approach to the conditional leading
+  coefficient; it is not a statistical confidence bound or an exact sum-rule
+  certificate. G0-1 reaches fitted M0 about 0.9999998578 in the last window,
+  without identifying DFT G0 versus Weiss. Finite-frequency zG itself still has
+  subleading terms; its pointwise difference is not the fitted-M0 error.
+- **Order limitation:** real-coefficient fits of zG at degrees 2 and 3 have the
+  same even-power real-part basis (0,2). Their nearly equal M0 values are not an
+  independent check of even-order truncation bias. Only the observed window
+  dependence supports the current normalization statement. The code now labels
+  M0 order sensitivity `not_assessed`; a unit-residue pole test demonstrates
+  equal intercepts despite finite-window bias. Numeric estimates are unchanged;
+  no additional raw-data fit is required for this closeout.
+- **Independent moments/occupation:** the name-based scan found only
+  `/dft_input/density_required`, not a measured correlated occupation. It did not
+  establish independent Sigma_Hartree, Sigma_moments or density-matrix evidence.
+  Unknown aliases remain possible; do not convert this search into proof of
+  global absence. Close independent moment comparison as unavailable from this
+  inspection, rather than treating a fitted constant as a verified Hartree term.
+- **CVO convergence counterevidence:** for the nominated warmup labels 100000
+  and 350000, Sigma iterations 11–15 have growing adjacent complex RMS sequences
+  0.0961→0.1278→0.1583→0.1838 and 0.0568→0.0805→0.1105→0.1430. Final Sigma matches
+  iteration 15 and the prepared target in the report. The two inspected tails
+  do not support a stable fixed point; causes, complete history and other runs
+  are not established. Their selection followed prior channel inspection, not
+  random sampling. No spin/iteration averaging can certify the group target.
+  Group means containing these targets cannot be treated as verified converged
+  labels. This does not classify every SVO/BVO/CVO run or the paper as a whole.
+
+The [CVO baseline record](cvo_reference_and_group.md) remains valid as an
+archive-target comparison: nearest-neighbor validation complex RMSE is about
+0.052945 versus mean 0.11750. Channel-wise constant real errors dominate that
+diagnostic; oracle centering is neither a predictor improvement nor a Hartree/DC
+identification. Neither this ranking nor the SVO tests repair the CVO target.
+The [Track B closeout](track_b_closeout.md) remains the source for its frozen
+scores: PCA8 is the Sigma baseline, grid+G has conditional property benefits,
+and the causal candidate has substantial spectral-shape errors despite valid
+sign/weight behavior. Those candidate searches stay closed.
+
+### Property pipeline audit and missing evidence
+
+Existing `material_prediction_view` checks source/prepared identity, layout and
+split roles; reserved tests are protected and exported predictions are labeled
+exploratory. `material_pilot.align_prediction` checks target, grid, blocks and
+prepared-versus-archive Sigma. `material_pilot.compare` distinguishes
+`G_pred-G_reference_calculated` from `G_reference_calculated-G_stored`. Their
+complex differences add to the total difference; their RMS values do not add.
+Oracle real/imag substitutions remain diagnostics. `ed_properties` uses the
+known AIM bath and ED occupation reference; its scalar occupation/moment formulas
+must not be transplanted into an unreviewed multi-orbital material convention.
+These operations and existing mismatch/oracle tests were inspected. A further
+regression verifies that even exact identity predictions with reviewed synthetic
+conventions do not promote the material pilot to convergence/generalization.
+
+Before a material property-accuracy claim, all relevant dependencies must be
+satisfied, not merely one more numerical check:
+
+1. **Task and physical state:** traceable G0/Sigma producer assignments, units,
+   basis/projectors/block mapping, interaction U/J/tensor, beta, mu/DC convention,
+   symmetry and same-stage lineage. If U/J/beta vary, condition the model on the
+   needed parameters; DFT G0 alone does not encode a freely varied interaction.
+2. **Reference quality:** run-specific convergence and solver-uncertainty evidence,
+   plus an independent reference for the property being scored. Reconstruct
+   reference G/occupation before attributing errors to ML. Keep fixed-mu and
+   fixed-filling tasks distinct; an electron-count solve is not currently added.
+3. **Real-axis and lattice inputs, where required:** validated continuation or
+   direct real-z Sigma, consistently defined reference broadening, basis/DC/mu,
+   represented-band/spin conventions, and independent frequency/window/eta and
+   BZ convergence. The SVO archive has ten stored weighted k points; that is not
+   a k-convergence test or a high-symmetry-path dataset. A(k,w) is an interacting
+   spectral function, not a replacement list of DFT band eigenvalues.
+4. **Evaluation design:** prespecified property-specific tolerances informed by
+   reference uncertainty, physically independent held-out conditions and matched
+   baselines. Reusing inspected BVO scores cannot supply a fresh final test.
+   Measure cost before claiming a useful surrogate accuracy/cost tradeoff.
+
+The bounded literature check on 2026-12-05 supports these dependencies:
+[CTHYB moments](https://triqs.github.io/cthyb/latest/guide/high_freq_moments.html)
+relates self-energy moments to interaction/density information and describes
+their possible use in tail processing;
+[DFTTools analysis](https://triqs.github.io/dft_tools/latest/guide/analysis.html)
+requires real-frequency self-energy for interacting DOS/path spectra and does
+not supply automatic continuation;
+[DFTTools formulation](https://triqs.github.io/dft_tools/latest/basicnotions/dft_dmft.html)
+distinguishes lattice projection, Weiss updates and charge feedback;
+[Huang, Gull and Lin](https://arxiv.org/abs/2210.04187) treats continuation as an
+ill-posed problem even when causal structure is useful. These are requirements,
+not evidence that this archive or our outputs satisfy them. No TRIQS runtime or
+version compatibility was tested. The essential Mitra–Banerjee DOI remains prior
+work; its article page was inaccessible in this follow-up, so no new article-level
+verification or novelty claim is made.
+
+### Stop and reopen conditions
+
+Freeze the current conclusions above. Do not add a model, continuation, density
+estimate, bath/grid expansion or more whole-data scans to bypass missing evidence.
+No new real-data run is required by the reporting/test changes in this closeout.
+External database candidates remain [deferred](physics_validation_protocol.md#deferred-external-data-discovery).
+
+Reopen Track A only on **new, scoped evidence**: an authoritative producer record
+for a nominated source, or a separately verified compatible reference. Audit that
+one condition against the existing per-run review format; one successful condition
+validates a pipeline, not an ML corpus. If reference accuracy and conditions are
+established, first assess the desired Matsubara property. Reopen material spectra
+only after the additional real-axis/lattice requirements above are met. A new
+calculation defines new evidence and cannot retrospectively certify old archives.
+Track B remains closed unless a separately specified question and fresh evaluation
+protocol justify a new experiment. This is the current go/no-go result, not a
+promise that further architecture work will cure the data limitation.
+
+## Historical integration review — 2026-11-28
+
 Review date: 2026-11-28. This is a literature-informed implementation decision,
 not a new experimental result. The [closed AIM comparison](track_b_closeout.md)
 and [upstream data contract](upstream_data_contract.md) remain authoritative for

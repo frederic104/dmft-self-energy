@@ -303,6 +303,22 @@ def test_tail_normalization_recovers_spectral_mass_without_fixing_it():
     )
 
 
+def test_equal_degree2_degree3_intercepts_do_not_certify_m0_accuracy():
+    # A physical unit-residue pole has exact M0=1. At these finite frequencies,
+    # omitted even powers bias both fits equally despite their different degrees.
+    z = 1j * np.arange(10, 42)
+    result = green_normalization(1 / (z - 4), z, [(1, 16), (17, 32)], 1.0)
+    assert result["m0_order_sensitivity"]["status"] == "not_assessed"
+    assert result["m0_order_sensitivity"]["real_part_inverse_z_powers"] == [0, 2]
+    for second, third in zip(result["fits"][::2], result["fits"][1::2]):
+        assert second["estimated_m0"] == pytest.approx(third["estimated_m0"], abs=1e-13)
+    assert abs(result["fits"][0]["estimated_m0"] - 1) > 1e-4
+    assert (
+        result["fits"][1]["zg_fit_complex_rms"]
+        < result["fits"][0]["zg_fit_complex_rms"]
+    )
+
+
 @pytest.mark.parametrize("windows", [[], [(0, 10)], [(1, 7)], [(5, 20)]])
 def test_tail_windows_are_not_silently_changed(windows):
     z = 1j * np.arange(1, 17)
