@@ -8,7 +8,13 @@ import numpy as np
 import pytest
 import yaml
 
-from dmft_data.material_reference import CONTRACT, read_archive, reconstruct, run
+from dmft_data.material_reference import (
+    CONTRACT,
+    projector_normalization,
+    read_archive,
+    reconstruct,
+    run,
+)
 from dmft_data.provenance import sha256_file
 
 
@@ -137,6 +143,19 @@ def test_rotation_symmetry_and_antiunitary_transpose_order(tmp_path):
     np.testing.assert_allclose(actual, expected, atol=1e-13)
     wrong = r.conj().T @ ((raw + swap @ raw.conj() @ swap) / 2) @ r
     assert np.max(abs(actual - wrong)) > 0.1  # transpose, not conjugation of G(iw)
+
+
+def test_projector_normalization_uses_active_bands_and_same_local_frame(tmp_path):
+    path, _, config = fixture(tmp_path)
+    arrays, _ = read_archive(path, config)
+    # Independent expectation: first k identity, second active vector (1, 0.3).
+    raw = np.array([[1.0, 0.18], [0.18, 0.454]], complex)
+    np.testing.assert_allclose(projector_normalization(arrays), raw, atol=1e-15)
+    r = np.array([[1, 1j], [1j, 1]]) / np.sqrt(2)
+    s = np.diag([1, 1j])
+    arrays.update(rotation=r, symmetry=np.stack([np.eye(2), s]), time_inv=[0, 1])
+    expected = r.conj().T @ ((raw + s @ raw.T @ s.conj().T) / 2) @ r
+    np.testing.assert_allclose(projector_normalization(arrays), expected, atol=1e-15)
 
 
 def test_archive_symmetry_list_storage_is_applied(tmp_path):
