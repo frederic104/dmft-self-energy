@@ -50,11 +50,13 @@ def moment_inventory(handle: h5py.File) -> dict:
 
 
 def green_normalization(values, mesh, windows, expected_m0=None):
-    """Fit zG with real diagonal moments; report window/order sensitivity, no verdict.
+    """Fit zG with real diagonal moments; describe window dependence, no verdict.
 
     Windows are one-based inclusive positions on the positive mesh. Fit a scaled
     polynomial in 1/z of degree 2 and 3; the intercept is the estimated M0.
     Do not fix it to unity or to the conditional projector expectation.
+    These degrees share real-part powers 0 and 2, so they do not assess M0's
+    sensitivity to omitted higher even powers.
     """
     values, mesh = np.asarray(values), np.asarray(mesh)
     if (

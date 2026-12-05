@@ -39,13 +39,13 @@ G0-1, G_iw or Sigma_iw: six scalar blocks each, 1025 positive and 1025 negative
 points, no missing pairs/read errors. Reported source and implementation hashes
 matched the nomination and PR code. That check is closed; no all-run expansion.
 
-The next question is whether G_iw's leading 1/z coefficient is consistent with
+This completed check asked whether G_iw's leading 1/z coefficient is consistent with
 the existing conditional projector representation, and whether the same archive
 contains identifiable information for an independent Sigma-moment comparison.
 This still covers one nominated run, not additional independent physical states.
 
-Use the existing command with `--tail-config` to run this mode **instead of**
-repeating the sign checks. It inventories names/shapes/attribute names containing
+The command below is retained for reproduction, not as a new execution request.
+The `--tail-config` mode inventories names/shapes/attribute names containing
 moment, Hartree, density, occupation, interaction, U/J, basis or tail indicators;
 it does not read candidate payloads, assign their stage, or certify their meaning.
 No matching names is not proof of absence under other names. A stored moment may
@@ -82,12 +82,13 @@ python -m dmft_data.matsubara_checks \
   --output reports/local/svo_normalization_moments.json
 ```
 
-Return this single JSON. On unsupported reference conventions the inventory and
+On unsupported reference conventions the inventory and
 available tail fits are retained, the projector comparison is unavailable, and
 the command exits with an error. Do not relax the contract or fix source data.
-If moment candidates exist, inspect only their specific content and origin next;
-if they do not, close independent Sigma-moment validation as unavailable from
-this inspection. If fits drift or disagree with the conditional expectation,
+The returned inventory did not establish independent Sigma-moment evidence;
+that comparison is closed as unavailable from this inspection. The original
+interpretation rules remain relevant for reproduction: if fits drift or disagree
+with the conditional expectation,
 retain that discrepancy and stop automatic normalization/occupation use. Stable
 agreement closes this conditional normalization check; it does not establish
 convergence, global causality, spectral accuracy or the missing producer record.
@@ -98,7 +99,7 @@ did not rerun the raw calculation. Degree 2 and 3 fits share real-part powers
 0 and 2: equal M0 values do not independently validate truncation order. The
 current command explicitly reports that limitation without changing the fits.
 
-### Bounded next check: stored Matsubara matrix consistency
+### Completed bounded check: stored Matsubara matrix consistency
 
 The v0.1.0 follow-up has already inspected input hypotheses and CVO iteration
 behavior. Do not repeat candidate searches, fit offsets, average spin/iterations,
@@ -106,7 +107,7 @@ or reinterpret the last stored value as converged. The two user-reported CVO
 late-iteration sequences provide evidence against stable fixed-point convergence
 in those inspected segments; this does not classify every other run.
 
-The next question is narrower: **does the already nominated SVO reference violate
+This completed check asked: **does the already nominated SVO reference violate
 necessary matrix conditions anywhere on its stored Matsubara mesh, including
 outside the 64-point ML window?** This audit covers one nominated run of one
 physical condition; runs, frequencies and blocks do not add independent physical
@@ -143,9 +144,10 @@ are explicit errors, not silently skipped data. The present six scalar blocks
 remain six labels: this does not verify a six-orbital basis, missing inter-block
 elements, paramagnetism, or orbital degeneracy. No symmetrization is performed.
 
-#### Ubuntu execution: one nominated SVO file
+#### Reproduction commands: one nominated SVO file
 
-Run after checking out the PR branch (or after merging it). The source hash is
+These commands document the completed run; no repeat execution is requested.
+The source hash is
 the existing SVO pilot nomination, not a newly chosen favorable run. If the hash
 differs, stop and resolve file identity; do not simply replace the expected hash.
 
@@ -185,7 +187,7 @@ passed. Existing reports cannot be overwritten. Inspect both JSON files before
 sharing. The user-returned sign/pairing results are summarized above; they do not
 promote the unverified physical definitions.
 
-Stop after this nominated file and these three quantities:
+The completed audit used these stopping rules for the nominated file and quantities:
 
 - On a read/mesh error, resolve the specific extraction mismatch before scoring
   physical conditions. Do not scan for another file that happens to pass.
