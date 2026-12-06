@@ -150,6 +150,150 @@ Track B remains closed unless a separately specified question and fresh evaluati
 protocol justify a new experiment. This is the current go/no-go result, not a
 promise that further architecture work will cure the data limitation.
 
+## New-laptop handoff and reference pilot — 2026-12-06
+
+This is a prospective plan, not a new physical result or a reopening of the
+closed candidate search. The user reports a Galaxy Book5 Pro with Core Ultra 7
+258V, 32 GB RAM, 1 TB SSD, Arc 140V graphics (displayed as 16 GB) and AI Boost.
+Drivers, WSL allocation, free disk space and measured throughput are unknown.
+No target-laptop access, installation, file migration or scientific calculation
+was performed for this plan.
+
+The [Intel 258V specification](https://www.intel.com/content/www/us/en/products/sku/240957/intel-core-ultra-7-processor-258v-12m-cache-up-to-4-80-ghz/specifications.html)
+lists 4 performance plus 4 low-power efficient CPU cores, 8 threads, LPDDR5X
+memory support, Arc 140V and a separate AI Boost NPU. The GPU's reported 16 GB
+is interpreted as shared-system-memory capacity, not an additional 16 GB of
+dedicated VRAM; confirm the displayed field on the target laptop. Integrated
+graphics [uses system RAM](https://www.intel.com/content/www/us/en/support/articles/000020962/graphics.html).
+Do not budget 48 GB total or assume 16 GB is permanently reserved. Start with a
+CPU baseline and compare a small set such as 2/4/8 MPI ranks with controlled
+thread counts; 8 heterogeneous cores do not imply eightfold speedup. AI Boost
+has no verified role in this selected QE/CT-HYB workflow and receives no speedup
+credit. SSD capacity is not available scratch space; record free space first.
+
+### Transfer the conclusions; retain the evidence separately
+
+Use the existing Markdown closeouts as the working handoff. The source files are
+not all "deprecated": a superseded interpretation is different from an obsolete
+file format or invalid measurement. CSV/JSON used to establish the closeout stay
+historical evidence, even when their data are ineligible as converged targets.
+
+| Material | New-laptop policy |
+| --- | --- |
+| Repository at a recorded commit, README, AGENTS.md and research/project instructions | Required working context; record any uncommitted changes separately. |
+| This closeout, Track B closeout, validation protocol, material/lattice reference docs | Primary handoff; no duplicate narrative report is needed. |
+| Tracked validation_closeout.json and public_data/discovery_20261203.json | Arrive with Git; preserve evidence and the existing database leads. Leads are not verified targets; do not repeat discovery automatically. |
+| Local scalar reports, frozen NPZ predictions, original data, checkpoints and logs | Retain an old-machine/external backup for audit or reproduction. Not a prerequisite for starting the new SVO pilot. Restore selected files only when needed. |
+| Duplicate exports, intermediate plots, caches | Candidates for excluding from the working transfer after confirming their replacement; no deletion is authorized by this plan. |
+
+The old WSL numerical files have not been inventoried here. Do not claim that
+all Downloads reports are redundant or that Markdown can regenerate arrays.
+The four reports embedded in validation_closeout.json cover only that named
+inspection. Keep source hashes, configuration and numerical evidence associated
+with any result that may need rechecking. A fresh Git clone omits ignored local
+data/results. Raw HDF5 remains outside tracked/shared artifacts and follows the
+repository's local-data policy.
+
+### Environment separation and portable records
+
+- **physai:** restore the existing analysis/report environment from the actual
+  Ubuntu package records; compare with the historical versions. Recreating an
+  environment with that name alone is not reproduction. pyproject.toml contains
+  version ranges, not an exact lock. Keep the frozen results and split roles.
+- **dmft-ref (proposed name):** a separate Linux environment for the reference
+  workflow, with a compatible, pinned TRIQS/DFTTools/CTHYB/solid_dmft set. Python
+  is chosen from that supported set, not forced to the old Python 3.13 version.
+  QE/Wannier90 may use a separately versioned installation prefix; they need not
+  all be Conda packages. Select one consistent MPI/runtime stack per executable
+  and Python extension set, and verify which mpirun/libraries are loaded.
+- **Optional GPU build:** separate QE build/prefix (and disposable environment
+  if required). Do not replace the working CPU binary or alter physai to test it.
+  Conda does not isolate Windows drivers, WSL kernels or system-wide runtimes.
+
+On the old Ubuntu system, preserve Conda's full environment export, explicit
+package/build listing and pip package listing, plus the repository commit and
+commands used. On the new system, record the resolved environment again, OS/WSL,
+CPU/GPU identifiers, driver, compiler, BLAS/FFT/MPI libraries and executable paths.
+Keep credentials out of shared exports. Do not copy an environment directory and
+assume it is portable. No exact new package lock or installation recipe has yet
+been tested; freeze one only after import/MPI and small reference tests succeed.
+The [CTHYB installation guide](https://triqs.github.io/cthyb/latest/install.html)
+requires matching TRIQS major/minor versions and recommends stable releases.
+
+### Intel GPU: a bounded optional experiment
+
+The reviewed [QE 7.5 build source](https://github.com/QEF/q-e/blob/qe-7.5/CMakeLists.txt)
+has OpenMP offload controls. The
+[development build source](https://github.com/QEF/q-e/blob/develop/CMakeLists.txt)
+contains a oneAPI/oneMKL offload path and changes the public GPU options. These
+sources establish a code path, not a tested Galaxy Book configuration. Do not
+mix flags from different QE versions or use an NVIDIA CUDA recipe for Intel.
+The [Intel 2026 requirements](https://www.intel.com/content/www/us/en/developer/articles/release-notes/oneapi-toolkit/2026.html)
+describe client GPU runtimes and WSL usage, but do not certify this QE/laptop
+combination. Pin the selected source release/commit before any build trial.
+
+The reviewed [CTHYB build](https://github.com/TRIQS/cthyb/blob/3.3.x/CMakeLists.txt)
+and [solver FAQ](https://triqs.github.io/cthyb/latest/faqs.html) do not provide a
+verified Intel-iGPU execution recipe. Budget the impurity calculation as CPU/MPI;
+installing oneAPI, using MKL or accelerating QE does not automatically accelerate
+CT-HYB. MPI ranks need distinct random streams; avoid thread oversubscription.
+Wannier/postprocessing likewise remain CPU work unless separately demonstrated.
+
+GPU adoption requires all of the following, in order:
+
+1. Identify the actual GPU and its Windows-driver/WSL/runtime combination. Test
+   compute access, not just display rendering or a device name. Check FP64 and
+   complex arithmetic support and the needed FFT/linear-algebra operations;
+   gaming/AI TOPS are not a QE performance estimate. No blanket claim of absent
+   or sufficient FP64 throughput is made for Arc 140V without runtime checks.
+2. Build the chosen QE version and demonstrate actual device offload (including
+   checks against silent CPU fallback). Preserve compiler flags and test output.
+3. Compare CPU/GPU on identical structure, pseudopotentials, cutoffs, k mesh,
+   precision and stopping criteria. Check energy, target-window eigenvalues and
+   any relevant forces/charge before accepting timings; set tolerances from the
+   CPU accuracy budget before viewing the GPU differences.
+4. Time the whole representative job, including setup/transfers. Separate cold
+   start from repeated runs; record sustained power/thermal behavior, total host
+   memory and swap, not only one MPI rank's peak RSS. Shared iGPU memory is not
+   additional RAM. Accept acceleration only if the repeatable benefit exceeds
+   timing variability and correctness is retained.
+
+Proposed effort limit: one documented setup route and up to two hours of active
+GPU troubleshooting (not a performance estimate). If unsupported, incorrect or
+not usefully faster, stop that branch and continue CPU. Any OS change, custom
+solver port or further tuning is a separate decision. Even a large DFT speedup
+may have little total benefit when CT-HYB dominates; measure stage times first.
+
+### Execution order and go/no-go gates
+
+| Stage | Proceed when | Stop or defer when |
+| --- | --- | --- |
+| Handoff / physai | Commit and required docs are present; environment imports and relevant tests pass. Selected restored artifacts match hashes. | Required artifacts are missing for a requested historical reproduction; do not regenerate training to hide their absence. This does not block the new pilot. |
+| CPU reference setup | A pinned compatible stack passes upstream small tests and a short prepared-SVO smoke run. Record time/memory; this is not a converged result. | Package/ABI errors, memory exhaustion or sustained swapping; fix this bounded issue before scientific interpretation. |
+| ICSD to QE/Wannier | One identified stoichiometric SVO structure, structure/source hashes, reviewed pseudopotentials/XC, cutoff/k-mesh convergence and target-band interpolation. | Ambiguous occupancy/structure or poor band reproduction; no DMFT batch launch. |
+| One physical DMFT condition | Fixed documented basis/U/J/beta/mu/DC/symmetry; iteration history and sampling uncertainty support a stable solution and impurity/lattice consistency. | A run merely reaches its iteration/time limit, drifts/oscillates, or its statistical quality exceeds the feasible cost budget. Preserve the failure. |
+| Property / dataset extension | Matched property references and accuracy budgets exist; measured per-condition cost permits a small prespecified grid. | No independent accuracy evidence or affordable sampling; one successful condition is not an ML corpus. |
+
+The workflow is QE -> Wannier90 -> DFTTools -> solid_dmft/CTHYB. First use a
+prepared official SVO input for setup/cost checks, then the identified ICSD
+structure for the new calculation. One-shot means fixed DFT charge density with
+an internally converged DMFT loop, not one impurity solve. Full charge feedback,
+multi-material generation and low-temperature expansion are deferred. Save
+DFT-derived noninteracting Green functions separately from iteration-dependent
+Weiss fields, with explicit formulas, basis, energy zero, mu and units. Save all
+iterations, solver seeds/statistics, density/moment provenance and restarts.
+Do not average unstable iterations into a target. A time budget is a stop rule,
+not a physical convergence criterion. If U/J/beta vary later, condition the
+surrogate appropriately. Real-axis DOS/A(k,w) needs the additional continuation
+and lattice validation stated in the closeout above.
+
+Handoff instruction: read this section and the existing closeouts first; retain
+the old no-go boundaries and deferred database catalog. The next authorized
+research direction is one new SVO reference, with CPU as the baseline and GPU
+as optional. The user runs heavy Ubuntu calculations and supplies reports.
+Do not infer new-laptop capabilities from this old machine or claim any planned
+installation/benchmark has already passed. No new adapter or model is requested.
+
 ## Historical integration review — 2026-11-28
 
 Review date: 2026-11-28. This is a literature-informed implementation decision,

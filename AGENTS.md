@@ -3,7 +3,11 @@
 
 ## Before Implementation
 
-- Read README.md.
+- For new-laptop setup/reference work, start with docs/new_laptop.md and the
+  current overview at the top of README.md. Do not read the full historical
+  README, docs tree or report JSON files by default. Open only the file needed
+  for the current stage or a specific unresolved claim.
+- For other work, read the relevant README.md section.
 - Read .github/copilot-instructions.md.
 - Inspect the current repository structure.
 - Inspect existing tests.
