@@ -10,6 +10,8 @@ jobs:
         python: ['3.10', '3.12']
     steps:
       - uses: actions/checkout@v4
+      - name: Check migration script syntax
+        run: bash -n scripts/new_laptop.sh
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}

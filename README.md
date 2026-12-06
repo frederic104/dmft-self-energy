@@ -1,6 +1,10 @@
 
 # DMFT Self-Energy
 
+**New laptop: start with [the migration entry point](docs/new_laptop.md).**
+It contains the minimal handoff, staged Ubuntu commands and installation checks.
+Historical reports below are references, not the default reading/execution queue.
+
 The [2026-12-05 go/no-go closeout](docs/research_integration.md#go-no-go-closeout--2026-12-05)
 freezes the current results and property-prediction boundaries. The nominated SVO
 passed stored-mesh sign/pair checks and supports conditional leading-coefficient
@@ -9,6 +13,11 @@ results and conditional material Matsubara error propagation remain usable withi
 their stated scope. Verified material surrogate, occupation and DOS/A(k,w) claims
 remain **NO-GO**. Imported scalar evidence is preserved; no new raw-data run or
 model search is requested. External database work remains deferred.
+
+The [new-laptop handoff and reference pilot](docs/research_integration.md#new-laptop-handoff-and-reference-pilot--2026-12-06)
+uses the existing closeouts as working context, separates physai from a proposed
+DFT+DMFT environment, and makes Intel GPU adoption conditional on a bounded
+correctness/performance check. It is a plan; no new-laptop run has been performed.
 
 The [focused input-provenance follow-up](docs/upstream_data_contract.md)
 checks the Zenodo archive directory and bounded SVO input hypotheses, and updates
